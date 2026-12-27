@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import HeroSection from '../components/ui/HeroSection'
 import ProductCard from '../components/ui/ProductCard'
 import SocialLinks from '../components/ui/SocialLinks'
+import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import { products, categories } from '../data/products'
 import { useScrollReveal } from '../hooks/useAnimations'
 
@@ -47,7 +48,8 @@ export default function ProductsPage() {
       </div>
 
       {/* Products Grid */}
-      <section className="section section-cream">
+      <section className="section section-cream section-with-motifs">
+        <HeritageMotifLayer variant="sun-weave" />
         <div className="section-inner">
           <div ref={ref} className={`products-grid stagger-children reveal ${filtered.length === 1 ? 'products-grid--single' : ''}`}>
             {filtered.map(p => <ProductCard key={p.id} product={p} />)}

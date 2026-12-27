@@ -1,5 +1,6 @@
 import HeroSection from '../components/ui/HeroSection'
 import SocialLinks from '../components/ui/SocialLinks'
+import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import { giftSets } from '../data/products'
 import { useCart } from '../contexts/CartContext'
 import { useScrollReveal } from '../hooks/useAnimations'
@@ -27,7 +28,8 @@ export default function B2BGiftsPage() {
         <p className="quote-text">Mỗi phần quà từ Chiếu Nẫu không chỉ là một món quà — mà là câu chuyện về nghệ nhân, về làng nghề, và về cam kết phát triển bền vững của doanh nghiệp bạn.</p>
       </div>
 
-      <section className="section section-cream">
+      <section className="section section-cream section-with-motifs">
+        <HeritageMotifLayer variant="cham-floral" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Bộ sưu tập quà tặng</span>
@@ -77,7 +79,8 @@ export default function B2BGiftsPage() {
         </div>
       </section>
 
-      <section className="section section-cream">
+      <section className="section section-cream section-with-motifs">
+        <HeritageMotifLayer variant="cham-floral" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Mở rộng phân khúc B2B & Dịch vụ</span>

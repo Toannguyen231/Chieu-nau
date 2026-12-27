@@ -1,4 +1,8 @@
 import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export function useScrollReveal(options = {}) {
   const ref = useRef(null)
@@ -14,7 +18,7 @@ export function useScrollReveal(options = {}) {
           observer.unobserve(el)
         }
       },
-      { threshold: options.threshold || 0.15, rootMargin: options.rootMargin || '0px 0px -50px 0px' }
+      { threshold: options.threshold || 0.12, rootMargin: options.rootMargin || '0px 0px -40px 0px' }
     )
 
     observer.observe(el)
@@ -30,27 +34,55 @@ export function usePageReveals(dependencies = []) {
     const elements = Array.from(document.querySelectorAll(selector))
       .filter(el => !el.classList.contains('visible'))
 
-    if (!elements.length) return
-
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach(el => el.classList.add('visible'))
-      return
+    let observer = null
+    if (elements.length) {
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => el.classList.add('visible'))
+      } else {
+        observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible')
+                observer.unobserve(entry.target)
+              }
+            })
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        )
+        elements.forEach(el => observer.observe(el))
+      }
     }
 
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-            observer.unobserve(entry.target)
-          }
+    // Editorial curtain-unroll animation for large craft photography
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const curtainCtx = !prefersReduced
+      ? gsap.context(() => {
+          const images = document.querySelectorAll('.narrative-image, .philosophy-image, .iot-editorial-photo')
+          images.forEach((imgBox) => {
+            gsap.fromTo(
+              imgBox,
+              { clipPath: 'inset(12% 0% 0% 0% round 16px)', scale: 0.96 },
+              {
+                clipPath: 'inset(0% 0% 0% 0% round 16px)',
+                scale: 1,
+                duration: 1.05,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: imgBox,
+                  start: 'top 84%',
+                  once: true
+                }
+              }
+            )
+          })
         })
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
-    )
+      : null
 
-    elements.forEach(el => observer.observe(el))
-    return () => observer.disconnect()
+    return () => {
+      if (observer) observer.disconnect()
+      if (curtainCtx) curtainCtx.revert()
+    }
   }, dependencies)
 }
 
@@ -79,7 +111,7 @@ export function useCounter(target, suffix = '', duration = 2000) {
           observer.unobserve(el)
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.35 }
     )
 
     observer.observe(el)

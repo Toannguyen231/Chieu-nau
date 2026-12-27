@@ -1,9 +1,15 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import HeroSection from '../components/ui/HeroSection'
 import SocialLinks from '../components/ui/SocialLinks'
+import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
+import MagneticWrap from '../components/motion/MagneticWrap'
 import { useScrollReveal } from '../hooks/useAnimations'
 import '../styles/iot.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 function Reveal({ className, children }) {
   const ref = useScrollReveal()
@@ -18,8 +24,7 @@ const THRESHOLD_STAGES = [
     danger: 75,
     warnText: 'Trên 65%',
     dangerText: 'Trên 75%',
-    action: 'Trời mưa phải thu ngay vào hiên',
-    zaloExample: 'Sân phơi ẩm vượt ngưỡng, kiểm tra lô cói sau chẻ và chuẩn bị thu vào hiên nếu trời chuyển mưa.'
+    action: 'Trời mưa phải thu ngay vào hiên'
   },
   {
     id: 'phoi-lan-2',
@@ -28,8 +33,7 @@ const THRESHOLD_STAGES = [
     danger: 70,
     warnText: 'Trên 60%',
     dangerText: 'Trên 70%',
-    action: 'Chưa khô tuyệt đối không cho dệt',
-    zaloExample: 'Lô cói sau nhuộm ẩm cao, tiếp tục hong/trở đều, chưa khô tuyệt đối không cuộn hoặc đưa lên khung dệt.'
+    action: 'Chưa khô tuyệt đối không cho dệt'
   },
   {
     id: 'luu-kho',
@@ -38,8 +42,7 @@ const THRESHOLD_STAGES = [
     danger: 70,
     warnText: 'Trên 60%',
     dangerText: 'Trên 70%',
-    action: 'Kệ cách nền 20 cm, cách tường 30 cm',
-    zaloExample: 'Kho HTX ẩm 78%, mở quạt, kiểm tra lô cói phơi ngày 3/9'
+    action: 'Kệ cách nền 20 cm, cách tường 30 cm'
   }
 ]
 
@@ -64,36 +67,71 @@ const BOTTLENECKS = [
 const SEVEN_STEPS = [
   {
     step: '01',
+    icon: '📏',
+    tagline: 'Kiểm soát ngay từ nguyên liệu',
+    stat: 'Máy cầm tay ~600.000₫',
+    image: '/assets/images/hero_social_impact.jpg',
+    imageCaption: 'Kiểm tra độ ẩm bó cói thu hoạch từ cánh đồng Phú Tân',
     title: 'Kiểm tra cói đầu vào',
     desc: 'Sử dụng máy đo ẩm cầm tay (khoảng 600.000 đồng) để kiểm tra độ ẩm nguyên liệu trước khi đưa vào xử lý.'
   },
   {
     step: '02',
+    icon: '☀️',
+    tagline: 'Ngưỡng phơi sau chẻ: >65% / >75%',
+    stat: '2–3 nắng tốt tự nhiên',
+    image: '/assets/images/iot_drying_yard.jpg',
+    imageCaption: 'Sân phơi cói Phú Tân bên đầm Ô Loan với cảm biến LoRa ngoài trời',
     title: 'Phơi lần 1 sau chẻ cói',
-    desc: 'Phơi đủ 2–3 nắng tốt để sợi cói đạt độ dẻo và màu mật ong chuẩn.'
+    desc: 'Phơi đủ 2–3 nắng tốt để sợi cói đạt độ dẻo và màu mật ong chuẩn. Trời mưa phải thu ngay vào hiên.'
   },
   {
     step: '03',
+    icon: '🎨',
+    tagline: 'Ngưỡng phơi sau nhuộm: >60% / >70%',
+    stat: 'Khô hẳn từ lõi mới dệt',
+    image: '/assets/images/hero_care_guide.jpg',
+    imageCaption: 'Phơi khô kiệt lõi cói sau khi nhuộm để chặn mốc ngầm',
     title: 'Phơi lần 2 sau nhuộm màu',
-    desc: 'Phơi khô hẳn từ lõi trước khi cuộn hoặc đưa lên khung dệt để tránh mốc ngầm.'
+    desc: 'Phơi khô hẳn từ lõi trước khi cuộn hoặc đưa lên khung dệt để tránh mốc ngầm gây mùi hôi và sẫm màu.'
   },
   {
     step: '04',
+    icon: '🌿',
+    tagline: 'Không hóa chất chống mốc nặng mùi',
+    stat: 'Vôi bột + Hun bồ kết',
+    image: '/assets/images/iot_warehouse_hero.jpg',
+    imageCaption: 'Vệ sinh kho HTX sạch thoáng bằng vôi bột và bồ kết tự nhiên',
     title: 'Vệ sinh và xử lý kho sạch',
     desc: 'Quét dọn kho, rắc vôi bột dưới nền và đốt bồ kết hun kho trước khi nhập hàng mới; tuyệt đối không sử dụng hóa chất chống mốc nặng mùi để giữ uy tín sản phẩm sạch.'
   },
   {
     step: '05',
+    icon: '📦',
+    tagline: 'Bảo vệ & Kể chuyện di sản',
+    stat: 'Giấy + Silica + Thẻ ẩm + QR',
+    image: '/assets/images/iot_packaging_qr.jpg',
+    imageCaption: 'Bao bì giấy mộc, gói hút ẩm silica, thẻ báo ẩm và mã QR Chiếu Nẫu',
     title: 'Đóng gói bảo vệ và gắn QR',
     desc: 'Đóng gói sản phẩm bằng bao bì giấy, đặt kèm gói hút ẩm silica và thẻ báo ẩm, đồng thời dán mã QR Chiếu Nẫu kể câu chuyện về cánh đồng cói Phú Tân và tên nghệ nhân làm ra sản phẩm.'
   },
   {
     step: '06',
+    icon: '💨',
+    tagline: 'Ngưỡng lưu kho: >60% / >70%',
+    stat: 'Cách nền 20 cm • Tường 30 cm',
+    image: '/assets/images/iot_warehouse_hero.jpg',
+    imageCaption: 'Kệ gỗ thoáng khí cách nền 20 cm, cách tường 30 cm giám sát bằng cảm biến SHT30',
     title: 'Xếp kệ đạt chuẩn và thông gió',
     desc: 'Xếp nguyên liệu và thành phẩm lên kệ cao (cách nền 20 cm, cách tường 30 cm) và bật quạt thông gió khi cảm biến báo ẩm cao.'
   },
   {
     step: '07',
+    icon: '✅',
+    tagline: 'Bảo toàn giá trị sản phẩm 750.000₫',
+    stat: '5 tiêu chí QC nghiêm ngặt',
+    image: '/assets/images/iot_packaging_qr.jpg',
+    imageCaption: 'Kiểm định QC lần cuối trước khi xuất xưởng từ HTX An Cư',
     title: 'Kiểm tra QC cuối cùng',
     desc: 'Kiểm định toàn diện về mốc, mùi hôi, màu sắc và đường may viền trước khi giao hàng theo đúng quy chuẩn của Chiếu Nẫu.'
   }
@@ -156,8 +194,33 @@ export default function IoTProcessPage() {
   const [selectedStageId, setSelectedStageId] = useState('luu-kho')
   const [humidity, setHumidity] = useState(56)
   const [overTwoHours, setOverTwoHours] = useState(false)
+  const [activeSevenStep, setActiveSevenStep] = useState(0)
+
+  const stepsSectionRef = useRef(null)
+  const stepCardRefs = useRef([])
+
+  useEffect(() => {
+    const container = stepsSectionRef.current
+    if (!container) return
+
+    const ctx = gsap.context(() => {
+      stepCardRefs.current.forEach((el, idx) => {
+        if (!el) return
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 56%',
+          end: 'bottom 42%',
+          onEnter: () => setActiveSevenStep(idx),
+          onEnterBack: () => setActiveSevenStep(idx)
+        })
+      })
+    }, stepsSectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const stage = THRESHOLD_STAGES.find((s) => s.id === selectedStageId) || THRESHOLD_STAGES[2]
+  const currentStep = SEVEN_STEPS[activeSevenStep]
 
   const level = humidity > stage.danger ? 'danger' : humidity > stage.warn ? 'warn' : 'safe'
   const callTriggered = level === 'danger' && overTwoHours
@@ -175,12 +238,13 @@ export default function IoTProcessPage() {
         badge="Quy trình kỹ thuật ngày 06/09/2026"
         title='Quy Trình IoT <em>Bảo Quản Chống Mốc</em>'
         subtitle="Hạ tầng kỹ thuật chi phí thấp tại làng nghề Phú Tân & HTX An Cư — kiểm soát nhiệt độ và độ ẩm kho để bảo vệ chất lượng đầu ra cho từng lô sản phẩm thủ công cao cấp."
-        image="/assets/images/story_hero.jpg"
+        image="/assets/images/iot_warehouse_hero.jpg"
         inner
       />
 
       {/* Nguyên tắc vận hành & 3 điểm nghẽn ẩm mốc */}
-      <section className="section">
+      <section className="section section-with-motifs">
+        <HeritageMotifLayer variant="iot-waves" />
         <div className="section-inner">
           <div className="iot-principle-banner">
             <div className="iot-principle-icon" aria-hidden="true">🛡️</div>
@@ -220,7 +284,8 @@ export default function IoTProcessPage() {
       </section>
 
       {/* Kiến trúc hệ thống 3 tầng LoRa - 4G */}
-      <section className="section section-cream">
+      <section className="section section-cream section-with-motifs">
+        <HeritageMotifLayer variant="sun-weave" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Thiết kế phù hợp hạ tầng nông thôn</span>
@@ -265,7 +330,8 @@ export default function IoTProcessPage() {
       </section>
 
       {/* Bộ mô phỏng ngưỡng độ ẩm + Bảng ngưỡng chuẩn */}
-      <section className="section">
+      <section className="section section-with-motifs">
+        <HeritageMotifLayer variant="lagoon-waves" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Bảng ngưỡng chuẩn hóa</span>
@@ -278,7 +344,6 @@ export default function IoTProcessPage() {
 
           <div className="iot-sim-box">
             <div className="iot-sim-grid">
-              {/* Cột điều khiển */}
               <div>
                 <div style={{ fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--primary)', marginBottom: '0.6rem' }}>
                   1. Chọn khâu sản xuất / lưu trữ
@@ -348,7 +413,6 @@ export default function IoTProcessPage() {
                 </label>
               </div>
 
-              {/* Cột hiển thị kết quả cảnh báo */}
               <div>
                 <div className={`iot-status-banner ${level}`}>
                   <div style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '4px' }}>
@@ -404,7 +468,6 @@ export default function IoTProcessPage() {
             </div>
           </div>
 
-          {/* Bảng ngưỡng độ ẩm chuẩn */}
           <div className="iot-table-wrap" style={{ marginTop: '2.25rem' }}>
             <table className="iot-table">
               <thead>
@@ -430,29 +493,89 @@ export default function IoTProcessPage() {
         </div>
       </section>
 
-      {/* Quy trình 7 bước bảo quản khép kín */}
-      <section className="section section-cream">
+      {/* Quy trình 7 bước bảo quản khép kín — Pinned Scrollytelling */}
+      <section ref={stepsSectionRef} className="section section-cream section-with-motifs">
+        <HeritageMotifLayer variant="cham-floral" />
         <div className="section-inner">
           <Reveal className="section-header">
-            <span className="section-label">Chuẩn hóa từ nguyên liệu đến xuất xưởng</span>
+            <span className="section-label">Kể chuyện theo nhịp cuộn • Chuẩn hóa khép kín</span>
             <h2 className="section-title">Quy Trình 7 Bước Bảo Quản Chống Mốc</h2>
             <div className="section-divider"></div>
+            <p className="section-description">
+              Cuộn qua từng bước để theo dõi quy trình khép kín từ nguyên liệu đầu vào đến lúc xuất xưởng đạt chuẩn QC tại làng nghề Phú Tân.
+            </p>
           </Reveal>
 
-          <div className="iot-steps-grid">
-            {SEVEN_STEPS.map((s) => (
-              <div key={s.step} className="iot-step-card">
-                <div className="iot-step-num">{s.step}</div>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
+          <div className="scrolly-layout">
+            <div className="scrolly-steps-col">
+              {SEVEN_STEPS.map((s, idx) => {
+                const isActive = activeSevenStep === idx
+                return (
+                  <div
+                    key={s.step}
+                    ref={(el) => { stepCardRefs.current[idx] = el }}
+                    className={`scrolly-step-card ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setActiveSevenStep(idx)}
+                  >
+                    <div className="scrolly-step-top">
+                      <span className="scrolly-step-badge">
+                        <span>{s.icon}</span>
+                        Bước {s.step} / 07
+                      </span>
+                      <span className="scrolly-step-stat">{s.stat}</span>
+                    </div>
+                    <h3 className="scrolly-step-title">{s.title}</h3>
+                    <p className="scrolly-step-desc">{s.desc}</p>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="scrolly-visual-col">
+              <div className="scrolly-stage-frame">
+                {SEVEN_STEPS.map((s, idx) => (
+                  <img
+                    key={s.step}
+                    src={s.image}
+                    alt={s.title}
+                    className={`scrolly-stage-img ${activeSevenStep === idx ? 'is-active' : ''}`}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                  />
+                ))}
+                <div className="scrolly-stage-gradient" />
+                <div className="scrolly-stage-overlay">
+                  <div className="scrolly-stage-top">
+                    <span className="scrolly-stage-counter">
+                      BƯỚC {currentStep.step} / 07
+                    </span>
+                    <span className="scrolly-stage-icon" aria-hidden="true">
+                      {currentStep.icon}
+                    </span>
+                  </div>
+
+                  <div className="scrolly-stage-caption">
+                    <span className="scrolly-stage-tagline">{currentStep.tagline}</span>
+                    <h3>{currentStep.title}</h3>
+                    <p>📍 {currentStep.imageCaption}</p>
+                    <div className="scrolly-stage-progress" aria-hidden="true">
+                      {SEVEN_STEPS.map((s, i) => (
+                        <span
+                          key={s.step}
+                          className={`scrolly-stage-dot ${i <= activeSevenStep ? 'is-done' : ''}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Lộ trình 3 đợt & Bảng dự toán 6 nhóm vật tư */}
-      <section className="section">
+      <section className="section section-with-motifs">
+        <HeritageMotifLayer variant="sun-weave" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Triển khai thực tế theo giai đoạn</span>
@@ -503,7 +626,8 @@ export default function IoTProcessPage() {
       </section>
 
       {/* Phân công vận hành & Sổ theo dõi kho 5 cột */}
-      <section className="section section-cream">
+      <section className="section section-cream section-with-motifs">
+        <HeritageMotifLayer variant="iot-waves" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Gắn kết liên thế hệ tại Phú Tân</span>
@@ -558,9 +682,11 @@ export default function IoTProcessPage() {
             Mỗi sản phẩm sau khi đạt kiểm định QC cuối cùng đều được đóng gói giấy, kèm gói hút ẩm silica, thẻ báo ẩm và dán mã QR kể chuyện làng nghề Phú Tân.
           </p>
           <div style={{ marginBottom: '1.75rem' }}>
-            <Link to="/quet-ma" className="hero-cta" style={{ opacity: 1, transform: 'none' }}>
-              Trải nghiệm Quét mã / Xác thực sản phẩm →
-            </Link>
+            <MagneticWrap>
+              <Link to="/quet-ma" className="hero-cta" style={{ opacity: 1, transform: 'none' }}>
+                Trải nghiệm Quét mã / Xác thực sản phẩm →
+              </Link>
+            </MagneticWrap>
           </div>
           <SocialLinks />
         </Reveal>

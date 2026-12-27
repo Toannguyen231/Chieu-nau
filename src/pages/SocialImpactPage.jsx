@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import HeroSection from '../components/ui/HeroSection'
 import SocialLinks from '../components/ui/SocialLinks'
 import SocialImpactBento from '../components/ui/SocialImpactBento'
+import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import { useScrollReveal } from '../hooks/useAnimations'
 
 function Reveal({ className, children }) {
@@ -28,7 +29,8 @@ export default function SocialImpactPage() {
       </section>
 
       {/* Chi tiết kinh tế lao động & Bảng so sánh trực quan */}
-      <section className="section">
+      <section className="section section-with-motifs">
+        <HeritageMotifLayer variant="sun-weave" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Đòn bẩy thu nhập theo giờ lao động</span>
@@ -158,7 +160,8 @@ export default function SocialImpactPage() {
       </section>
 
       {/* Cam kết Mục tiêu Bền vững Liên Hợp Quốc UN SDGs */}
-      <section className="section">
+      <section className="section section-with-motifs">
+        <HeritageMotifLayer variant="lagoon-waves" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Phát triển bền vững</span>

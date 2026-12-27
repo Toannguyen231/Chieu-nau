@@ -1,5 +1,8 @@
 import { Routes, Route, useLocation, Link, Navigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
+import './styles/motion.css'
+import SmoothScrollProvider from './components/motion/SmoothScrollProvider'
+import { ScrollProgressThread, WovenScrollThread } from './components/motion/HeritageMotifs'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import PageLoader from './components/layout/PageLoader'
@@ -65,6 +68,10 @@ function App() {
 
   return (
     <>
+      <SmoothScrollProvider />
+      {!isAdmin && <ScrollProgressThread />}
+      {!isAdmin && <WovenScrollThread />}
+
       {/* Splash screen PWA độc quyền (tự kiểm tra điều kiện isApp bên trong component) */}
       <AppSplash />
 

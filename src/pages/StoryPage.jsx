@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import HeroSection from '../components/ui/HeroSection'
 import BeforeAfterSlider from '../components/ui/BeforeAfterSlider'
 import ArtisanSeal from '../components/ui/ArtisanSeal'
+import KineticMarquee from '../components/motion/KineticMarquee'
+import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import { useCounter, useScrollReveal } from '../hooks/useAnimations'
 
 function Reveal({ className, children }) {
@@ -170,8 +172,11 @@ export default function StoryPage() {
         inner
       />
 
+      <KineticMarquee compact />
+
       {/* Narrative Section 1: Làng nghề Phú Tân */}
-      <section className="section">
+      <section className="section section-with-motifs">
+        <HeritageMotifLayer variant="lagoon-waves" />
         <div className="section-inner">
           <div className="narrative-section">
             <div className="narrative-image reveal-left">
@@ -217,7 +222,8 @@ export default function StoryPage() {
       </section>
 
       {/* 5 Chất Cốt Lõi */}
-      <section className="section section-cream">
+      <section className="section section-cream section-with-motifs">
+        <HeritageMotifLayer variant="sun-weave" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Đặc tính sản phẩm</span>
@@ -255,7 +261,8 @@ export default function StoryPage() {
       </section>
 
       {/* Thị trường mục tiêu & 3 Khoảng trống cạnh tranh */}
-      <section className="section">
+      <section className="section section-with-motifs">
+        <HeritageMotifLayer variant="cham-floral" />
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Chiến lược thị trường</span>

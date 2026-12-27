@@ -1,5 +1,9 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { playWoodTap } from '../../utils/audioEffects'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const steps = [
   {
@@ -10,8 +14,8 @@ const steps = [
     tagline: 'Cánh đồng cói 25 ha ven đầm Ô Loan',
     icon: '🌱',
     image: '/assets/images/hero_social_impact.jpg',
-    imageCaption: 'Cánh đồng cói 25 ha ven đầm Ô Loan, xã An Cư',
-    detail: 'Tại làng nghề Phú Tân (xã An Cư, huyện Tuy An, tỉnh Phú Yên), cây cói được canh tác tự nhiên ven đầm Ô Loan. Nghệ nhân cắt cói từ 2–3 giờ sáng khi sương sớm còn đọng, tỉ mỉ chọn những cọng cói già đạt độ tuổi, thân tròn đều, sợi dai và óng ả sắc màu phù sa.',
+    imageCaption: 'Cánh đồng cói Phú Tân ven đầm Ô Loan, xã An Cư, Tuy An',
+    detail: 'Tại làng nghề Phú Tân (xã An Cư, huyện Tuy An, tỉnh Phú Yên), cây cói được canh tác tự nhiên ven đầm Ô Loan. Nghệ nhân cắt cói ở vùng nước mặn sình bùn từ 2–3 giờ sáng (hai vụ chính tháng 5 và tháng 7 âm lịch), chọn từng cọng cói già thân tròn đều, sợi dai.',
     highlight: '100% nguyên liệu bản địa Phú Yên ven đầm Ô Loan',
     stat: '25 ha vùng nguyên liệu'
   },
@@ -20,26 +24,26 @@ const steps = [
     stepNum: '02',
     badge: 'Bước 02',
     title: 'Chẻ Sợi & Phơi Nắng Gió Xứ Nẫu',
-    tagline: 'Thu nhận nắng gió rực rỡ tháng 5 & tháng 7 âm lịch',
+    tagline: 'Phơi 2–3 nắng tốt kết hợp trạm đo ẩm LoRa năng lượng mặt trời',
     icon: '☀️',
-    image: '/assets/images/story_hero.jpg',
-    imageCaption: 'Phơi cói tự nhiên dưới nắng vàng óng ả duyên hải',
-    detail: 'Cói tươi được chẻ thành sợi mảnh bằng lưỡi dao chuyên dụng của thợ già, sau đó phơi trải dài từ 2 đến 3 nắng to tại thời điểm Phú Yên nắng rực rỡ nhất để sợi cói khô kiệt tự nhiên, đạt độ dẻo dai tối ưu và lên màu mật ong tự nhiên mà không cần hóa chất.',
-    highlight: 'Phơi 2–3 nắng to tự nhiên, 0% hóa chất chống mốc',
-    stat: '2–3 nắng to tự nhiên'
+    image: '/assets/images/iot_drying_yard.jpg',
+    imageCaption: 'Sân phơi cói Phú Tân bên đầm Ô Loan cùng cảm biến LoRa ngoài trời',
+    detail: 'Cói tươi sau khi chẻ sợi được trải phơi 2–3 nắng tốt để sợi khô kiệt tự nhiên, lên màu mật ong chuẩn và ăn màu nhuộm. Kết hợp trạm đo ẩm LoRa ngoài sân phơi giúp bà con chủ động thu cói vào hiên ngay khi trời chuyển mưa.',
+    highlight: 'Phơi 2–3 nắng tốt tự nhiên, 0% hóa chất chống mốc',
+    stat: '2–3 nắng tốt tự nhiên'
   },
   {
     id: 3,
     stepNum: '03',
     badge: 'Bước 03',
-    title: 'Nhuộm Màu Sắc Văn Hóa',
-    tagline: 'Sắc đỏ gạch, xanh ngọc & vàng thổ cẩm Tây Nguyên',
+    title: 'Nhuộm Màu & Phơi Khô Lõi Lần 2',
+    tagline: 'Họa tiết Đông Hồ, Chăm Pa & bảng sắc thổ cẩm',
     icon: '🎨',
     image: '/assets/images/hero_care_guide.jpg',
-    imageCaption: 'Bảng màu thảo mộc an toàn & sắc màu thổ cẩm',
-    detail: 'Những bó cói được nhúng vào nồi nước sôi sục với các tông màu thiên nhiên, lấy cảm hứng từ bảng màu thổ cẩm Ê Đê – M\'nông và nắng cao nguyên. Quy trình nhuộm thủ công gia nhiệt giữ độ bền màu cao, tươi sáng theo năm tháng mà vẫn an toàn tuyệt đối cho sức khỏe.',
-    highlight: 'Bảng màu thổ cẩm bản địa & thảo mộc an toàn cho da',
-    stat: '100% màu thảo mộc an toàn'
+    imageCaption: 'Nhuộm sắc văn hóa & kiểm soát ẩm chặt chẽ trước khi đưa lên khung dệt',
+    detail: 'Những bó cói được nhúng vào nồi nước màu đang sôi với các tông màu lấy cảm hứng từ văn hóa bản địa, sau đó phơi khô hẳn từ lõi (ngưỡng an toàn ≤ 60%) rồi mới cuộn lại hoặc đưa vào dệt để tuyệt đối không phát sinh mốc ngầm.',
+    highlight: 'Phơi khô hoàn toàn từ lõi, không hóa chất nặng mùi',
+    stat: 'Ngưỡng ẩm chuẩn ≤ 60%'
   },
   {
     id: 4,
@@ -49,169 +53,151 @@ const steps = [
     tagline: 'Kỹ thuật hơn 100 năm di sản làng nghề Phú Tân',
     icon: '🪵',
     image: '/assets/images/artisan_weaving.jpg',
-    imageCaption: 'Nghệ nhân Phú Tân dệt từng đường nét tỉ mỉ',
-    detail: 'Nghệ nhân dùng kỹ thuật đan ô vuông đều tay (basket-weave), đan xoáy ốc đồng tâm (coiling), và đan xòe nan cánh quạt. Từng đường đan đòi hỏi cảm nhận tinh tế về độ đàn hồi của sợi cói mà máy dệt công nghiệp không thể thay thế được.',
-    highlight: '219 hộ gia đình & 550+ thợ thủ công làng nghề',
-    stat: '550+ nghệ nhân gìn giữ nghề'
+    imageCaption: 'Bàn tay nghệ nhân Phú Tân giữ trọn bí quyết nghề truyền đời',
+    detail: 'Giữ nguyên toàn bộ bí quyết dệt, đan ô vuông (basket-weave), đan xoáy ốc (coiling), đan xòe nan, bo mép và may viền tay tại nhà dân. Chiếu Nẫu không mở xưởng riêng cạnh tranh mà đặt hàng theo lô qua HTX An Cư.',
+    highlight: '219 hộ gia đình & trên 550 lao động trực tiếp',
+    stat: '550+ lao động làng nghề'
   },
   {
     id: 5,
     stepNum: '05',
     badge: 'Bước 05',
-    title: 'Cách Tân Sản Phẩm Đương Đại',
-    tagline: 'Cối Nắng Ban Mê, Quạt Thổ Cẩm, Túi Sê-rê-pốk & Thảm Mặt Trời',
+    title: 'Cách Tân Sản Phẩm & Chuẩn QC Xuất Xưởng',
+    tagline: 'Cối Nắng Ban Mê, Quạt Thổ Cẩm, Thảm Mặt Trời & Đóng gói QR',
     icon: '✨',
-    image: '/assets/images/hero_banner.jpg',
-    imageCaption: 'Bộ sưu tập thời trang & quà tặng phong cách sống',
-    detail: 'Từ chiếc chiếu truyền thống biên lợi nhuận thấp, sợi cói Phú Tân được tạo tác thành các dòng sản phẩm thời trang và đồ gia dụng trung–cao cấp kết hợp họa tiết Đông Hồ & Chăm Pa, tiền công giả định 200.000₫/túi (khoảng 66.000₫/giờ — cao hơn gần 12 lần so với mức 5.625₫/giờ của dệt chiếu truyền thống).',
+    image: '/assets/images/iot_packaging_qr.jpg',
+    imageCaption: 'Đóng gói giấy sinh thái kèm gói hút ẩm silica, thẻ báo ẩm & mã QR Chiếu Nẫu',
+    detail: 'Từ chiếu truyền thống biên lợi nhuận thấp, sợi cói Phú Tân trở thành sản phẩm phân khúc trung–cao cấp với tiền công giả định 200.000₫/túi (khoảng 66.000₫/giờ — cao hơn gần 12 lần mức 5.625₫/giờ), kiểm định QC chặt chẽ trước khi đến tay khách hàng.',
     highlight: 'Nâng thu nhập lên khoảng 66.000₫/giờ (SDG 1.4 & SDG 8)',
-    stat: 'Gần 12x thu nhập/giờ lao động'
+    stat: 'Gần 12× thu nhập/giờ lao động'
   }
 ]
 
 export default function CraftJourneyTimeline() {
   const [activeStep, setActiveStep] = useState(0)
+  const containerRef = useRef(null)
+  const cardRefs = useRef([])
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    const ctx = gsap.context(() => {
+      cardRefs.current.forEach((el, idx) => {
+        if (!el) return
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 56%',
+          end: 'bottom 42%',
+          onEnter: () => setActiveStep(idx),
+          onEnterBack: () => setActiveStep(idx)
+        })
+      })
+    }, containerRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const handleSelectStep = (idx) => {
     setActiveStep(idx)
     playWoodTap()
   }
 
-  const handlePrev = () => {
-    setActiveStep((prev) => (prev > 0 ? prev - 1 : steps.length - 1))
-    playWoodTap()
-  }
-
-  const handleNext = () => {
-    setActiveStep((prev) => (prev < steps.length - 1 ? prev + 1 : 0))
-    playWoodTap()
-  }
-
   const current = steps[activeStep]
 
   return (
-    <section className="craft-journey-section" aria-label="Quy trình thủ công làng nghề">
+    <section ref={containerRef} className="craft-journey-section" aria-label="Quy trình thủ công làng nghề">
       <div className="section-header">
-        <span className="section-label">Quy trình thủ công</span>
+        <span className="section-label">Kể chuyện theo nhịp cuộn</span>
         <h2 className="section-title">Hành Trình Tinh Hoa Sợi Cói Phú Tân</h2>
         <div className="section-divider" />
         <p className="section-description">
-          Từ cây cói mộc mạc bên đầm Ô Loan đến những sản phẩm thủ công tinh xảo trên tay bạn là cả một hành trình gìn giữ văn hóa và kiến tạo sinh kế cho bà con làng nghề.
+          Cuộn nhẹ xuống để theo dõi trọn vẹn 5 công đoạn từ đồng cói nước mặn bên đầm Ô Loan đến tác phẩm thủ công đạt chuẩn QC & IoT chống mốc.
         </p>
       </div>
 
-      {/* Steps Navigation Bar */}
-      <div className="journey-steps-nav" role="tablist" aria-label="Các bước quy trình">
-        {steps.map((step, idx) => (
-          <button
-            key={step.id}
-            type="button"
-            role="tab"
-            aria-selected={activeStep === idx}
-            className={`journey-nav-btn ${activeStep === idx ? 'active' : ''}`}
-            onClick={() => handleSelectStep(idx)}
-          >
-            <div className="journey-nav-icon">{step.icon}</div>
-            <div className="journey-nav-meta">
-              <span className="journey-nav-step">{step.badge}</span>
-              <span className="journey-nav-name">{step.title}</span>
-            </div>
-            {activeStep === idx && <span className="journey-nav-indicator" />}
-          </button>
-        ))}
-      </div>
-
-      {/* Active Step Showcase Card */}
-      <div className="journey-feature-card">
-        <div className="journey-card-content">
-          {/* Left: Text Information */}
-          <div className="journey-info-col">
-            <div className="journey-card-header-row">
-              <div className="journey-card-badge">
-                <span className="journey-badge-dot" />
-                {current.badge} / 05
-              </div>
-              <span className="journey-card-stat-pill">{current.stat}</span>
-            </div>
-
-            <span className="journey-card-tagline">{current.tagline}</span>
-            <h3 className="journey-card-title">{current.title}</h3>
-
-            <p className="journey-card-detail">{current.detail}</p>
-
-            <div className="journey-card-highlight">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>{current.highlight}</span>
-            </div>
-
-            {/* Stepper Navigation Buttons */}
-            <div className="journey-actions-row">
-              <button
-                type="button"
-                className="journey-step-btn prev"
-                onClick={handlePrev}
-                title="Bước trước"
-                aria-label="Bước trước"
+      {/* Pinned Scrollytelling Editorial Layout */}
+      <div className="scrolly-layout">
+        {/* Left: Scrollable Step Narrative Cards */}
+        <div className="scrolly-steps-col" role="tablist" aria-label="Các bước quy trình thủ công">
+          {steps.map((step, idx) => {
+            const isActive = activeStep === idx
+            return (
+              <div
+                key={step.id}
+                ref={(el) => { cardRefs.current[idx] = el }}
+                role="tab"
+                tabIndex={0}
+                aria-selected={isActive}
+                className={`scrolly-step-card ${isActive ? 'is-active' : ''}`}
+                onClick={() => handleSelectStep(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    handleSelectStep(idx)
+                  }
+                }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="19" y1="12" x2="5" y2="12" />
-                  <polyline points="12 19 5 12 12 5" />
-                </svg>
-                <span>Bước trước</span>
-              </button>
-
-              <span className="journey-step-counter">
-                <strong>0{activeStep + 1}</strong> / 05
-              </span>
-
-              <button
-                type="button"
-                className="journey-step-btn next"
-                onClick={handleNext}
-                title="Bước tiếp theo"
-                aria-label="Bước tiếp theo"
-              >
-                <span>Bước sau</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {/* Right: Rich Visual Showcase */}
-          <div className="journey-visual-col">
-            <div className="journey-image-wrapper">
-              <img
-                src={current.image}
-                alt={current.title}
-                className="journey-showcase-img"
-                loading="lazy"
-              />
-              <div className="journey-image-gradient" />
-              <div className="journey-image-caption">
-                <span className="caption-pin">📍</span>
-                <span>{current.imageCaption}</span>
+                <div className="scrolly-step-top">
+                  <span className="scrolly-step-badge">
+                    <span>{step.icon}</span>
+                    {step.badge} / 05
+                  </span>
+                  <span className="scrolly-step-stat">{step.stat}</span>
+                </div>
+                <h3 className="scrolly-step-title">{step.title}</h3>
+                <p className="scrolly-step-desc">{step.detail}</p>
+                <div className="scrolly-step-highlight">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>{step.highlight}</span>
+                </div>
               </div>
-              <div className="journey-big-icon-floating">
-                {current.icon}
-              </div>
-            </div>
-          </div>
+            )
+          })}
         </div>
 
-        {/* Bottom Progress Bar */}
-        <div className="journey-card-progress" aria-hidden="true">
-          <div
-            className="journey-card-progress-bar"
-            style={{ width: `${((activeStep + 1) / steps.length) * 100}%` }}
-          />
+        {/* Right: Sticky Cinema Frame */}
+        <div className="scrolly-visual-col">
+          <div className="scrolly-stage-frame">
+            {steps.map((step, idx) => (
+              <img
+                key={step.id}
+                src={step.image}
+                alt={step.title}
+                className={`scrolly-stage-img ${activeStep === idx ? 'is-active' : ''}`}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+              />
+            ))}
+            <div className="scrolly-stage-gradient" />
+            <div className="scrolly-stage-overlay">
+              <div className="scrolly-stage-top">
+                <span className="scrolly-stage-counter">
+                  CÔNG ĐOẠN {current.stepNum} / 05
+                </span>
+                <span className="scrolly-stage-icon" aria-hidden="true">
+                  {current.icon}
+                </span>
+              </div>
+
+              <div className="scrolly-stage-caption">
+                <span className="scrolly-stage-tagline">{current.tagline}</span>
+                <h3>{current.title}</h3>
+                <p>📍 {current.imageCaption}</p>
+                <div className="scrolly-stage-progress" aria-hidden="true">
+                  {steps.map((s, i) => (
+                    <span
+                      key={s.id}
+                      className={`scrolly-stage-dot ${i <= activeStep ? 'is-done' : ''}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   )
 }
-
