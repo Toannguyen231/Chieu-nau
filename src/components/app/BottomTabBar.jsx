@@ -27,6 +27,7 @@ export default function BottomTabBar({ onOpenExplore, isExploreOpen }) {
     '/cau-chuyen',
     '/qua-tang-doanh-nghiep',
     '/tac-dong-xa-hoi',
+    '/iot',
     '/cam-nang'
   ].some((path) => location.pathname.startsWith(path))
   const isAccount = location.pathname === '/tai-khoan' || location.pathname === '/dang-nhap' || location.pathname === '/dang-ky'

@@ -9,6 +9,7 @@ const navItems = [
   { path: '/san-pham', label: 'Sản phẩm' },
   { path: '/qua-tang-doanh-nghiep', label: 'Quà doanh nghiệp' },
   { path: '/tac-dong-xa-hoi', label: 'Tác động xã hội' },
+  { path: '/iot', label: 'IoT Chống Mốc' },
   { path: '/cam-nang', label: 'Cẩm nang' }
 ]
 

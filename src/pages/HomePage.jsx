@@ -27,10 +27,10 @@ function StatItem({ target, suffix, label }) {
 function Accordion() {
   const [active, setActive] = useState(0)
   const items = [
-    { icon: '🌱', title: 'Sứ mệnh', text: 'Gìn giữ và nâng tầm nghề dệt chiếu cói hơn 100 năm tại Làng nghề Phú Tân (xã An Cư, Tuy An, Phú Yên ven đầm Ô Loan). Tạo sinh kế bền vững cho 219 hộ gia đình và đưa thủ công xứ Nẫu vươn xa.' },
-    { icon: '🎯', title: 'Tầm nhìn', text: 'Chuyển đổi từ dệt chiếu thô sang các dòng phụ kiện thời trang và decor cao cấp, nâng giá trị giờ công lao động của người thợ lên 66.667₫/giờ (tăng gấp ~11.9 lần).' },
-    { icon: '💚', title: 'Giá trị bền vững', text: '100% sợi cói nguyên bản từ cánh đồng 25 ha ven đầm Ô Loan, phơi 2–3 nắng to dẻo dai lên màu mật ong ấm áp, hoàn toàn không hóa chất hay sợi nhựa PE/PP.' },
-    { icon: '🤝', title: 'Cộng đồng', text: 'Hợp tác chặt chẽ cùng HTX Chiếu cói An Cư và hơn 550 lao động địa phương, chi trả 200.000₫ tiền công/sản phẩm, đóng góp trực tiếp vào mục tiêu SDG 1 & SDG 8 Liên Hợp Quốc.' }
+    { icon: '🌱', title: 'Sứ mệnh', text: 'Gìn giữ và nâng tầm nghề dệt chiếu cói hơn 100 năm tại Làng nghề Phú Tân (xã An Cư, huyện Tuy An, tỉnh Phú Yên bên cạnh đầm Ô Loan), tạo sinh kế bền vững cho 219 hộ gia đình với trên 550 lao động trực tiếp.' },
+    { icon: '🎯', title: 'Tầm nhìn', text: 'Chuyển đổi từ chiếu truyền thống biên lợi nhuận thấp sang dòng phụ kiện thời trang và đồ gia dụng trung–cao cấp kết hợp họa tiết Đông Hồ & Chăm Pa, nâng thu nhập bình quân lên khoảng 66.000₫/giờ (cao hơn gần 12 lần).' },
+    { icon: '💚', title: 'Giá trị bền vững & IoT chống mốc', text: 'Kết hợp kinh tế tuần hoàn (tận dụng cói ngắn làm lót nồi, lót ly) với quy trình bảo quản chống mốc IoT LoRa – 4G chi phí thấp, hoàn toàn không dùng hóa chất chống mốc nặng mùi.' },
+    { icon: '🤝', title: 'Cộng đồng không cạnh tranh', text: 'Không mở xưởng riêng cạnh tranh với làng nghề; đặt hàng theo lô qua HTX An Cư, giữ nguyên kỹ thuật thủ công của nghệ nhân và đóng góp trực tiếp vào SDG 1 (1.4) & SDG 8 Liên Hợp Quốc.' }
   ]
 
   return (
@@ -121,6 +121,48 @@ export default function HomePage() {
       <section className="section" id="quy-trinh">
         <div className="section-inner">
           <CraftJourneyTimeline />
+
+          {/* Highlight Banner: Quy trình IoT Chống Mốc */}
+          <div
+            style={{
+              marginTop: '3rem',
+              background: 'linear-gradient(135deg, #1a2e1a 0%, #2d5a2d 100%)',
+              color: '#ffffff',
+              borderRadius: '18px',
+              padding: '2.25rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1.5rem',
+              boxShadow: 'var(--shadow-md)'
+            }}
+          >
+            <div style={{ flex: '1 1 360px' }}>
+              <span style={{ display: 'inline-block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--accent-gold)', marginBottom: '0.5rem' }}>
+                Hạ tầng kỹ thuật bảo vệ chất lượng cao cấp
+              </span>
+              <h3 style={{ margin: '0 0 0.65rem 0', fontSize: '1.55rem', color: '#ffffff' }}>
+                Quy Trình IoT Chống Mốc LoRa – 4G Tại Phú Tân
+              </h3>
+              <p style={{ margin: 0, fontSize: '0.94rem', color: 'rgba(255,255,255,0.88)', lineHeight: 1.65 }}>
+                <strong>Máy chỉ đo và báo ẩm, không thay thế bàn tay nghệ nhân.</strong> Hệ thống cảm biến ESP32 + SHT30 dùng năng lượng mặt trời truyền sóng LoRa về đầu thu trung tâm tại HTX An Cư, cảnh báo đa kênh qua Zalo, loa HTX và gọi điện Tổ trưởng kho — bảo vệ trọn vẹn từng lô túi cói 750.000₫ không mốc, không hóa chất.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', alignItems: 'flex-start' }}>
+              <Link
+                to="/iot"
+                className="hero-cta"
+                style={{ opacity: 1, transform: 'none', backgroundColor: 'var(--accent-gold)', color: '#1a2e1a', fontWeight: 700 }}
+              >
+                Khám phá Quy trình IoT Chống Mốc
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </Link>
+              <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.75)' }}>
+                Ngưỡng ẩm 60/65/70/75% • 7 bước bảo quản • Lộ trình 3 đợt
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 

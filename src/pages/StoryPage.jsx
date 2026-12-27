@@ -22,38 +22,38 @@ function StatItem({ target, suffix, label }) {
 export default function StoryPage() {
   const founders = [
     {
-      name: 'Lê Cao Trí',
-      birthYear: '2003',
-      role: 'Trưởng nhóm — Hoạt động chung & Tài chính',
-      background: 'Học viên Thạc sĩ Quản trị kinh doanh. Tác giả nhiều bài báo và công trình nghiên cứu về hành vi người tiêu dùng và các vấn đề môi trường trên các tạp chí khoa học uy tín.',
-      icon: '📊'
-    },
-    {
-      name: 'Nguyễn Minh Anh',
-      birthYear: '2005',
-      role: 'Quản lý Nhân sự & Thương hiệu',
-      background: 'Xây dựng thương hiệu & Quản trị thời trang (ĐH Văn Lang). Nhiều năm kinh nghiệm trong kỹ thuật may đo, tự tay thực hiện các bộ sưu tập thời trang mang dấu ấn cá nhân.',
-      icon: '👗'
-    },
-    {
       name: 'Phạm Hà',
-      birthYear: '2006',
-      role: 'Quản lý Marketing',
-      background: 'Chuyên ngành Marketing. Sinh trưởng trong gia đình có truyền thống làm nghề chiếu cói 3 đời tại làng Phú Tân, am hiểu sâu sắc về chất liệu, quy trình dệt và câu chuyện di sản.',
-      icon: '📣'
+      tag: 'Vị trí điều hành cốt lõi',
+      role: 'Trưởng nhóm / Nhân sự & Phát triển sản phẩm',
+      background: 'Điều phối chung dự án, nghiên cứu tệp khách hàng, phân tích kênh bán hàng và phát triển sản phẩm. Sinh trưởng trong gia đình 3 thế hệ làm nghề chiếu cói tại làng Phú Tân.',
+      icon: '🌿'
     },
     {
       name: 'Võ Thùy Thanh Thư',
-      birthYear: '2006',
-      role: 'Nhân viên R&D & Phát triển sản phẩm',
-      background: 'Chuyên ngành Marketing. Từng làm việc tại Quỹ Ươm Mầm Xanh — tổ chức hỗ trợ và phát triển các dự án khởi nghiệp bền vững và trách nhiệm xã hội.',
-      icon: '🔬'
+      tag: 'Vị trí điều hành cốt lõi',
+      role: 'Phụ trách Marketing',
+      background: 'Xây dựng nội dung truyền thông, hỗ trợ phân tích thị trường và đối thủ cạnh tranh.',
+      icon: '📣'
+    },
+    {
+      name: 'Nguyễn Minh Anh',
+      tag: 'Vị trí điều hành cốt lõi',
+      role: 'Phụ trách Thương hiệu & Sản phẩm',
+      background: 'Xây dựng câu chuyện thương hiệu, thiết kế và phát triển các dòng sản phẩm mới kết hợp kỹ thuật đan thủ công và thẩm mỹ hiện đại.',
+      icon: '👗'
+    },
+    {
+      name: 'Lê Cao Trí',
+      tag: 'Vị trí điều hành cốt lõi',
+      role: 'Phụ trách Chiến lược & Quản lý tài chính (kiêm nhiệm)',
+      background: 'Hoạch định chiến lược kinh doanh tổng thể, lập và theo dõi ngân sách, kiểm soát dòng tiền, định giá sản phẩm dựa trên chi phí thực tế tại Phú Tân.',
+      icon: '📊'
     },
     {
       name: 'Nguyễn Ngọc Toàn',
-      birthYear: '2006',
-      role: 'Quản lý Kỹ thuật & QC',
-      background: 'Kỹ thuật phần mềm. Phụ trách hạ tầng công nghệ số, website thương mại điện tử và số hóa quy trình kiểm soát chất lượng (QC) phối hợp chặt chẽ cùng nghệ nhân làng nghề.',
+      tag: 'Thành viên đồng sáng lập (5 thành viên)',
+      role: 'Kỹ thuật phần mềm & Hạ tầng số',
+      background: 'Nền tảng Kỹ thuật phần mềm bổ trợ cho nhóm 5 thành viên: phụ trách hạ tầng công nghệ số, website và số hóa quy trình kiểm soát chất lượng (QC).',
       icon: '💻'
     }
   ]
@@ -62,32 +62,73 @@ export default function StoryPage() {
     {
       name: 'PGS. TS. Bùi Huy Khôi',
       title: 'Trưởng bộ môn Marketing, ĐH Công nghiệp TP.HCM',
-      role: 'Giảng viên hướng dẫn — Cố vấn Quản trị & Marketing',
+      role: 'Giảng viên hướng dẫn — Chiến lược thương hiệu & Quản trị',
       contact: 'buihuykhoi@iuh.edu.vn'
     },
     {
       name: 'ThS. Nguyễn Tấn Hoàng Hải',
       title: 'Giảng viên Trường Đại học Luật TP.HCM',
-      role: 'Cố vấn Pháp lý & Tuân thủ doanh nghiệp',
+      role: 'Tuân thủ pháp lý doanh nghiệp',
       contact: 'nthoanghai@gmail.com'
     },
     {
       name: 'Nghệ nhân Trần Thị Mỹ Trang',
       title: 'Quản lý điều hành HTX Chiếu cói An Cư, Phú Yên',
-      role: 'Cố vấn Kỹ thuật Sản xuất & Kết nối Nghệ nhân',
+      role: 'Kỹ thuật sản xuất truyền thống & Kết nối nghệ nhân',
       contact: 'HTX An Cư — Tuy An'
     },
     {
       name: 'Cử nhân Nguyễn Thị Bích Ngọc',
       title: 'Thiết kế Thời trang, Trường ĐH Công nghiệp TP.HCM',
-      role: 'Cố vấn Thẩm mỹ & Thiết kế sản phẩm',
+      role: 'Thẩm mỹ & Thiết kế sản phẩm',
       contact: 'bichngocnn02@gmail.com'
     },
     {
       name: 'Bà Nguyễn Thị Thu Thủy',
       title: 'Thương lái kinh doanh chiếu cói tại Phú Yên',
-      role: 'Cố vấn Thị trường & Kênh phân phối truyền thống',
+      role: 'Am hiểu thị trường địa phương & Kênh phân phối',
       contact: 'Thị trường Phú Yên'
+    }
+  ]
+
+  const marketSegments = [
+    {
+      icon: '🛍️',
+      title: 'Tiêu dùng cá nhân & Quà tặng (B2C)',
+      desc: 'Chiếu ngủ/gia đình/trẻ em, chiếu picnic/yoga, quà tặng cá nhân (tân gia, cưới, Tết) và nhóm người Phú Yên xa quê.'
+    },
+    {
+      icon: '🎁',
+      title: 'Quà tặng & Bao bì doanh nghiệp (B2B)',
+      desc: 'Quà Tết, quà Trung thu, quà tri ân khách hàng gắn logo; hộp/giỏ cói làm bao bì cho thương hiệu trà, cà phê, bánh trung thu, mỹ phẩm thiên nhiên và đặc sản địa phương.'
+    },
+    {
+      icon: '🏨',
+      title: 'Lưu trú, Ẩm thực & Dịch vụ',
+      desc: 'Đồ trang trí, nội thất, thảm, khay cho khách sạn, resort, homestay, villa, nhà hàng, quán café, spa; kết hợp workshop thủ công cho doanh nghiệp (CSR, team building), trường học và khách du lịch.'
+    },
+    {
+      icon: '🌍',
+      title: 'Cung ứng nguyên liệu & Xuất khẩu',
+      desc: 'Cung cấp cói nguyên liệu, tấm cói hoặc bán thành phẩm cho studio thiết kế, và hướng tới thị trường quốc tế dài hạn.'
+    }
+  ]
+
+  const marketGaps = [
+    {
+      num: '01',
+      title: 'Khoảng trống thương hiệu Quạt cói nội địa',
+      desc: 'Thị trường quạt cói bán lẻ và quà tặng trong nước gần như chưa có thương hiệu Việt Nam nào định vị bài bản.'
+    },
+    {
+      num: '02',
+      title: 'Phục vụ đơn nhỏ/vừa & đơn thử nghiệm (MOQ linh hoạt)',
+      desc: 'Các đối thủ lớn thường yêu cầu số lượng đặt hàng tối thiểu (MOQ) cao từ 100 sản phẩm/mẫu trở lên — tạo cơ hội cho Chiếu Nẫu phục vụ các đơn hàng nhỏ/vừa hoặc đơn thử nghiệm cho nhà nhập khẩu và cửa hàng độc lập quốc tế.'
+    },
+    {
+      num: '03',
+      title: 'Câu chuyện vùng nguyên liệu khác biệt',
+      desc: 'Khai thác câu chuyện vùng nguyên liệu Tây Nguyên (Đắk Lắk) tạo ra sự khác biệt rõ rệt so với các vùng cói truyền thống khác như Thái Bình, Thanh Hóa, Nga Sơn hay Đồng bằng sông Cửu Long.'
     }
   ]
 
@@ -115,7 +156,7 @@ export default function StoryPage() {
     {
       badge: '5. Chất Bền Vững',
       title: 'Nuôi sống cộng đồng bản địa',
-      desc: 'Nguyên liệu tự phân hủy sinh học, quy trình phát thải thấp; đồng thời tái phân bổ 200.000₫ tiền công/sản phẩm, nâng giá trị giờ lao động gấp 11.9 lần.'
+      desc: 'Tận dụng phần cói ngắn loại ra làm lót nồi, lót ly theo hướng kinh tế tuần hoàn; đồng thời chi trả tiền công giả định 200.000₫/túi (~66.000₫/giờ), cao hơn gần 12 lần dệt chiếu truyền thống.'
     }
   ]
 
@@ -142,10 +183,10 @@ export default function StoryPage() {
                 <h3 style={{ margin: 0 }}>Làng nghề Phú Tân — Hơn 100 năm bên đầm Ô Loan</h3>
               </div>
               <p>
-                Tại Phú Yên, nghề dệt chiếu truyền thống không chỉ là sinh kế mà còn gắn liền mật thiết với đời sống văn hóa xứ Nẫu. <strong>Làng nghề dệt chiếu cói Phú Tân, xã An Cư, huyện Tuy An, tỉnh Phú Yên</strong> đã tồn tại hơn một thế kỷ bên cạnh thắng cảnh quốc gia đầm Ô Loan và được UBND tỉnh Phú Yên chính thức công nhận làng nghề truyền thống vào năm 2013.
+                <strong>Làng nghề dệt chiếu cói Phú Tân (xã An Cư, huyện Tuy An, tỉnh Phú Yên)</strong> nằm bên cạnh đầm Ô Loan, sở hữu lịch sử hình thành hơn 100 năm và được UBND tỉnh Phú Yên công nhận là làng nghề vào năm 2013. Theo số liệu từ Tạp chí điện tử Làng nghề Việt (2024), toàn làng duy trì <strong>219 hộ gia đình làm nghề</strong> với <strong>trên 550 lao động trực tiếp</strong> (so với giai đoạn năm 2018 từng ghi nhận hơn 600 lao động, tổng giá trị tiêu thụ bình quân trên 5,3 tỷ đồng/năm và thu nhập bình quân khoảng 4 triệu đồng/người/tháng theo VnExpress).
               </p>
               <p>
-                Theo tạp chí Làng nghề Việt (2024), tại đây hiện có <strong>219 hộ gia đình làm nghề</strong> với hơn <strong>550 lao động trực tiếp</strong> gắn bó bên cánh đồng cói rộng 25 ha. Từng cọng cói được người dân đi cắt từ 2–3 giờ sáng trong vùng sình mặn, chẻ đôi, phơi nắng gió rực rỡ và dệt nên những tấm chiếu bền chắc, thấm đẫm tình đất tình người.
+                Quy trình dệt một đôi chiếu truyền thống đòi hỏi sự phối hợp của <strong>hai người</strong> (một người luồn cói, một người dập go) qua <strong>năm công đoạn vất vả</strong>: cắt cói ở vùng nước mặn sình bùn từ 2–3 giờ sáng (hai vụ chính vào tháng 5 và tháng 7 âm lịch), chẻ cói, phơi cói, nhuộm cói và dệt.
               </p>
             </div>
           </div>
@@ -160,15 +201,15 @@ export default function StoryPage() {
               <img src="/assets/images/artisan_weaving.jpg" alt="Nghệ nhân dệt chiếu Phú Tân" />
             </div>
             <div className="narrative-text reveal-left">
-              <h3>Thách thức hiện tại & Lối ra cho sinh kế</h3>
+              <h3>Áp lực sinh kế & Mô hình hợp tác không cạnh tranh</h3>
               <p>
-                Theo Báo Thanh Niên ghi nhận, để làm ra 3 đôi chiếu thủ công cần tới 8 giờ lao động cật lực nhưng tiền công người thợ nhận được chỉ khoảng <strong>45.000 đồng/ngày</strong> (tương đương 5.625 đồng/giờ). Giá trị kinh tế quá thấp so với công sức khiến thế hệ trẻ dần rời quê, nguy cơ thất truyền một di sản quý báu.
+                Thực tế ghi nhận tại làng nghề cho thấy sự chênh lệch lớn giữa công sức và thu nhập: nghệ nhân Phạm Thị Huệ (65 tuổi, đời thứ 5 làm nghề) đạt thu nhập hơn 3 triệu đồng/tháng; trong khi bà Phùng Thị Sâm (63 tuổi, gần 50 năm gắn bó) dệt từ 5 giờ sáng đến 13 giờ trưa được 3 đôi chiếu nhưng chỉ nhận <strong>45.000 đồng tiền công</strong> (khoảng 45.000–60.000 đồng/ngày công, tương đương <strong>5.625 đồng/giờ</strong>). Trước sức ép cạnh tranh từ chiếu dệt máy (<strong>130.000–160.000 đồng/cặp</strong> so với <strong>50.000–60.000 đồng/cặp</strong> của chiếu thủ công), phần lớn lao động trẻ không còn mặn mà kế thừa nghề.
               </p>
               <p>
-                Tham gia <strong>Cuộc thi Ý tưởng Khởi nghiệp 2026 (BizSpark Initiative)</strong> tại Nhóm 2 – Cộng đồng bền vững & Thực hành kinh tế tuần hoàn, dự án <strong>CHIẾU NẪU: Gìn Nghề – Giữ Sinh Kế</strong> được thành lập bởi nhóm 5 bạn trẻ tâm huyết dưới sự hướng dẫn của PGS. TS. Bùi Huy Khôi (ĐH Công nghiệp TP.HCM).
+                Thuộc lĩnh vực Thủ công mỹ nghệ và Sản phẩm tiêu dùng xanh, gắn với chủ đề <em>Cộng đồng bền vững & Thực hành kinh tế tuần hoàn</em> tại <strong>Cuộc thi Ý tưởng Khởi nghiệp 2026 (BizSpark Initiative)</strong> (hoàn thiện tại TP. Hồ Chí Minh ngày 27/08/2026 dưới sự hướng dẫn của PGS.TS Bùi Huy Khôi), <strong>Chiếu Nẫu</strong> giữ vững nguyên tắc cốt lõi: <strong>không mở xưởng riêng để cạnh tranh với làng nghề</strong>, mà đóng vai trò đơn vị kết nối, đặt hàng theo lô qua <strong>HTX An Cư</strong>, chuẩn hóa chất lượng và mở rộng kênh tiêu thụ mới.
               </p>
               <p>
-                Chiếu Nẫu lựa chọn con đường không cạnh tranh bằng chiếu đại trà giá rẻ, mà ứng dụng kỹ thuật thủ công đan cói truyền đời để kiến tạo các dòng sản phẩm thời trang & lifestyle trung–cao cấp: <em>Cối Nắng Ban Mê, Quạt Cói Thổ Cẩm, Túi Bán Nguyệt Sê-rê-pốk, Thảm Mặt Trời</em>.
+                Thay vì bán chiếu truyền thống biên lợi nhuận thấp, Chiếu Nẫu tái định vị kỹ thuật thủ công thành các dòng sản phẩm phân khúc trung–cao cấp kết hợp họa tiết văn hóa <strong>Đông Hồ và Chăm Pa</strong>: túi cói <em>Cối Nắng Ban Mê</em> (giá bán giả định 750.000₫/túi), <em>Quạt Cói Thổ Cẩm</em>, <em>Thảm Mặt Trời</em>, cùng lót nồi, lót ly tận dụng phần cói ngắn loại ra.
               </p>
             </div>
           </div>
@@ -213,15 +254,57 @@ export default function StoryPage() {
         </div>
       </section>
 
+      {/* Thị trường mục tiêu & 3 Khoảng trống cạnh tranh */}
+      <section className="section">
+        <div className="section-inner">
+          <Reveal className="section-header">
+            <span className="section-label">Chiến lược thị trường</span>
+            <h2 className="section-title">Thị Trường Mục Tiêu & 3 Khoảng Trống Cạnh Tranh</h2>
+            <div className="section-divider"></div>
+            <p className="section-description">
+              Khách hàng trọng tâm là người trẻ từ <strong>24–35 tuổi</strong> (đặc biệt là nữ giới) tại các đô thị lớn như <strong>TP. Hồ Chí Minh, Hà Nội, Đà Nẵng</strong> — kết hợp hệ thống hóa <strong>50 phân khúc thị trường tiềm năng</strong> thuộc 4 mảng chính trên cả kênh B2C, B2B và dịch vụ trải nghiệm.
+            </p>
+          </Reveal>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
+            {marketSegments.map((seg, idx) => (
+              <div key={idx} className="value-card" style={{ textAlign: 'left', padding: '1.6rem' }}>
+                <div style={{ fontSize: '1.85rem', marginBottom: '0.6rem' }}>{seg.icon}</div>
+                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.1rem', color: 'var(--primary-dark)' }}>{seg.title}</h3>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{seg.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ backgroundColor: '#f5f7f2', borderRadius: '16px', padding: '2rem', border: '1px solid rgba(45,90,45,0.14)' }}>
+            <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+              <span className="section-label">Market Gaps</span>
+              <h3 style={{ margin: '0.4rem 0 0 0', fontSize: '1.45rem', color: 'var(--primary-dark)' }}>3 Khoảng Trống Thị Trường Tạo Lợi Thế Dẫn Đầu</h3>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
+              {marketGaps.map((gap) => (
+                <div key={gap.num} style={{ backgroundColor: '#ffffff', borderRadius: '12px', padding: '1.35rem', border: '1px solid rgba(0,0,0,0.06)' }}>
+                  <span style={{ display: 'inline-block', fontSize: '0.78rem', fontWeight: 700, color: '#ffffff', backgroundColor: 'var(--primary)', padding: '3px 10px', borderRadius: '999px', marginBottom: '0.65rem' }}>
+                    Khoảng trống #{gap.num}
+                  </span>
+                  <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '1.05rem', color: 'var(--primary-dark)' }}>{gap.title}</h4>
+                  <p style={{ margin: 0, fontSize: '0.87rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{gap.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Đội ngũ sáng lập */}
       <section className="section section-cream">
         <div className="section-inner">
           <Reveal className="section-header">
             <span className="section-label">Con người kiến tạo</span>
-            <h2 className="section-title">Nhóm Đồng Sáng Lập</h2>
+            <h2 className="section-title">Nhóm Đồng Sáng Lập (5 Thành Viên)</h2>
             <div className="section-divider"></div>
             <p className="section-description">
-              Sự kết hợp giữa tri thức học thuật, kỹ thuật may đo thời trang, truyền thống gia đình 3 đời làm cói và năng lực công nghệ số.
+              5 thành viên với nền tảng chuyên môn bổ trợ lẫn nhau (Quản trị kinh doanh, Marketing, Xây dựng thương hiệu & Quản trị thời trang, Kỹ thuật phần mềm), tối ưu chi phí vận hành giai đoạn đầu.
             </p>
           </Reveal>
 
@@ -239,10 +322,10 @@ export default function StoryPage() {
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', gap: '8px', flexWrap: 'wrap' }}>
                     <span style={{ fontSize: '2rem' }}>{member.icon}</span>
-                    <span style={{ fontSize: '0.8rem', padding: '3px 10px', borderRadius: '12px', backgroundColor: 'rgba(45,90,45,0.1)', color: 'var(--primary)', fontWeight: 600 }}>
-                      Sinh năm {member.birthYear}
+                    <span style={{ fontSize: '0.75rem', padding: '3px 10px', borderRadius: '12px', backgroundColor: 'rgba(45,90,45,0.1)', color: 'var(--primary)', fontWeight: 600 }}>
+                      {member.tag}
                     </span>
                   </div>
                   <h3 style={{ margin: '0 0 6px 0', fontSize: '1.25rem', color: 'var(--primary-dark)' }}>{member.name}</h3>
@@ -267,7 +350,7 @@ export default function StoryPage() {
             <h2 className="section-title">Hội Đồng Cố Vấn & Đồng Hành</h2>
             <div className="section-divider"></div>
             <p className="section-description">
-              Hội đồng cố vấn phủ đủ 5 mắt xích thiết yếu: Quản trị – Marketing, Pháp lý, Sản xuất làng nghề, Thẩm mỹ thiết kế và Thị trường.
+              Hội đồng cố vấn bao phủ 5 mắt xích: chiến lược thương hiệu, tuân thủ pháp lý, kỹ thuật sản xuất truyền thống, thẩm mỹ sản phẩm và am hiểu thị trường địa phương — đồng hành cùng đội ngũ cộng tác viên sản xuất là các hộ dân, nghệ nhân Phú Tân.
             </p>
           </Reveal>
 

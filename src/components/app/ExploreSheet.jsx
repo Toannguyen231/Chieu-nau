@@ -66,6 +66,16 @@ export default function ExploreSheet({ isOpen, onClose }) {
       )
     },
     {
+      path: '/iot',
+      label: 'Quy trình IoT chống mốc',
+      desc: 'Cảm biến LoRa – 4G, bảng ngưỡng ẩm & 7 bước bảo quản',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="22" height="22">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+        </svg>
+      )
+    },
+    {
       path: '/cam-nang',
       label: 'Cẩm nang sử dụng & bảo quản',
       desc: 'Bí quyết giữ chiếu bền đẹp tự nhiên theo thời gian',

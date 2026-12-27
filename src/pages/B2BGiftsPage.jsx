@@ -69,10 +69,40 @@ export default function B2BGiftsPage() {
             <div className="section-divider"></div>
           </Reveal>
           <div className="values-grid stagger-children">
-            <div className="value-card"><div className="value-icon">🏷️</div><h3>Khắc Logo</h3><p>In/khắc logo doanh nghiệp trên sản phẩm cói, tạo dấu ấn thương hiệu độc đáo.</p></div>
-            <div className="value-card"><div className="value-icon">🎨</div><h3>Thiết Kế Riêng</h3><p>Tùy chỉnh màu sắc, hoa văn, kích thước theo yêu cầu của doanh nghiệp.</p></div>
-            <div className="value-card"><div className="value-icon">📦</div><h3>Đóng Gói Cao Cấp</h3><p>Hộp quà sinh thái, thẻ cảm ơn handmade, ribbon thương hiệu.</p></div>
-            <div className="value-card"><div className="value-icon">🚚</div><h3>Giao Hàng Toàn Quốc</h3><p>Vận chuyển tận nơi, đóng gói cẩn thận, hỗ trợ đơn sỉ từ 50 bộ.</p></div>
+            <div className="value-card"><div className="value-icon">🏷️</div><h3>Gắn Logo Doanh Nghiệp</h3><p>Quà Tết, quà Trung thu, quà tri ân khách hàng gắn logo thương hiệu trên sản phẩm thủ công cói Phú Tân.</p></div>
+            <div className="value-card"><div className="value-icon">📦</div><h3>Bao Bì Cói Cho Thương Hiệu</h3><p>Hộp/giỏ cói làm bao bì cho thương hiệu trà, cà phê, bánh trung thu, mỹ phẩm thiên nhiên và đặc sản địa phương.</p></div>
+            <div className="value-card"><div className="value-icon">🤝</div><h3>MOQ Nhỏ/Vừa & Đơn Thử Nghiệm</h3><p>Trong khi các đối thủ lớn thường yêu cầu MOQ từ 100 sản phẩm/mẫu trở lên, Chiếu Nẫu linh hoạt phục vụ các đơn nhỏ/vừa và đơn thử nghiệm cho doanh nghiệp, nhà nhập khẩu và cửa hàng độc lập quốc tế.</p></div>
+            <div className="value-card"><div className="value-icon">🛡️</div><h3>Đóng Gói Chuẩn QC & Mã QR</h3><p>Bao bì giấy kèm gói hút ẩm silica, thẻ báo ẩm và mã QR Chiếu Nẫu kể chuyện cánh đồng cói Phú Tân cùng tên nghệ nhân thực hiện.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-cream">
+        <div className="section-inner">
+          <Reveal className="section-header">
+            <span className="section-label">Mở rộng phân khúc B2B & Dịch vụ</span>
+            <h2 className="section-title">Giải Pháp Cho Lưu Trú, Workshop & Xuất Khẩu</h2>
+            <div className="section-divider"></div>
+            <p className="section-description">
+              Được hệ thống hóa từ 50 phân khúc thị trường mục tiêu trong hồ sơ dự án Chiếu Nẫu.
+            </p>
+          </Reveal>
+          <div className="values-grid stagger-children">
+            <div className="value-card" style={{ textAlign: 'left' }}>
+              <div className="value-icon">🏨</div>
+              <h3>Không Gian Lưu Trú & Ẩm Thực</h3>
+              <p>Đồ trang trí, nội thất, thảm, khay cói thủ công cho khách sạn, resort, homestay, villa, nhà hàng, quán café và spa.</p>
+            </div>
+            <div className="value-card" style={{ textAlign: 'left' }}>
+              <div className="value-icon">🎨</div>
+              <h3>Workshop Thủ Công & CSR</h3>
+              <p>Tổ chức workshop trải nghiệm thủ công cho doanh nghiệp (CSR, team building), trường học và khách du lịch.</p>
+            </div>
+            <div className="value-card" style={{ textAlign: 'left' }}>
+              <div className="value-icon">🌍</div>
+              <h3>Cung Ứng Nguyên Liệu & Xuất Khẩu</h3>
+              <p>Cung cấp cói nguyên liệu, tấm cói hoặc bán thành phẩm cho studio thiết kế và hướng tới thị trường quốc tế dài hạn.</p>
+            </div>
           </div>
         </div>
       </section>

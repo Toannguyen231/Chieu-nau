@@ -39,15 +39,15 @@ export default function SocialImpactBento() {
           </div>
         </div>
 
-        {/* Card 2: Tiền công tăng 11.9 lần */}
+        {/* Card 2: Tiền công tăng gần 12 lần */}
         <div className="bento-card bento-card--stat">
           <div className="bento-icon-wrap">📈</div>
           <div className="bento-metric">
-            <span className="bento-metric-num">~11.9×</span>
-            <span className="bento-metric-label">Tăng giá trị tiền công mỗi giờ lao động</span>
+            <span className="bento-metric-num">~12×</span>
+            <span className="bento-metric-label">Thu nhập bình quân/giờ cao hơn gần 12 lần</span>
           </div>
           <p className="bento-stat-sub">
-            Từ 5.625đ/giờ (chiếu thủ công truyền thống 45.000đ/8h cho 3 đôi) lên 66.667đ/giờ với túi cói Chiếu Nẫu (trả 200.000đ tiền công/túi 3h).
+            Từ 5.625 đồng/giờ (dệt chiếu thủ công truyền thống: 45.000₫ cho 3 đôi chiếu/8 giờ) lên khoảng 66.000 đồng/giờ với túi cói Chiếu Nẫu (giá bán giả định 750.000₫, tiền công giả định 200.000₫/3 giờ).
           </p>
         </div>
 

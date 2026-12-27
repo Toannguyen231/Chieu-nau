@@ -26,6 +26,7 @@ export default function Footer() {
             <li><Link to="/san-pham">Sản phẩm</Link></li>
             <li><Link to="/qua-tang-doanh-nghiep">Quà doanh nghiệp</Link></li>
             <li><Link to="/tac-dong-xa-hoi">Tác động xã hội</Link></li>
+            <li><Link to="/iot">Quy trình IoT chống mốc</Link></li>
             <li><Link to="/cam-nang">Cẩm nang</Link></li>
             <li><Link to="/admin" style={{ opacity: 0.75, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>🔐 Quản trị hệ thống</Link></li>
           </ul>
@@ -43,13 +44,13 @@ export default function Footer() {
             </li>
             <li>
               <span className="footer-contact-icon">🌐</span>
-              <span><a href="https://www.facebook.com/search/top/?q=Chi%E1%BA%BFu%20N%E1%BA%ABu" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>Chiếu Nẫu Official</a></span>
+              <span><a href="https://www.facebook.com/profile.php?id=61593590940438" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>Chiếu Nẫu Official</a></span>
             </li>
           </ul>
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© 2024 Chiếu Nẫu — Gìn Nghề Giữ Sinh Kế. Bảo lưu mọi quyền.</p>
+        <p>© 2026 Chiếu Nẫu — Gìn Nghề Giữ Sinh Kế (BizSpark Initiative 2026). Bảo lưu mọi quyền.</p>
       </div>
     </footer>
   )

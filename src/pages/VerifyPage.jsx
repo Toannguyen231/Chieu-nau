@@ -38,12 +38,15 @@ export default function VerifyPage() {
     return decodedText.trim()
   }
 
-  // Tra cứu sản phẩm theo ID hoặc slug
+  // Tra cứu sản phẩm theo ID, slug chính hoặc aliasSlugs
   const lookupProduct = (code) => {
     if (!code) return null
     const query = code.trim().toLowerCase()
     return products.find(
-      (p) => String(p.id) === query || p.slug.toLowerCase() === query
+      (p) =>
+        String(p.id) === query ||
+        p.slug.toLowerCase() === query ||
+        (Array.isArray(p.aliasSlugs) && p.aliasSlugs.some((alias) => alias.toLowerCase() === query))
     )
   }
 
@@ -404,12 +407,12 @@ export default function VerifyPage() {
         </div>
 
         {/* Form nhập mã tay */}
-        <form onSubmit={handleVerify} style={{ display: 'flex', gap: '10px', marginBottom: '2rem' }}>
+        <form onSubmit={handleVerify} style={{ display: 'flex', gap: '10px', marginBottom: '1rem' }}>
           <input
             type="text"
             value={inputCode}
             onChange={(e) => setInputCode(e.target.value)}
-            placeholder="Nhập ID (1, 2, 3...) hoặc slug (tui-xach-coi, quat-coi...)"
+            placeholder="Nhập ID (1, 2, 3, 4) hoặc mã (coi-nang-ban-me, quat-coi-tho-cam...)"
             style={{
               flex: 1,
               padding: '12px 16px',
@@ -443,6 +446,34 @@ export default function VerifyPage() {
             Kiểm tra
           </button>
         </form>
+
+        {/* Chọn nhanh mã sản phẩm mẫu */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '2rem' }}>
+          <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Tra cứu nhanh:</span>
+          {products.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => {
+                setInputCode(p.slug)
+                setSearchedProduct(p)
+                setHasSearched(true)
+              }}
+              style={{
+                padding: '5px 12px',
+                borderRadius: '999px',
+                border: '1px solid rgba(45, 90, 45, 0.28)',
+                backgroundColor: '#ffffff',
+                color: 'var(--primary)',
+                fontSize: '0.8rem',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              {p.name}
+            </button>
+          ))}
+        </div>
 
         {/* Kết quả xác thực */}
         {hasSearched && (
@@ -533,6 +564,18 @@ export default function VerifyPage() {
                     </div>
                   </div>
                 )}
+
+                <div style={{ marginTop: '18px', padding: '14px 16px', borderRadius: '12px', backgroundColor: '#f5f7f2', border: '1px solid rgba(45,90,45,0.16)' }}>
+                  <h4 style={{ margin: '0 0 6px 0', fontSize: '0.92rem', color: 'var(--primary-dark)' }}>
+                    🛡️ Quy chuẩn bảo quản chống mốc IoT & Kiểm định QC Chiếu Nẫu
+                  </h4>
+                  <p style={{ margin: '0 0 8px 0', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    Sản phẩm đi qua quy trình 7 bước bảo quản không hóa chất tại làng nghề Phú Tân & HTX An Cư (giám sát ẩm kho bằng cảm biến ESP32 + SHT30 qua sóng LoRa – 4G, đóng gói bao bì giấy kèm gói hút ẩm silica, thẻ báo ẩm và kiểm định QC về mốc, mùi hôi, sẫm màu, độ đều màu và mép bung).
+                  </p>
+                  <Link to="/iot" style={{ fontSize: '0.84rem', color: 'var(--primary)', fontWeight: 700, textDecoration: 'none' }}>
+                    Xem chi tiết Quy trình IoT chống mốc →
+                  </Link>
+                </div>
               </div>
             ) : (
               <div

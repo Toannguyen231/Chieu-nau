@@ -63,9 +63,9 @@ const steps = [
     icon: '✨',
     image: '/assets/images/hero_banner.jpg',
     imageCaption: 'Bộ sưu tập thời trang & quà tặng phong cách sống',
-    detail: 'Từ chiếc chiếu thô truyền thống, sợi cói Phú Tân được tạo tác thành các dòng sản phẩm thời trang và lifestyle trung–cao cấp, chi trả 200.000₫ tiền công/sản phẩm (tăng giá trị giờ công gấp 11.9 lần so với dệt chiếu thô, từ 5.625₫ lên 66.667₫/giờ).',
-    highlight: 'Nâng giá trị tiền công lên 66.667₫/giờ (SDG 1 & 8)',
-    stat: '11.9x giá trị giờ công thợ'
+    detail: 'Từ chiếc chiếu truyền thống biên lợi nhuận thấp, sợi cói Phú Tân được tạo tác thành các dòng sản phẩm thời trang và đồ gia dụng trung–cao cấp kết hợp họa tiết Đông Hồ & Chăm Pa, tiền công giả định 200.000₫/túi (khoảng 66.000₫/giờ — cao hơn gần 12 lần so với mức 5.625₫/giờ của dệt chiếu truyền thống).',
+    highlight: 'Nâng thu nhập lên khoảng 66.000₫/giờ (SDG 1.4 & SDG 8)',
+    stat: 'Gần 12x thu nhập/giờ lao động'
   }
 ]
 

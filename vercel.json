@@ -33,6 +33,7 @@
     { "source": "/san-pham.html", "destination": "/san-pham", "permanent": true },
     { "source": "/qua-tang-doanh-nghiep.html", "destination": "/qua-tang-doanh-nghiep", "permanent": true },
     { "source": "/tac-dong-xa-hoi.html", "destination": "/tac-dong-xa-hoi", "permanent": true },
+    { "source": "/iot.html", "destination": "/iot", "permanent": true },
     { "source": "/cam-nang.html", "destination": "/cam-nang", "permanent": true },
     { "source": "/quet-ma.html", "destination": "/quet-ma", "permanent": true }
   ],

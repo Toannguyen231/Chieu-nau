@@ -28,6 +28,7 @@ import OrderSuccessPage from './pages/OrderSuccessPage'
 import AccountPage from './pages/AccountPage'
 import OfflinePage from './pages/OfflinePage'
 import VerifyPage from './pages/VerifyPage'
+import IoTProcessPage from './pages/IoTProcessPage'
 
 import AdminLogin from './pages/admin/AdminLogin'
 import AdminDashboard from './pages/admin/AdminDashboard'
@@ -57,6 +58,7 @@ function App() {
     '/san-pham',
     '/qua-tang-doanh-nghiep',
     '/tac-dong-xa-hoi',
+    '/iot',
     '/cam-nang'
   ].includes(location.pathname)
   usePageReveals([location.pathname, location.search])
@@ -84,6 +86,8 @@ function App() {
         <Route path="/qua-tang-doanh-nghiep.html" element={<Navigate to="/qua-tang-doanh-nghiep" replace />} />
         <Route path="/tac-dong-xa-hoi" element={<SocialImpactPage />} />
         <Route path="/tac-dong-xa-hoi.html" element={<Navigate to="/tac-dong-xa-hoi" replace />} />
+        <Route path="/iot" element={<IoTProcessPage />} />
+        <Route path="/iot.html" element={<Navigate to="/iot" replace />} />
         <Route path="/cam-nang" element={<GuidePage />} />
         <Route path="/cam-nang.html" element={<Navigate to="/cam-nang" replace />} />
         <Route path="/gio-hang" element={<CartPage />} />

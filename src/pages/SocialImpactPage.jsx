@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import HeroSection from '../components/ui/HeroSection'
 import SocialLinks from '../components/ui/SocialLinks'
 import SocialImpactBento from '../components/ui/SocialImpactBento'
@@ -14,7 +15,7 @@ export default function SocialImpactPage() {
       <HeroSection
         badge="Báo cáo Tác động Xã hội & Sinh kế"
         title='Tác Động Xã Hội <em>& Giá Trị Sinh Kế</em>'
-        subtitle="Mô hình chuyển hóa giá trị lao động thủ công — từ 5.625đ/giờ dệt chiếu thô lên 66.667đ/giờ với sản phẩm cói cao cấp, bảo tồn bền vững làng nghề hơn 100 năm ven đầm Ô Loan."
+        subtitle="Đo lường bằng giá trị kinh tế trên mỗi giờ lao động của người thợ — từ 5.625 đồng/giờ dệt chiếu thủ công truyền thống lên khoảng 66.000 đồng/giờ (cao hơn gần 12 lần) với túi cói Chiếu Nẫu."
         image="/assets/images/hero_social_impact.jpg"
         inner
       />
@@ -30,67 +31,57 @@ export default function SocialImpactPage() {
       <section className="section">
         <div className="section-inner">
           <Reveal className="section-header">
-            <span className="section-label">Mô hình kinh tế lao động</span>
+            <span className="section-label">Đòn bẩy thu nhập theo giờ lao động</span>
             <h2 className="section-title">So Sánh Giá Trị Giờ Lao Động Nghệ Nhân</h2>
             <div className="section-divider"></div>
             <p className="section-description">
-              Dựa trên khảo sát thực tế được ghi nhận bởi Báo Thanh Niên (2024), VnExpress và Báo Làng Nghề Việt tại làng nghề chiếu cói Phú Tân, xã An Cư, Tuy An, Phú Yên.
+              Đối chiếu trực tiếp từ số liệu trong hồ sơ dự án Chiếu Nẫu (BizSpark Initiative 2026) dựa trên khảo sát tại làng nghề dệt chiếu cói Phú Tân, xã An Cư, huyện Tuy An, tỉnh Phú Yên.
             </p>
           </Reveal>
 
-          <div style={{ maxWidth: '900px', margin: '0 auto', overflowX: 'auto' }}>
+          <div style={{ maxWidth: '920px', margin: '0 auto', overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: '#ffffff', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--shadow-md)', border: '1px solid rgba(0,0,0,0.08)' }}>
               <thead>
                 <tr style={{ backgroundColor: 'var(--primary)', color: '#ffffff', textAlign: 'left' }}>
-                  <th style={{ padding: '16px 20px', fontSize: '0.95rem' }}>Chỉ số kinh tế (trong 8 giờ làm việc)</th>
+                  <th style={{ padding: '16px 20px', fontSize: '0.95rem' }}>Chỉ tiêu so sánh</th>
                   <th style={{ padding: '16px 20px', fontSize: '0.95rem', backgroundColor: '#3e4a3e' }}>Dệt chiếu thủ công truyền thống</th>
-                  <th style={{ padding: '16px 20px', fontSize: '0.95rem', backgroundColor: 'var(--accent-warm)' }}>Mô hình sản phẩm Chiếu Nẫu</th>
+                  <th style={{ padding: '16px 20px', fontSize: '0.95rem', backgroundColor: 'var(--accent-warm)', color: '#1a2e1a' }}>Làm túi cói dự án Chiếu Nẫu (giả định)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr style={{ borderBottom: '1px solid #f0f0f0' }}>
-                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>Sản lượng trong 8 giờ</td>
-                  <td style={{ padding: '14px 20px', color: '#666' }}>3 đôi chiếu (cần 2 người phối hợp)</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--primary)', fontWeight: 700 }}>≈ 2.67 túi / thảm cói cao cấp</td>
+                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>Thời gian hoàn thành</td>
+                  <td style={{ padding: '14px 20px', color: '#666' }}>8 giờ cho 3 đôi chiếu (khoảng 2,67 giờ/đôi)</td>
+                  <td style={{ padding: '14px 20px', color: 'var(--primary)', fontWeight: 700 }}>Khoảng 3 giờ lao động trực tiếp/túi</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #f0f0f0', backgroundColor: '#faf9f6' }}>
-                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>Giá bán trung bình / đơn vị</td>
-                  <td style={{ padding: '14px 20px', color: '#666' }}>50.000 – 60.000₫ / cặp chiếu</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--primary)', fontWeight: 700 }}>550.000 – 750.000₫ / túi cao cấp</td>
+                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>Năng suất lao động</td>
+                  <td style={{ padding: '14px 20px', color: '#666' }}>0,375 đôi chiếu/giờ</td>
+                  <td style={{ padding: '14px 20px', color: 'var(--primary)', fontWeight: 700 }}>1 túi/3 giờ</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #f0f0f0' }}>
-                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>Tổng giá trị tạo ra / 8 giờ</td>
-                  <td style={{ padding: '14px 20px', color: '#666' }}>150.000 – 180.000₫</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--primary)', fontWeight: 700 }}>≈ 2.000.000₫ (Gấp 11–13 lần)</td>
-                </tr>
-                <tr style={{ borderBottom: '1px solid #f0f0f0', backgroundColor: '#faf9f6' }}>
-                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>Tiền công trực tiếp cho thợ / đơn vị</td>
-                  <td style={{ padding: '14px 20px', color: '#c0392b' }}>15.000₫ / cặp (45.000₫ cho 3 cặp)</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--accent-warm)', fontWeight: 700 }}>200.000₫ / túi (3 giờ công tỉ mỉ)</td>
-                </tr>
-                <tr style={{ borderBottom: '1px solid #f0f0f0' }}>
-                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>Tiền công nhận được trong 8 giờ</td>
-                  <td style={{ padding: '14px 20px', color: '#c0392b' }}>45.000₫ / ngày làm việc</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--accent-warm)', fontWeight: 700 }}>≈ 533.333₫ / 8 giờ lao động</td>
+                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>Giá bán / Tiền công</td>
+                  <td style={{ padding: '14px 20px', color: '#c0392b' }}>Tiền công 45.000 đồng cho 3 đôi chiếu (giá bán 50.000–60.000 đồng/cặp; chiếu dệt máy 130.000–160.000 đồng/cặp)</td>
+                  <td style={{ padding: '14px 20px', color: 'var(--primary)', fontWeight: 700 }}>Giá bán giả định 750.000 đồng/túi; tiền công giả định 200.000 đồng/túi</td>
                 </tr>
                 <tr style={{ backgroundColor: '#eaf4ea', borderTop: '2px solid var(--primary)' }}>
                   <td style={{ padding: '16px 20px', fontWeight: 700, color: 'var(--primary-dark)', fontSize: '1.05rem' }}>
-                    Tiền công bình quân mỗi giờ
+                    Thu nhập bình quân/giờ
                   </td>
                   <td style={{ padding: '16px 20px', color: '#c0392b', fontWeight: 700 }}>
-                    5.625₫ / giờ
+                    5.625 đồng/giờ
                   </td>
-                  <td style={{ padding: '16px 20px', color: 'var(--primary)', fontWeight: 800, fontSize: '1.15rem' }}>
-                    66.667₫ / giờ <span style={{ fontSize: '0.85rem', color: 'var(--accent-warm)' }}>(Tăng ~11.9 lần)</span>
+                  <td style={{ padding: '16px 20px', color: 'var(--primary)', fontWeight: 800, fontSize: '1.12rem' }}>
+                    Khoảng 66.000 đồng/giờ <span style={{ fontSize: '0.85rem', color: '#8a5a2b' }}>(cao hơn gần 12 lần)</span>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div style={{ maxWidth: '850px', margin: '2rem auto 0 auto', padding: '1.5rem', borderRadius: '12px', backgroundColor: '#f5f7f2', borderLeft: '4px solid var(--primary)' }}>
-            <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-primary)', lineHeight: 1.6 }}>
-              <strong>Bản chất tác động xã hội:</strong> Chiếu Nẫu không chạy đua bán túi giá cao để tối đa hóa biên lợi nhuận đơn thuần, mà tập trung <em>tái phân bổ giá trị gia tăng trực tiếp cho nghệ nhân</em> (200.000₫/sản phẩm). Khi tiền công theo giờ tăng xứng đáng với tay nghề, nghề dệt chiếu mới đủ sức hấp dẫn kinh tế để giữ chân thế hệ trẻ tiếp nối.
+          <div style={{ maxWidth: '920px', margin: '2rem auto 0 auto', padding: '1.5rem', borderRadius: '12px', backgroundColor: '#f5f7f2', borderLeft: '4px solid var(--primary)' }}>
+            <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-primary)', lineHeight: 1.65 }}>
+              <strong>Thực trạng quy mô làng nghề Phú Tân:</strong> Theo Tạp chí điện tử Làng nghề Việt (2024), toàn làng duy trì <strong>219 hộ gia đình</strong> với trên <strong>550 lao động trực tiếp</strong> — giảm so với giai đoạn năm 2018 từng ghi nhận hơn 600 lao động, tổng giá trị tiêu thụ bình quân trên 5,3 tỷ đồng/năm và thu nhập bình quân khoảng 4 triệu đồng/người/tháng (VnExpress). Chiếu Nẫu không so sánh giá bán đơn thuần giữa một chiếc túi và một đôi chiếu, mà đo lường trực tiếp bằng giá trị kinh tế tạo ra trên mỗi giờ lao động của người thợ.
             </p>
           </div>
         </div>
@@ -133,7 +124,7 @@ export default function SocialImpactPage() {
                 </div>
                 <div>
                   <h4 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--primary-dark)' }}>Nghệ nhân Phạm Thị Huệ (65 tuổi)</h4>
-                  <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Thế hệ thứ 5 làm nghề chiếu cói Phú Tân</span>
+                  <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Đời thứ 5 làm nghề chiếu cói Phú Tân • Thu nhập hơn 3 triệu đồng/tháng</span>
                 </div>
               </div>
               <p style={{ fontStyle: 'italic', color: 'var(--text-primary)', lineHeight: 1.6 }}>
@@ -181,25 +172,44 @@ export default function SocialImpactPage() {
           <div className="values-grid stagger-children">
             <div className="value-card" style={{ borderTop: '4px solid #e5243b' }}>
               <div className="value-icon" style={{ color: '#e5243b' }}>🎯</div>
-              <h3 style={{ color: '#e5243b' }}>SDG 1 — Xóa Nghèo (Target 1.4)</h3>
+              <h3 style={{ color: '#e5243b' }}>SDG 1 — Xóa Nghèo (Mục tiêu 1.4)</h3>
               <p>
-                Không tiếp cận theo nghĩa trợ cấp tài chính tạm thời, Chiếu Nẫu tạo ra <strong>nguồn sinh kế có thu nhập tốt hơn và ổn định hơn</strong> từ chính kỹ năng dệt cói sẵn có của bà con Phú Tân. Nâng cao năng lực kinh tế tự chủ cho 219 hộ gia đình, giảm nguy cơ bỏ xứ tha hương.
+                Tiếp cận nguồn lực kinh tế và cơ hội sinh kế bền vững: biến kỹ năng thủ công sẵn có của 219 hộ dân làng Phú Tân thành thu nhập ổn định hơn mà không chỉ dựa vào hỗ trợ tài chính tạm thời.
               </p>
             </div>
             <div className="value-card" style={{ borderTop: '4px solid #a21942' }}>
               <div className="value-icon" style={{ color: '#a21942' }}>💼</div>
-              <h3 style={{ color: '#a21942' }}>SDG 8 — Việc Làm Tốt & Tăng Trưởng</h3>
+              <h3 style={{ color: '#a21942' }}>SDG 8 — Việc Làm Tốt & Tăng Trưởng Kinh Tế</h3>
               <p>
-                Chuyển từ mô hình khoán công số lượng giá rẻ sang mô hình <strong>xác định tiền công dựa trên thời gian lao động, kỹ năng và tính độc bản</strong> của tác phẩm (66.667₫/giờ). Khi dự án nhân rộng, việc làm lan tỏa đến các công đoạn sơ chế, phơi sấy, QC và logistics địa phương.
+                Xác định tiền công dựa trên thời gian lao động, kỹ năng và độ phức tạp của sản phẩm (khoảng <strong>66.000 đồng/giờ</strong> so với 5.625 đồng/giờ dệt chiếu truyền thống), tạo động lực kinh tế để thế hệ trẻ tiếp nối nghề truyền thống.
               </p>
             </div>
-            <div className="value-card" style={{ borderTop: '4px solid #bf8b2e' }}>
-              <div className="value-icon" style={{ color: '#bf8b2e' }}>♻️</div>
-              <h3 style={{ color: '#bf8b2e' }}>SDG 12 — Tiêu Dùng & Sản Xuất Bền Vững</h3>
+            <div className="value-card" style={{ borderTop: '4px solid #2d5a2d' }}>
+              <div className="value-icon" style={{ color: '#2d5a2d' }}>♻️</div>
+              <h3 style={{ color: '#2d5a2d' }}>Thực Hành Kinh Tế Tuần Hoàn</h3>
               <p>
-                Khai thác vùng nguyên liệu 25 ha cói ven đầm Ô Loan với quy trình sinh thái 100%: nhuộm thảo mộc tự nhiên, không hóa chất độc hại, phơi nắng tự nhiên và tận dụng phần cói ngắn dệt chiếu để làm đĩa thảm lót nhỏ — tối ưu hóa kinh tế tuần hoàn.
+                Tận dụng phần cói ngắn loại ra trong quá trình chọn nguyên liệu để chế tác các sản phẩm nhỏ như lót nồi, lót ly; bảo quản kho hoàn toàn bằng vôi bột, hun bồ kết và hệ thống IoT chống mốc không hóa chất.
               </p>
             </div>
+          </div>
+
+          {/* Cộng hưởng chiến lược Kinh doanh Di sản & IoT */}
+          <div style={{ marginTop: '3rem', padding: '2rem', borderRadius: '16px', backgroundColor: '#f5f7f2', border: '1px solid rgba(45,90,45,0.16)' }}>
+            <span className="section-label">Cấu trúc vận hành khép kín</span>
+            <h3 style={{ margin: '0.4rem 0 1rem 0', fontSize: '1.4rem', color: 'var(--primary-dark)' }}>
+              Sự Cộng Hưởng Giữa Kinh Doanh Di Sản & Công Nghệ IoT Chống Mốc
+            </h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '1.5rem' }}>
+              <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-primary)', lineHeight: 1.65 }}>
+                <strong>Bảo vệ giá trị phân khúc cao cấp:</strong> Định vị túi cói 750.000₫ hay bao bì quà tặng doanh nghiệp đòi hỏi sự đồng nhất tuyệt đối về độ khô, màu sắc và không có mùi mốc. Hệ thống IoT giúp triệt tiêu rủi ro hư hỏng hàng hóa, giảm chi phí nhuộm lại và bảo vệ uy tín thương hiệu.
+              </p>
+              <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-primary)', lineHeight: 1.65 }}>
+                <strong>Củng cố giữ nghề liên thế hệ:</strong> Nghệ nhân lớn tuổi được giải phóng khỏi nỗi lo trực thời tiết ban đêm để tiếp tục truyền dạy kỹ thuật thủ công, trong khi thanh niên địa phương (Tổ trẻ) có thêm công việc gắn với công nghệ — vận hành cảm biến, theo dõi dữ liệu và làm mã QR kèm phụ cấp ổn định ngay tại quê hương Phú Tân.
+              </p>
+            </div>
+            <Link to="/iot" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '0.7rem 1.4rem', borderRadius: '10px', backgroundColor: 'var(--primary)', color: '#fff', fontWeight: 600 }}>
+              Xem chi tiết Quy trình IoT Chống Mốc →
+            </Link>
           </div>
         </div>
       </section>
