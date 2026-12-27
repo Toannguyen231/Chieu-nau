@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../../contexts/CartContext'
+import { BrandIcon, IconMedallion } from './BrandIcon'
 import { formatPrice } from '../../utils/api'
 
 export default function CartDrawer() {
@@ -10,14 +11,14 @@ export default function CartDrawer() {
       <div className={`cart-drawer-overlay ${drawerOpen ? 'active' : ''}`} onClick={closeDrawer}></div>
       <div className={`cart-drawer ${drawerOpen ? 'active' : ''}`}>
         <div className="cart-drawer-header">
-          <h3>🛒 Giỏ hàng ({cartCount})</h3>
+          <h3 className="icon-inline-row"><BrandIcon name="cart" size="md" weight="duotone" color="#2d5a2d" /><span>Giỏ hàng ({cartCount})</span></h3>
           <button className="cart-drawer-close" onClick={closeDrawer} aria-label="Đóng">✕</button>
         </div>
 
         <div className="cart-drawer-body">
           {cart.length === 0 ? (
             <div className="cart-empty">
-              <div className="cart-empty-icon">🛍️</div>
+              <div className="cart-empty-icon"><IconMedallion name="bag" tone="primary" size="lg" /></div>
               <p>Giỏ hàng trống</p>
               <Link to="/san-pham" className="btn-shop" onClick={closeDrawer}>Mua sắm ngay</Link>
             </div>

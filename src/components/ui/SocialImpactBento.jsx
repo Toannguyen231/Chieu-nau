@@ -1,4 +1,5 @@
 import { useCounter } from '../../hooks/useAnimations'
+import { IconMedallion } from './BrandIcon'
 
 function AnimatedMetric({ target, suffix = '', label }) {
   const ref = useCounter(target, suffix)
@@ -41,7 +42,7 @@ export default function SocialImpactBento() {
 
         {/* Card 2: Tiền công tăng gần 12 lần */}
         <div className="bento-card bento-card--stat">
-          <div className="bento-icon-wrap">📈</div>
+          <div className="bento-icon-wrap"><IconMedallion name="trend" tone="brass" size="md" /></div>
           <div className="bento-metric">
             <span className="bento-metric-num">~12×</span>
             <span className="bento-metric-label">Thu nhập bình quân/giờ cao hơn gần 12 lần</span>
@@ -53,7 +54,7 @@ export default function SocialImpactBento() {
 
         {/* Card 3: 25 ha cánh đồng cói */}
         <div className="bento-card bento-card--eco">
-          <div className="bento-icon-wrap">🌾</div>
+          <div className="bento-icon-wrap"><IconMedallion name="grains" tone="primary" size="md" /></div>
           <AnimatedMetric target={25} suffix=" ha" label="Vùng nguyên liệu cói tự nhiên" />
           <p className="bento-stat-sub">
             Cánh đồng cói Phú Tân ven đầm Ô Loan được phơi 2–3 nắng to dẻo dai, lên màu mật ong ấm áp, hoàn toàn không hóa chất hay sợi nhựa PE/PP.
@@ -62,7 +63,7 @@ export default function SocialImpactBento() {
 
         {/* Card 4: UN SDGs 1 & 8 */}
         <div className="bento-card bento-card--impact">
-          <div className="bento-icon-wrap">🎯</div>
+          <div className="bento-icon-wrap"><IconMedallion name="target" tone="earth" size="md" /></div>
           <div className="bento-metric">
             <span className="bento-metric-num" style={{ fontSize: '1.85rem' }}>SDG 1 & 8</span>
             <span className="bento-metric-label">Mục tiêu Phát triển Bền vững LHQ</span>
@@ -74,7 +75,7 @@ export default function SocialImpactBento() {
 
         {/* Card 5: Kế thừa hơn 100 năm di sản */}
         <div className="bento-card bento-card--heritage">
-          <div className="bento-icon-wrap">🏮</div>
+          <div className="bento-icon-wrap"><IconMedallion name="lotus" tone="brass" size="md" /></div>
           <div className="bento-metric">
             <span className="bento-metric-num">100+ Năm</span>
             <span className="bento-metric-label">Di sản dệt chiếu được gìn giữ</span>

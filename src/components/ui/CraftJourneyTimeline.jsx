@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { playWoodTap } from '../../utils/audioEffects'
+import { BrandIcon } from './BrandIcon'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -12,7 +13,7 @@ const steps = [
     badge: 'Bước 01',
     title: 'Gieo Trồng & Tuyển Chọn Cói',
     tagline: 'Cánh đồng cói 25 ha ven đầm Ô Loan',
-    icon: '🌱',
+    icon: 'plant',
     image: '/assets/images/hero_social_impact.jpg',
     imageCaption: 'Cánh đồng cói Phú Tân ven đầm Ô Loan, xã An Cư, Tuy An',
     detail: 'Tại làng nghề Phú Tân (xã An Cư, huyện Tuy An, tỉnh Phú Yên), cây cói được canh tác tự nhiên ven đầm Ô Loan. Nghệ nhân cắt cói ở vùng nước mặn sình bùn từ 2–3 giờ sáng (hai vụ chính tháng 5 và tháng 7 âm lịch), chọn từng cọng cói già thân tròn đều, sợi dai.',
@@ -25,7 +26,7 @@ const steps = [
     badge: 'Bước 02',
     title: 'Chẻ Sợi & Phơi Nắng Gió Xứ Nẫu',
     tagline: 'Phơi 2–3 nắng tốt kết hợp trạm đo ẩm LoRa năng lượng mặt trời',
-    icon: '☀️',
+    icon: 'sun',
     image: '/assets/images/iot_drying_yard.jpg',
     imageCaption: 'Sân phơi cói Phú Tân bên đầm Ô Loan cùng cảm biến LoRa ngoài trời',
     detail: 'Cói tươi sau khi chẻ sợi được trải phơi 2–3 nắng tốt để sợi khô kiệt tự nhiên, lên màu mật ong chuẩn và ăn màu nhuộm. Kết hợp trạm đo ẩm LoRa ngoài sân phơi giúp bà con chủ động thu cói vào hiên ngay khi trời chuyển mưa.',
@@ -38,7 +39,7 @@ const steps = [
     badge: 'Bước 03',
     title: 'Nhuộm Màu & Phơi Khô Lõi Lần 2',
     tagline: 'Họa tiết Đông Hồ, Chăm Pa & bảng sắc thổ cẩm',
-    icon: '🎨',
+    icon: 'palette',
     image: '/assets/images/hero_care_guide.jpg',
     imageCaption: 'Nhuộm sắc văn hóa & kiểm soát ẩm chặt chẽ trước khi đưa lên khung dệt',
     detail: 'Những bó cói được nhúng vào nồi nước màu đang sôi với các tông màu lấy cảm hứng từ văn hóa bản địa, sau đó phơi khô hẳn từ lõi (ngưỡng an toàn ≤ 60%) rồi mới cuộn lại hoặc đưa vào dệt để tuyệt đối không phát sinh mốc ngầm.',
@@ -51,7 +52,7 @@ const steps = [
     badge: 'Bước 04',
     title: 'Đan Tay Thủ Công Truyền Đời',
     tagline: 'Kỹ thuật hơn 100 năm di sản làng nghề Phú Tân',
-    icon: '🪵',
+    icon: 'craft',
     image: '/assets/images/artisan_weaving.jpg',
     imageCaption: 'Bàn tay nghệ nhân Phú Tân giữ trọn bí quyết nghề truyền đời',
     detail: 'Giữ nguyên toàn bộ bí quyết dệt, đan ô vuông (basket-weave), đan xoáy ốc (coiling), đan xòe nan, bo mép và may viền tay tại nhà dân. Chiếu Nẫu không mở xưởng riêng cạnh tranh mà đặt hàng theo lô qua HTX An Cư.',
@@ -64,7 +65,7 @@ const steps = [
     badge: 'Bước 05',
     title: 'Cách Tân Sản Phẩm & Chuẩn QC Xuất Xưởng',
     tagline: 'Cối Nắng Ban Mê, Quạt Thổ Cẩm, Thảm Mặt Trời & Đóng gói QR',
-    icon: '✨',
+    icon: 'sparkle',
     image: '/assets/images/iot_packaging_qr.jpg',
     imageCaption: 'Đóng gói giấy sinh thái kèm gói hút ẩm silica, thẻ báo ẩm & mã QR Chiếu Nẫu',
     detail: 'Từ chiếu truyền thống biên lợi nhuận thấp, sợi cói Phú Tân trở thành sản phẩm phân khúc trung–cao cấp với tiền công giả định 200.000₫/túi (khoảng 66.000₫/giờ — cao hơn gần 12 lần mức 5.625₫/giờ), kiểm định QC chặt chẽ trước khi đến tay khách hàng.',
@@ -140,7 +141,7 @@ export default function CraftJourneyTimeline() {
               >
                 <div className="scrolly-step-top">
                   <span className="scrolly-step-badge">
-                    <span>{step.icon}</span>
+                    <BrandIcon name={step.icon} size="xs" weight="duotone" />
                     {step.badge} / 05
                   </span>
                   <span className="scrolly-step-stat">{step.stat}</span>
@@ -177,14 +178,14 @@ export default function CraftJourneyTimeline() {
                   CÔNG ĐOẠN {current.stepNum} / 05
                 </span>
                 <span className="scrolly-stage-icon" aria-hidden="true">
-                  {current.icon}
+                  <BrandIcon name={current.icon} size="md" weight="duotone" color="#f3dfb8" />
                 </span>
               </div>
 
               <div className="scrolly-stage-caption">
                 <span className="scrolly-stage-tagline">{current.tagline}</span>
                 <h3>{current.title}</h3>
-                <p>📍 {current.imageCaption}</p>
+                <p className="icon-inline-row"><BrandIcon name="pin" size="xs" weight="duotone" color="#e6cb97" /><span>{current.imageCaption}</span></p>
                 <div className="scrolly-stage-progress" aria-hidden="true">
                   {steps.map((s, i) => (
                     <span

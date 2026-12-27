@@ -1,5 +1,6 @@
 import HeroSection from '../components/ui/HeroSection'
 import SocialLinks from '../components/ui/SocialLinks'
+import { IconMedallion } from '../components/ui/BrandIcon'
 import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import { giftSets } from '../data/products'
 import { useCart } from '../contexts/CartContext'
@@ -71,10 +72,10 @@ export default function B2BGiftsPage() {
             <div className="section-divider"></div>
           </Reveal>
           <div className="values-grid stagger-children">
-            <div className="value-card"><div className="value-icon">🏷️</div><h3>Gắn Logo Doanh Nghiệp</h3><p>Quà Tết, quà Trung thu, quà tri ân khách hàng gắn logo thương hiệu trên sản phẩm thủ công cói Phú Tân.</p></div>
-            <div className="value-card"><div className="value-icon">📦</div><h3>Bao Bì Cói Cho Thương Hiệu</h3><p>Hộp/giỏ cói làm bao bì cho thương hiệu trà, cà phê, bánh trung thu, mỹ phẩm thiên nhiên và đặc sản địa phương.</p></div>
-            <div className="value-card"><div className="value-icon">🤝</div><h3>MOQ Nhỏ/Vừa & Đơn Thử Nghiệm</h3><p>Trong khi các đối thủ lớn thường yêu cầu MOQ từ 100 sản phẩm/mẫu trở lên, Chiếu Nẫu linh hoạt phục vụ các đơn nhỏ/vừa và đơn thử nghiệm cho doanh nghiệp, nhà nhập khẩu và cửa hàng độc lập quốc tế.</p></div>
-            <div className="value-card"><div className="value-icon">🛡️</div><h3>Đóng Gói Chuẩn QC & Mã QR</h3><p>Bao bì giấy kèm gói hút ẩm silica, thẻ báo ẩm và mã QR Chiếu Nẫu kể chuyện cánh đồng cói Phú Tân cùng tên nghệ nhân thực hiện.</p></div>
+            <div className="value-card"><div className="value-icon"><IconMedallion name="tag" tone="brass" size="md" /></div><h3>Gắn Logo Doanh Nghiệp</h3><p>Quà Tết, quà Trung thu, quà tri ân khách hàng gắn logo thương hiệu trên sản phẩm thủ công cói Phú Tân.</p></div>
+            <div className="value-card"><div className="value-icon"><IconMedallion name="package" tone="primary" size="md" /></div><h3>Bao Bì Cói Cho Thương Hiệu</h3><p>Hộp/giỏ cói làm bao bì cho thương hiệu trà, cà phê, bánh trung thu, mỹ phẩm thiên nhiên và đặc sản địa phương.</p></div>
+            <div className="value-card"><div className="value-icon"><IconMedallion name="handshake" tone="earth" size="md" /></div><h3>MOQ Nhỏ/Vừa & Đơn Thử Nghiệm</h3><p>Trong khi các đối thủ lớn thường yêu cầu MOQ từ 100 sản phẩm/mẫu trở lên, Chiếu Nẫu linh hoạt phục vụ các đơn nhỏ/vừa và đơn thử nghiệm cho doanh nghiệp, nhà nhập khẩu và cửa hàng độc lập quốc tế.</p></div>
+            <div className="value-card"><div className="value-icon"><IconMedallion name="shield" tone="primary" size="md" /></div><h3>Đóng Gói Chuẩn QC & Mã QR</h3><p>Bao bì giấy kèm gói hút ẩm silica, thẻ báo ẩm và mã QR Chiếu Nẫu kể chuyện cánh đồng cói Phú Tân cùng tên nghệ nhân thực hiện.</p></div>
           </div>
         </div>
       </section>
@@ -92,17 +93,17 @@ export default function B2BGiftsPage() {
           </Reveal>
           <div className="values-grid stagger-children">
             <div className="value-card" style={{ textAlign: 'left' }}>
-              <div className="value-icon">🏨</div>
+              <div className="value-icon"><IconMedallion name="hotel" tone="earth" size="md" /></div>
               <h3>Không Gian Lưu Trú & Ẩm Thực</h3>
               <p>Đồ trang trí, nội thất, thảm, khay cói thủ công cho khách sạn, resort, homestay, villa, nhà hàng, quán café và spa.</p>
             </div>
             <div className="value-card" style={{ textAlign: 'left' }}>
-              <div className="value-icon">🎨</div>
+              <div className="value-icon"><IconMedallion name="palette" tone="brass" size="md" /></div>
               <h3>Workshop Thủ Công & CSR</h3>
               <p>Tổ chức workshop trải nghiệm thủ công cho doanh nghiệp (CSR, team building), trường học và khách du lịch.</p>
             </div>
             <div className="value-card" style={{ textAlign: 'left' }}>
-              <div className="value-icon">🌍</div>
+              <div className="value-icon"><IconMedallion name="globe" tone="primary" size="md" /></div>
               <h3>Cung Ứng Nguyên Liệu & Xuất Khẩu</h3>
               <p>Cung cấp cói nguyên liệu, tấm cói hoặc bán thành phẩm cho studio thiết kế và hướng tới thị trường quốc tế dài hạn.</p>
             </div>

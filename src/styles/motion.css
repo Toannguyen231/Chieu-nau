@@ -609,3 +609,140 @@
     transform: none !important;
   }
 }
+
+/* ========================================
+   CHIẾU NẪU — Unified Phosphor Icon System
+   Design Tokens (design-system + ui-ux-pro-max)
+   ======================================== */
+:root {
+  --icon-xs: 15px;
+  --icon-sm: 18px;
+  --icon-md: 22px;
+  --icon-lg: 26px;
+  --icon-xl: 30px;
+
+  --medallion-primary-bg: rgba(45, 90, 45, 0.08);
+  --medallion-primary-border: rgba(45, 90, 45, 0.24);
+  --medallion-primary-fg: #2d5a2d;
+
+  --medallion-brass-bg: rgba(201, 169, 110, 0.14);
+  --medallion-brass-border: rgba(201, 169, 110, 0.52);
+  --medallion-brass-fg: #876128;
+
+  --medallion-earth-bg: rgba(181, 101, 29, 0.1);
+  --medallion-earth-border: rgba(181, 101, 29, 0.34);
+  --medallion-earth-fg: #8f4f22;
+
+  --medallion-glass-bg: rgba(255, 255, 255, 0.14);
+  --medallion-glass-border: rgba(201, 169, 110, 0.52);
+  --medallion-glass-fg: #f3dfb8;
+
+  --medallion-danger-bg: rgba(185, 28, 28, 0.08);
+  --medallion-danger-border: rgba(185, 28, 28, 0.32);
+  --medallion-danger-fg: #b91c1c;
+
+  --medallion-warn-bg: rgba(180, 83, 9, 0.1);
+  --medallion-warn-border: rgba(180, 83, 9, 0.35);
+  --medallion-warn-fg: #b45309;
+}
+
+.brand-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.icon-inline-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.icon-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background-color 0.28s ease;
+}
+
+.icon-medallion--circle {
+  border-radius: 999px;
+}
+
+.icon-medallion--rounded {
+  border-radius: 14px;
+}
+
+.icon-medallion--sm {
+  width: 38px;
+  height: 38px;
+}
+
+.icon-medallion--md {
+  width: 48px;
+  height: 48px;
+}
+
+.icon-medallion--lg {
+  width: 58px;
+  height: 58px;
+}
+
+.icon-medallion--primary {
+  background: var(--medallion-primary-bg);
+  border-color: var(--medallion-primary-border);
+  color: var(--medallion-primary-fg);
+}
+
+.icon-medallion--brass {
+  background: var(--medallion-brass-bg);
+  border-color: var(--medallion-brass-border);
+  color: var(--medallion-brass-fg);
+}
+
+.icon-medallion--earth {
+  background: var(--medallion-earth-bg);
+  border-color: var(--medallion-earth-border);
+  color: var(--medallion-earth-fg);
+}
+
+.icon-medallion--glass {
+  background: var(--medallion-glass-bg);
+  border-color: var(--medallion-glass-border);
+  color: var(--medallion-glass-fg);
+  backdrop-filter: blur(8px);
+}
+
+.icon-medallion--danger {
+  background: var(--medallion-danger-bg);
+  border-color: var(--medallion-danger-border);
+  color: var(--medallion-danger-fg);
+}
+
+.icon-medallion--warn {
+  background: var(--medallion-warn-bg);
+  border-color: var(--medallion-warn-border);
+  color: var(--medallion-warn-fg);
+}
+
+.value-card:hover .icon-medallion,
+.bento-card:hover .icon-medallion {
+  transform: translateY(-2px);
+}
+
+/* Override centered .value-icon & .bento-icon-wrap so medallions align cleanly */
+.value-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.bento-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+

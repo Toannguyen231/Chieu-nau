@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import HeroSection from '../components/ui/HeroSection'
 import SocialLinks from '../components/ui/SocialLinks'
 import SocialImpactBento from '../components/ui/SocialImpactBento'
+import { IconMedallion } from '../components/ui/BrandIcon'
 import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import { useScrollReveal } from '../hooks/useAnimations'
 
@@ -102,9 +103,7 @@ export default function SocialImpactPage() {
             {/* Nghệ nhân Phùng Thị Sâm */}
             <div className="value-card" style={{ textAlign: 'left', padding: '2rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'rgba(45,90,45,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
-                  👵
-                </div>
+                <IconMedallion name="user" tone="earth" size="md" />
                 <div>
                   <h4 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--primary-dark)' }}>Bà Phùng Thị Sâm (63 tuổi)</h4>
                   <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Thôn Phú Tân, 50 năm gắn bó dệt chiếu</span>
@@ -121,9 +120,7 @@ export default function SocialImpactPage() {
             {/* Nghệ nhân Phạm Thị Huệ */}
             <div className="value-card" style={{ textAlign: 'left', padding: '2rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'rgba(45,90,45,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
-                  🌾
-                </div>
+                <IconMedallion name="grains" tone="brass" size="md" />
                 <div>
                   <h4 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--primary-dark)' }}>Nghệ nhân Phạm Thị Huệ (65 tuổi)</h4>
                   <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Đời thứ 5 làm nghề chiếu cói Phú Tân • Thu nhập hơn 3 triệu đồng/tháng</span>
@@ -140,9 +137,7 @@ export default function SocialImpactPage() {
             {/* Nghệ nhân Trần Thị Mỹ Trang */}
             <div className="value-card" style={{ textAlign: 'left', padding: '2rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'rgba(45,90,45,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
-                  🤝
-                </div>
+                <IconMedallion name="handshake" tone="primary" size="md" />
                 <div>
                   <h4 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--primary-dark)' }}>Nghệ nhân Trần Thị Mỹ Trang</h4>
                   <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Quản lý điều hành HTX Chiếu cói An Cư — Cố vấn Sản xuất Chiếu Nẫu</span>
@@ -174,21 +169,21 @@ export default function SocialImpactPage() {
 
           <div className="values-grid stagger-children">
             <div className="value-card" style={{ borderTop: '4px solid #e5243b' }}>
-              <div className="value-icon" style={{ color: '#e5243b' }}>🎯</div>
+              <div className="value-icon"><IconMedallion name="target" tone="danger" size="lg" /></div>
               <h3 style={{ color: '#e5243b' }}>SDG 1 — Xóa Nghèo (Mục tiêu 1.4)</h3>
               <p>
                 Tiếp cận nguồn lực kinh tế và cơ hội sinh kế bền vững: biến kỹ năng thủ công sẵn có của 219 hộ dân làng Phú Tân thành thu nhập ổn định hơn mà không chỉ dựa vào hỗ trợ tài chính tạm thời.
               </p>
             </div>
             <div className="value-card" style={{ borderTop: '4px solid #a21942' }}>
-              <div className="value-icon" style={{ color: '#a21942' }}>💼</div>
+              <div className="value-icon"><IconMedallion name="briefcase" tone="earth" size="lg" /></div>
               <h3 style={{ color: '#a21942' }}>SDG 8 — Việc Làm Tốt & Tăng Trưởng Kinh Tế</h3>
               <p>
                 Xác định tiền công dựa trên thời gian lao động, kỹ năng và độ phức tạp của sản phẩm (khoảng <strong>66.000 đồng/giờ</strong> so với 5.625 đồng/giờ dệt chiếu truyền thống), tạo động lực kinh tế để thế hệ trẻ tiếp nối nghề truyền thống.
               </p>
             </div>
             <div className="value-card" style={{ borderTop: '4px solid #2d5a2d' }}>
-              <div className="value-icon" style={{ color: '#2d5a2d' }}>♻️</div>
+              <div className="value-icon"><IconMedallion name="recycle" tone="primary" size="lg" /></div>
               <h3 style={{ color: '#2d5a2d' }}>Thực Hành Kinh Tế Tuần Hoàn</h3>
               <p>
                 Tận dụng phần cói ngắn loại ra trong quá trình chọn nguyên liệu để chế tác các sản phẩm nhỏ như lót nồi, lót ly; bảo quản kho hoàn toàn bằng vôi bột, hun bồ kết và hệ thống IoT chống mốc không hóa chất.

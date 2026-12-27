@@ -6,6 +6,7 @@ import SocialImpactBento from '../components/ui/SocialImpactBento'
 import HeroSection from '../components/ui/HeroSection'
 import ProductCard from '../components/ui/ProductCard'
 import SocialLinks from '../components/ui/SocialLinks'
+import { IconMedallion } from '../components/ui/BrandIcon'
 import KineticMarquee from '../components/motion/KineticMarquee'
 import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import MagneticWrap from '../components/motion/MagneticWrap'
@@ -20,10 +21,10 @@ function RevealSection({ className, children, ...props }) {
 function Accordion() {
   const [active, setActive] = useState(0)
   const items = [
-    { icon: '🌱', title: 'Sứ mệnh', text: 'Gìn giữ và nâng tầm nghề dệt chiếu cói hơn 100 năm tại Làng nghề Phú Tân (xã An Cư, huyện Tuy An, tỉnh Phú Yên bên cạnh đầm Ô Loan), tạo sinh kế bền vững cho 219 hộ gia đình với trên 550 lao động trực tiếp.' },
-    { icon: '🎯', title: 'Tầm nhìn', text: 'Chuyển đổi từ chiếu truyền thống biên lợi nhuận thấp sang dòng phụ kiện thời trang và đồ gia dụng trung–cao cấp kết hợp họa tiết Đông Hồ & Chăm Pa, nâng thu nhập bình quân lên khoảng 66.000₫/giờ (cao hơn gần 12 lần).' },
-    { icon: '💚', title: 'Giá trị bền vững & IoT chống mốc', text: 'Kết hợp kinh tế tuần hoàn (tận dụng cói ngắn làm lót nồi, lót ly) với quy trình bảo quản chống mốc IoT LoRa – 4G chi phí thấp, hoàn toàn không dùng hóa chất chống mốc nặng mùi.' },
-    { icon: '🤝', title: 'Cộng đồng không cạnh tranh', text: 'Không mở xưởng riêng cạnh tranh với làng nghề; đặt hàng theo lô qua HTX An Cư, giữ nguyên kỹ thuật thủ công của nghệ nhân và đóng góp trực tiếp vào SDG 1 (1.4) & SDG 8 Liên Hợp Quốc.' }
+    { icon: 'plant', tone: 'primary', title: 'Sứ mệnh', text: 'Gìn giữ và nâng tầm nghề dệt chiếu cói hơn 100 năm tại Làng nghề Phú Tân (xã An Cư, huyện Tuy An, tỉnh Phú Yên bên cạnh đầm Ô Loan), tạo sinh kế bền vững cho 219 hộ gia đình với trên 550 lao động trực tiếp.' },
+    { icon: 'target', tone: 'brass', title: 'Tầm nhìn', text: 'Chuyển đổi từ chiếu truyền thống biên lợi nhuận thấp sang dòng phụ kiện thời trang và đồ gia dụng trung–cao cấp kết hợp họa tiết Đông Hồ & Chăm Pa, nâng thu nhập bình quân lên khoảng 66.000₫/giờ (cao hơn gần 12 lần).' },
+    { icon: 'leaf', tone: 'primary', title: 'Giá trị bền vững & IoT chống mốc', text: 'Kết hợp kinh tế tuần hoàn (tận dụng cói ngắn làm lót nồi, lót ly) với quy trình bảo quản chống mốc IoT LoRa – 4G chi phí thấp, hoàn toàn không dùng hóa chất chống mốc nặng mùi.' },
+    { icon: 'handshake', tone: 'earth', title: 'Cộng đồng không cạnh tranh', text: 'Không mở xưởng riêng cạnh tranh với làng nghề; đặt hàng theo lô qua HTX An Cư, giữ nguyên kỹ thuật thủ công của nghệ nhân và đóng góp trực tiếp vào SDG 1 (1.4) & SDG 8 Liên Hợp Quốc.' }
   ]
 
   return (
@@ -31,7 +32,10 @@ function Accordion() {
       {items.map((item, i) => (
         <div key={i} className={`accordion-item ${active === i ? 'active' : ''}`}>
           <div className="accordion-header" onClick={() => setActive(active === i ? -1 : i)}>
-            <h3 className="accordion-title">{item.icon} {item.title}</h3>
+            <h3 className="accordion-title icon-inline-row" style={{ gap: '0.75rem' }}>
+              <IconMedallion name={item.icon} tone={item.tone} size="sm" />
+              <span>{item.title}</span>
+            </h3>
             <div className="accordion-icon">
               <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
             </div>

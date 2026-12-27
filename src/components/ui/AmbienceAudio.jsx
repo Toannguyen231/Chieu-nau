@@ -1,12 +1,13 @@
 import { useState, useRef, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { BrandIcon } from './BrandIcon'
 
 const SOUNDSCAPES = {
   'lang-nghe': {
     id: 'lang-nghe',
     title: 'Nhịp Thoi Làng Nghề',
     subtitle: 'Tiếng thoi dệt cửi gỗ & gió lay đồng cói',
-    icon: '🌾',
+    icon: 'grains',
     file: '/assets/audio/lang-nghe-ambience.wav',
     badge: 'Trang chủ & Sản phẩm'
   },
@@ -14,7 +15,7 @@ const SOUNDSCAPES = {
     id: 'di-san',
     title: 'Giai Điệu Di Sản Xứ Nẫu',
     subtitle: 'Khúc ca ngũ cung âm hưởng đàn tranh & đàn đá',
-    icon: '🎶',
+    icon: 'music',
     file: '/assets/audio/giai-dieu-di-san.wav',
     badge: 'Câu chuyện & Cẩm nang'
   },
@@ -22,7 +23,7 @@ const SOUNDSCAPES = {
     id: 'o-loan',
     title: 'Bình Minh Đầm Ô Loan',
     subtitle: 'Sóng nước vỗ mạn thuyền & sinh kế sớm mai',
-    icon: '🛶',
+    icon: 'waves',
     file: '/assets/audio/sinh-ke-o-loan.wav',
     badge: 'Tác động xã hội'
   }
@@ -78,7 +79,7 @@ export default function AmbienceAudio() {
         .then(() => {
           setIsPlaying(true)
           setCurrentTrackKey(trackKey)
-          triggerToast(`🎵 Đang phát: ${track.title} (${track.subtitle})`)
+          triggerToast(`Đang phát: ${track.title} (${track.subtitle})`)
         })
         .catch((err) => {
           console.warn('Audio play request blocked or failed:', err)
@@ -157,7 +158,7 @@ export default function AmbienceAudio() {
       {showMenu && (
         <div className="ambience-sound-menu">
           <div className="sound-menu-header">
-            <h4>🌿 Không Gian Âm Thanh Theo Bối Cảnh</h4>
+            <h4 className="icon-inline-row"><BrandIcon name="leaf" size="sm" weight="duotone" color="#2d5a2d" /> Không Gian Âm Thanh Theo Bối Cảnh</h4>
             <button
               type="button"
               className="sound-menu-close"
@@ -187,7 +188,7 @@ export default function AmbienceAudio() {
                     }
                   }}
                 >
-                  <span className="sound-track-icon">{track.icon}</span>
+                  <span className="sound-track-icon"><BrandIcon name={track.icon} size="md" weight="duotone" /></span>
                   <div className="sound-track-info">
                     <div className="sound-track-name">
                       {track.title}
@@ -205,7 +206,7 @@ export default function AmbienceAudio() {
 
           {/* Thanh chỉnh âm lượng */}
           <div className="sound-volume-box">
-            <span className="volume-icon">🔈</span>
+            <span className="volume-icon"><BrandIcon name="speaker" size="sm" weight="regular" /></span>
             <input
               type="range"
               min="0.05"
@@ -230,7 +231,7 @@ export default function AmbienceAudio() {
           title={isPlaying ? 'Bấm để tắt âm thanh làng nghề' : `Nghe âm thanh bối cảnh: ${currentTrack.title}`}
           aria-label="Bật tắt âm thanh bối cảnh làng nghề"
         >
-          <span className="ambience-icon">{currentTrack.icon}</span>
+          <span className="ambience-icon"><BrandIcon name={currentTrack.icon} size="sm" weight="duotone" /></span>
           <span className="ambience-text">
             {isPlaying ? currentTrack.title : 'Âm thanh làng nghề'}
           </span>
@@ -249,7 +250,7 @@ export default function AmbienceAudio() {
           title="Chọn không gian âm thanh"
           aria-label="Mở danh sách không gian âm thanh"
         >
-          ⚙️
+          <BrandIcon name="gear" size="sm" weight="regular" />
         </button>
       </div>
     </div>

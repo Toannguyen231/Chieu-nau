@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { Html5Qrcode } from 'html5-qrcode'
+import { BrandIcon } from '../components/ui/BrandIcon'
 import { products } from '../data/products'
 
 /**
@@ -566,8 +567,9 @@ export default function VerifyPage() {
                 )}
 
                 <div style={{ marginTop: '18px', padding: '14px 16px', borderRadius: '12px', backgroundColor: '#f5f7f2', border: '1px solid rgba(45,90,45,0.16)' }}>
-                  <h4 style={{ margin: '0 0 6px 0', fontSize: '0.92rem', color: 'var(--primary-dark)' }}>
-                    🛡️ Quy chuẩn bảo quản chống mốc IoT & Kiểm định QC Chiếu Nẫu
+                  <h4 className="icon-inline-row" style={{ margin: '0 0 6px 0', fontSize: '0.92rem', color: 'var(--primary-dark)' }}>
+                    <BrandIcon name="shield" size="sm" weight="duotone" color="#2d5a2d" />
+                    <span>Quy chuẩn bảo quản chống mốc IoT & Kiểm định QC Chiếu Nẫu</span>
                   </h4>
                   <p style={{ margin: '0 0 8px 0', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                     Sản phẩm đi qua quy trình 7 bước bảo quản không hóa chất tại làng nghề Phú Tân & HTX An Cư (giám sát ẩm kho bằng cảm biến ESP32 + SHT30 qua sóng LoRa – 4G, đóng gói bao bì giấy kèm gói hút ẩm silica, thẻ báo ẩm và kiểm định QC về mốc, mùi hôi, sẫm màu, độ đều màu và mép bung).

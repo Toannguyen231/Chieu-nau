@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { useCustomerAuth } from '../../contexts/CustomerAuthContext'
+import { BrandIcon } from './BrandIcon'
 import { getApiUrl } from '../../utils/api'
 
 const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || ''
@@ -36,10 +37,10 @@ PHONG CÁCH TRẢ LỜI:
 - Nếu khách hàng cần đặt hàng số lượng lớn, in logo doanh nghiệp hoặc muốn nói chuyện với nhân viên thật, hãy hướng dẫn khách chuyển sang tab "Nhân viên hỗ trợ" hoặc liên hệ qua Zalo/Messenger.`
 
 const QUICK_PROMPTS = [
-  '🌿 Chiếu Nẫu có sản phẩm gì?',
-  '🎁 Tư vấn quà doanh nghiệp B2B',
-  '🚚 Phí ship & thanh toán thế nào?',
-  '✨ Túi cói có bền không?'
+  'Chiếu Nẫu có sản phẩm gì?',
+  'Tư vấn quà doanh nghiệp B2B',
+  'Quy trình IoT chống mốc hoạt động thế nào?',
+  'Phí ship & thanh toán thế nào?'
 ]
 
 const STAFF_QUICK_PROMPTS = [
@@ -91,7 +92,7 @@ export default function SupportHub() {
   const [aiMessages, setAiMessages] = useState([
     {
       sender: 'ai',
-      text: 'Dạ xin chào Quý khách! Em là Trợ lý AI của Chiếu Nẫu 🌿. Em có thể giải đáp ngay về sản phẩm cói, set quà doanh nghiệp, chính sách giao hàng 24/7 ạ!'
+      text: 'Dạ xin chào Quý khách! Em là Trợ lý AI của Chiếu Nẫu. Em có thể giải đáp ngay về sản phẩm cói, set quà doanh nghiệp, quy trình IoT chống mốc và chính sách giao hàng 24/7 ạ!'
     }
   ])
   const [aiInput, setAiInput] = useState('')
@@ -382,14 +383,14 @@ export default function SupportHub() {
               className={`chat-channel-tab ${activeTab === 'ai' ? 'active' : ''}`}
               onClick={() => setActiveTab('ai')}
             >
-              🤖 Trợ lý AI (24/7)
+              <span className="icon-inline-row"><BrandIcon name="robot" size="xs" weight="duotone" /> Trợ lý AI (24/7)</span>
             </button>
             <button
               type="button"
               className={`chat-channel-tab ${activeTab === 'staff' ? 'active' : ''}`}
               onClick={() => setActiveTab('staff')}
             >
-              👨‍💼 Nhân viên tư vấn
+              <span className="icon-inline-row"><BrandIcon name="headset" size="xs" weight="duotone" /> Nhân viên tư vấn</span>
               {staffMessages.some(m => m.sender === 'staff') && (
                 <span className="tab-reply-indicator"></span>
               )}

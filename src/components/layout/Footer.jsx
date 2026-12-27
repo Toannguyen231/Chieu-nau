@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import SocialLinks from '../ui/SocialLinks'
+import { BrandIcon } from '../ui/BrandIcon'
 
 export default function Footer() {
   return (
@@ -28,22 +29,22 @@ export default function Footer() {
             <li><Link to="/tac-dong-xa-hoi">Tác động xã hội</Link></li>
             <li><Link to="/iot">Quy trình IoT chống mốc</Link></li>
             <li><Link to="/cam-nang">Cẩm nang</Link></li>
-            <li><Link to="/admin" style={{ opacity: 0.75, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>🔐 Quản trị hệ thống</Link></li>
+            <li><Link to="/admin" style={{ opacity: 0.78, display: 'inline-flex', alignItems: 'center', gap: '6px' }}><BrandIcon name="lock" size="xs" weight="regular" /> Quản trị hệ thống</Link></li>
           </ul>
         </div>
         <div className="footer-info">
           <h4>Liên hệ</h4>
           <ul className="footer-contact">
             <li>
-              <span className="footer-contact-icon">📍</span>
+              <span className="footer-contact-icon"><BrandIcon name="pin" size="sm" weight="duotone" color="#c9a96e" /></span>
               <span>Làng nghề chiếu cói Phú Tân, An Cư, Tuy An, Phú Yên (ven đầm Ô Loan)</span>
             </li>
             <li>
-              <span className="footer-contact-icon">📧</span>
+              <span className="footer-contact-icon"><BrandIcon name="mail" size="sm" weight="duotone" color="#c9a96e" /></span>
               <span><a href="mailto:lienhe.chieunau@gmail.com" style={{ color: 'inherit' }}>lienhe.chieunau@gmail.com</a></span>
             </li>
             <li>
-              <span className="footer-contact-icon">🌐</span>
+              <span className="footer-contact-icon"><BrandIcon name="globe" size="sm" weight="duotone" color="#c9a96e" /></span>
               <span><a href="https://www.facebook.com/profile.php?id=61593590940438" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>Chiếu Nẫu Official</a></span>
             </li>
           </ul>

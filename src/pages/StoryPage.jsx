@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import HeroSection from '../components/ui/HeroSection'
 import BeforeAfterSlider from '../components/ui/BeforeAfterSlider'
 import ArtisanSeal from '../components/ui/ArtisanSeal'
+import { IconMedallion } from '../components/ui/BrandIcon'
 import KineticMarquee from '../components/motion/KineticMarquee'
 import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import { useCounter, useScrollReveal } from '../hooks/useAnimations'
@@ -28,35 +29,40 @@ export default function StoryPage() {
       tag: 'Vị trí điều hành cốt lõi',
       role: 'Trưởng nhóm / Nhân sự & Phát triển sản phẩm',
       background: 'Điều phối chung dự án, nghiên cứu tệp khách hàng, phân tích kênh bán hàng và phát triển sản phẩm. Sinh trưởng trong gia đình 3 thế hệ làm nghề chiếu cói tại làng Phú Tân.',
-      icon: '🌿'
+      icon: 'leaf',
+      tone: 'primary'
     },
     {
       name: 'Võ Thùy Thanh Thư',
       tag: 'Vị trí điều hành cốt lõi',
       role: 'Phụ trách Marketing',
       background: 'Xây dựng nội dung truyền thông, hỗ trợ phân tích thị trường và đối thủ cạnh tranh.',
-      icon: '📣'
+      icon: 'megaphone',
+      tone: 'earth'
     },
     {
       name: 'Nguyễn Minh Anh',
       tag: 'Vị trí điều hành cốt lõi',
       role: 'Phụ trách Thương hiệu & Sản phẩm',
       background: 'Xây dựng câu chuyện thương hiệu, thiết kế và phát triển các dòng sản phẩm mới kết hợp kỹ thuật đan thủ công và thẩm mỹ hiện đại.',
-      icon: '👗'
+      icon: 'fashion',
+      tone: 'brass'
     },
     {
       name: 'Lê Cao Trí',
       tag: 'Vị trí điều hành cốt lõi',
       role: 'Phụ trách Chiến lược & Quản lý tài chính (kiêm nhiệm)',
       background: 'Hoạch định chiến lược kinh doanh tổng thể, lập và theo dõi ngân sách, kiểm soát dòng tiền, định giá sản phẩm dựa trên chi phí thực tế tại Phú Tân.',
-      icon: '📊'
+      icon: 'chart',
+      tone: 'primary'
     },
     {
       name: 'Nguyễn Ngọc Toàn',
       tag: 'Thành viên đồng sáng lập (5 thành viên)',
       role: 'Kỹ thuật phần mềm & Hạ tầng số',
       background: 'Nền tảng Kỹ thuật phần mềm bổ trợ cho nhóm 5 thành viên: phụ trách hạ tầng công nghệ số, website và số hóa quy trình kiểm soát chất lượng (QC).',
-      icon: '💻'
+      icon: 'laptop',
+      tone: 'brass'
     }
   ]
 
@@ -95,22 +101,26 @@ export default function StoryPage() {
 
   const marketSegments = [
     {
-      icon: '🛍️',
+      icon: 'bag',
+      tone: 'primary',
       title: 'Tiêu dùng cá nhân & Quà tặng (B2C)',
       desc: 'Chiếu ngủ/gia đình/trẻ em, chiếu picnic/yoga, quà tặng cá nhân (tân gia, cưới, Tết) và nhóm người Phú Yên xa quê.'
     },
     {
-      icon: '🎁',
+      icon: 'gift',
+      tone: 'brass',
       title: 'Quà tặng & Bao bì doanh nghiệp (B2B)',
       desc: 'Quà Tết, quà Trung thu, quà tri ân khách hàng gắn logo; hộp/giỏ cói làm bao bì cho thương hiệu trà, cà phê, bánh trung thu, mỹ phẩm thiên nhiên và đặc sản địa phương.'
     },
     {
-      icon: '🏨',
+      icon: 'hotel',
+      tone: 'earth',
       title: 'Lưu trú, Ẩm thực & Dịch vụ',
       desc: 'Đồ trang trí, nội thất, thảm, khay cho khách sạn, resort, homestay, villa, nhà hàng, quán café, spa; kết hợp workshop thủ công cho doanh nghiệp (CSR, team building), trường học và khách du lịch.'
     },
     {
-      icon: '🌍',
+      icon: 'globe',
+      tone: 'primary',
       title: 'Cung ứng nguyên liệu & Xuất khẩu',
       desc: 'Cung cấp cói nguyên liệu, tấm cói hoặc bán thành phẩm cho studio thiết kế, và hướng tới thị trường quốc tế dài hạn.'
     }
@@ -276,7 +286,9 @@ export default function StoryPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
             {marketSegments.map((seg, idx) => (
               <div key={idx} className="value-card" style={{ textAlign: 'left', padding: '1.6rem' }}>
-                <div style={{ fontSize: '1.85rem', marginBottom: '0.6rem' }}>{seg.icon}</div>
+                <div style={{ marginBottom: '0.85rem' }}>
+                  <IconMedallion name={seg.icon} tone={seg.tone} size="md" />
+                </div>
                 <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.1rem', color: 'var(--primary-dark)' }}>{seg.title}</h3>
                 <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{seg.desc}</p>
               </div>
@@ -330,7 +342,7 @@ export default function StoryPage() {
               >
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', gap: '8px', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '2rem' }}>{member.icon}</span>
+                    <IconMedallion name={member.icon} tone={member.tone} size="md" />
                     <span style={{ fontSize: '0.75rem', padding: '3px 10px', borderRadius: '12px', backgroundColor: 'rgba(45,90,45,0.1)', color: 'var(--primary)', fontWeight: 600 }}>
                       {member.tag}
                     </span>

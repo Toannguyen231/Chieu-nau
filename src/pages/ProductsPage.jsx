@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import HeroSection from '../components/ui/HeroSection'
 import ProductCard from '../components/ui/ProductCard'
 import SocialLinks from '../components/ui/SocialLinks'
+import { IconMedallion } from '../components/ui/BrandIcon'
 import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import { products, categories } from '../data/products'
 import { useScrollReveal } from '../hooks/useAnimations'
@@ -69,10 +70,10 @@ export default function ProductsPage() {
             <div className="section-divider"></div>
           </div>
           <div className="values-grid stagger-children">
-            <div className="value-card"><div className="value-icon">🌱</div><h3>100% Tự Nhiên</h3><p>Nguyên liệu cói sạch, không hóa chất, thuốc nhuộm tự nhiên an toàn cho sức khỏe và thân thiện với môi trường.</p></div>
-            <div className="value-card"><div className="value-icon">✋</div><h3>Thủ Công 100%</h3><p>Mỗi sản phẩm được đan hoàn toàn bằng tay bởi nghệ nhân lành nghề, không sản phẩm nào giống sản phẩm nào.</p></div>
-            <div className="value-card"><div className="value-icon">💎</div><h3>Thiết Kế Độc Đáo</h3><p>Kết hợp hài hòa giữa kỹ thuật truyền thống và xu hướng thiết kế hiện đại.</p></div>
-            <div className="value-card"><div className="value-icon">❤️</div><h3>Ý Nghĩa Xã Hội</h3><p>Mua sản phẩm là góp phần bảo tồn nghề truyền thống và hỗ trợ sinh kế cho cộng đồng nghệ nhân.</p></div>
+            <div className="value-card"><div className="value-icon"><IconMedallion name="plant" tone="primary" size="md" /></div><h3>100% Tự Nhiên</h3><p>Nguyên liệu cói sạch, không hóa chất, thuốc nhuộm tự nhiên an toàn cho sức khỏe và thân thiện với môi trường.</p></div>
+            <div className="value-card"><div className="value-icon"><IconMedallion name="craft" tone="brass" size="md" /></div><h3>Thủ Công 100%</h3><p>Mỗi sản phẩm được đan hoàn toàn bằng tay bởi nghệ nhân lành nghề, không sản phẩm nào giống sản phẩm nào.</p></div>
+            <div className="value-card"><div className="value-icon"><IconMedallion name="diamond" tone="earth" size="md" /></div><h3>Thiết Kế Độc Đáo</h3><p>Kết hợp hài hòa giữa kỹ thuật truyền thống và xu hướng thiết kế hiện đại.</p></div>
+            <div className="value-card"><div className="value-icon"><IconMedallion name="handheart" tone="primary" size="md" /></div><h3>Ý Nghĩa Xã Hội</h3><p>Mua sản phẩm là góp phần bảo tồn nghề truyền thống và hỗ trợ sinh kế cho cộng đồng nghệ nhân.</p></div>
           </div>
         </div>
       </section>

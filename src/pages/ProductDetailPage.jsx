@@ -3,6 +3,7 @@ import { products } from '../data/products'
 import { useCart } from '../contexts/CartContext'
 import { useState } from 'react'
 import CraftMagnifier from '../components/ui/CraftMagnifier'
+import { IconMedallion } from '../components/ui/BrandIcon'
 import { playWoodTap } from '../utils/audioEffects'
 
 export default function ProductDetailPage() {
@@ -96,28 +97,28 @@ export default function ProductDetailPage() {
               {/* Craft Guarantees Block */}
               <div className="product-craft-guarantees">
                 <div className="craft-guarantee-item">
-                  <span className="craft-guarantee-icon">🌾</span>
+                  <span className="craft-guarantee-icon"><IconMedallion name="grains" tone="primary" size="sm" /></span>
                   <div className="craft-guarantee-text">
                     <strong>100% Sợi cói bản địa</strong>
                     <small>Thu hoạch tự nhiên tại Phú Tân</small>
                   </div>
                 </div>
                 <div className="craft-guarantee-item">
-                  <span className="craft-guarantee-icon">🤲</span>
+                  <span className="craft-guarantee-icon"><IconMedallion name="craft" tone="brass" size="sm" /></span>
                   <div className="craft-guarantee-text">
                     <strong>Đan tay thủ công</strong>
                     <small>Mỗi tác phẩm là một độc bản</small>
                   </div>
                 </div>
                 <div className="craft-guarantee-item">
-                  <span className="craft-guarantee-icon">📦</span>
+                  <span className="craft-guarantee-icon"><IconMedallion name="package" tone="earth" size="sm" /></span>
                   <div className="craft-guarantee-text">
                     <strong>Hộp quà sinh thái</strong>
-                    <small>Bao bì tái chế thân thiện môi trường</small>
+                    <small>Bao bì giấy kèm gói hút ẩm & thẻ báo ẩm</small>
                   </div>
                 </div>
                 <div className="craft-guarantee-item">
-                  <span className="craft-guarantee-icon">🛡️</span>
+                  <span className="craft-guarantee-icon"><IconMedallion name="shield" tone="primary" size="sm" /></span>
                   <div className="craft-guarantee-text">
                     <strong>Minh bạch nguồn gốc</strong>
                     <small>Mã QR kết nối nghệ nhân</small>

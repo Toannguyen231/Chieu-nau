@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import HeroSection from '../components/ui/HeroSection'
 import SocialLinks from '../components/ui/SocialLinks'
+import { BrandIcon, IconMedallion } from '../components/ui/BrandIcon'
 import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import MagneticWrap from '../components/motion/MagneticWrap'
 import { useScrollReveal } from '../hooks/useAnimations'
@@ -67,7 +68,7 @@ const BOTTLENECKS = [
 const SEVEN_STEPS = [
   {
     step: '01',
-    icon: '📏',
+    icon: 'gauge',
     tagline: 'Kiểm soát ngay từ nguyên liệu',
     stat: 'Máy cầm tay ~600.000₫',
     image: '/assets/images/hero_social_impact.jpg',
@@ -77,7 +78,7 @@ const SEVEN_STEPS = [
   },
   {
     step: '02',
-    icon: '☀️',
+    icon: 'sun',
     tagline: 'Ngưỡng phơi sau chẻ: >65% / >75%',
     stat: '2–3 nắng tốt tự nhiên',
     image: '/assets/images/iot_drying_yard.jpg',
@@ -87,7 +88,7 @@ const SEVEN_STEPS = [
   },
   {
     step: '03',
-    icon: '🎨',
+    icon: 'palette',
     tagline: 'Ngưỡng phơi sau nhuộm: >60% / >70%',
     stat: 'Khô hẳn từ lõi mới dệt',
     image: '/assets/images/hero_care_guide.jpg',
@@ -97,7 +98,7 @@ const SEVEN_STEPS = [
   },
   {
     step: '04',
-    icon: '🌿',
+    icon: 'leaf',
     tagline: 'Không hóa chất chống mốc nặng mùi',
     stat: 'Vôi bột + Hun bồ kết',
     image: '/assets/images/iot_warehouse_hero.jpg',
@@ -107,7 +108,7 @@ const SEVEN_STEPS = [
   },
   {
     step: '05',
-    icon: '📦',
+    icon: 'package',
     tagline: 'Bảo vệ & Kể chuyện di sản',
     stat: 'Giấy + Silica + Thẻ ẩm + QR',
     image: '/assets/images/iot_packaging_qr.jpg',
@@ -117,7 +118,7 @@ const SEVEN_STEPS = [
   },
   {
     step: '06',
-    icon: '💨',
+    icon: 'wind',
     tagline: 'Ngưỡng lưu kho: >60% / >70%',
     stat: 'Cách nền 20 cm • Tường 30 cm',
     image: '/assets/images/iot_warehouse_hero.jpg',
@@ -127,7 +128,7 @@ const SEVEN_STEPS = [
   },
   {
     step: '07',
-    icon: '✅',
+    icon: 'seal',
     tagline: 'Bảo toàn giá trị sản phẩm 750.000₫',
     stat: '5 tiêu chí QC nghiêm ngặt',
     image: '/assets/images/iot_packaging_qr.jpg',
@@ -169,22 +170,26 @@ const BILL_OF_MATERIALS = [
 
 const OPERATION_ROLES = [
   {
-    icon: '🤝',
+    icon: 'handshake',
+    tone: 'primary',
     group: 'HTX An Cư & Nghệ nhân Trần Thị Mỹ Trang',
     duties: 'Điều phối đơn hàng theo lô (ưu tiên đơn hàng giá cao cho các hộ giữ kho khô, không mốc), giữ chuẩn QC và bảo tồn kỹ thuật dệt.'
   },
   {
-    icon: '📢',
+    icon: 'megaphone',
+    tone: 'earth',
     group: 'Tổ trưởng kho',
     duties: 'Tiếp nhận cảnh báo mức đỏ (khi ẩm rất cao quá 2 tiếng) và điều phối mở quạt, trở cói, thu cói khi trời mưa.'
   },
   {
-    icon: '⚡',
+    icon: 'broadcast',
+    tone: 'brass',
     group: 'Tổ trẻ (2–3 thanh niên trong làng có phụ cấp)',
     duties: 'Đảm nhiệm kiểm tra pin, lau cảm biến vào thứ 7 hàng tuần, theo dõi số liệu trực tuyến và làm mã QR kể chuyện di sản.'
   },
   {
-    icon: '🌾',
+    icon: 'grains',
+    tone: 'primary',
     group: 'Hộ dân, thợ dệt, thợ nhuộm',
     duties: 'Trực tiếp theo dõi cảnh báo, thực hiện phơi – thu – dệt – may viền và ghi chép đầy đủ vào Sổ theo dõi kho 5 cột.'
   }
@@ -247,7 +252,9 @@ export default function IoTProcessPage() {
         <HeritageMotifLayer variant="iot-waves" />
         <div className="section-inner">
           <div className="iot-principle-banner">
-            <div className="iot-principle-icon" aria-hidden="true">🛡️</div>
+            <div className="iot-principle-icon" aria-hidden="true">
+              <BrandIcon name="shield" size={30} weight="duotone" color="#e6cb97" />
+            </div>
             <div>
               <h3>Nguyên Tắc Bất Di Bất Dịch: Máy Chỉ Đo & Báo Ẩm, Không Thay Thế Bàn Tay Con Người</h3>
               <p>
@@ -415,10 +422,10 @@ export default function IoTProcessPage() {
 
               <div>
                 <div className={`iot-status-banner ${level}`}>
-                  <div style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '4px' }}>
-                    {level === 'safe' && '✅ Trạng thái an toàn — Trong ngưỡng bảo quản'}
-                    {level === 'warn' && `⚠️ Ẩm cao (${stage.warnText}) — Mở quạt, kiểm tra ngay`}
-                    {level === 'danger' && `🚨 Ẩm rất cao (${stage.dangerText}) — Xử lý ngay lập tức`}
+                  <div className="icon-inline-row" style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '4px' }}>
+                    {level === 'safe' && <><BrandIcon name="check" size="md" weight="duotone" /><span>Trạng thái an toàn — Trong ngưỡng bảo quản</span></>}
+                    {level === 'warn' && <><BrandIcon name="warning" size="md" weight="duotone" /><span>Ẩm cao ({stage.warnText}) — Mở quạt, kiểm tra ngay</span></>}
+                    {level === 'danger' && <><BrandIcon name="siren" size="md" weight="duotone" /><span>Ẩm rất cao ({stage.dangerText}) — Xử lý ngay lập tức</span></>}
                   </div>
                   <div style={{ fontSize: '0.88rem' }}>
                     <strong>Yêu cầu thao tác đi kèm:</strong> {stage.action}
@@ -428,7 +435,7 @@ export default function IoTProcessPage() {
                 <div className="iot-channels-list">
                   <div className={`iot-channel-item ${level === 'warn' ? 'active-warn' : level === 'danger' ? 'active-danger' : ''}`}>
                     <div className="iot-channel-header">
-                      <span>💬 Kênh 1: Nhắn tin Zalo tự động cho hộ dân</span>
+                      <span className="icon-inline-row"><BrandIcon name="chat" size="sm" weight="duotone" />Kênh 1: Nhắn tin Zalo tự động cho hộ dân</span>
                       <span className={`iot-channel-pill ${level === 'safe' ? 'standby' : level === 'warn' ? 'triggered-warn' : 'triggered-danger'}`}>
                         {level === 'safe' ? 'Chờ' : 'Đã gửi'}
                       </span>
@@ -438,7 +445,7 @@ export default function IoTProcessPage() {
 
                   <div className={`iot-channel-item ${level === 'warn' ? 'active-warn' : level === 'danger' ? 'active-danger' : ''}`}>
                     <div className="iot-channel-header">
-                      <span>🔊 Kênh 2: Phát loa tại nhà HTX An Cư</span>
+                      <span className="icon-inline-row"><BrandIcon name="speaker" size="sm" weight="duotone" />Kênh 2: Phát loa tại nhà HTX An Cư</span>
                       <span className={`iot-channel-pill ${level === 'safe' ? 'standby' : level === 'warn' ? 'triggered-warn' : 'triggered-danger'}`}>
                         {level === 'safe' ? 'Im lặng' : 'Đang phát loa'}
                       </span>
@@ -452,7 +459,7 @@ export default function IoTProcessPage() {
 
                   <div className={`iot-channel-item ${callTriggered ? 'active-danger' : ''}`}>
                     <div className="iot-channel-header">
-                      <span>📞 Kênh 3: Gọi điện tự động cho Tổ trưởng HTX</span>
+                      <span className="icon-inline-row"><BrandIcon name="phone" size="sm" weight="duotone" />Kênh 3: Gọi điện tự động cho Tổ trưởng HTX</span>
                       <span className={`iot-channel-pill ${callTriggered ? 'triggered-danger' : 'standby'}`}>
                         {callTriggered ? 'Đang gọi khẩn' : 'Chưa kích hoạt'}
                       </span>
@@ -519,7 +526,7 @@ export default function IoTProcessPage() {
                   >
                     <div className="scrolly-step-top">
                       <span className="scrolly-step-badge">
-                        <span>{s.icon}</span>
+                        <BrandIcon name={s.icon} size="xs" weight="duotone" />
                         Bước {s.step} / 07
                       </span>
                       <span className="scrolly-step-stat">{s.stat}</span>
@@ -549,14 +556,14 @@ export default function IoTProcessPage() {
                       BƯỚC {currentStep.step} / 07
                     </span>
                     <span className="scrolly-stage-icon" aria-hidden="true">
-                      {currentStep.icon}
+                      <BrandIcon name={currentStep.icon} size="md" weight="duotone" color="#f3dfb8" />
                     </span>
                   </div>
 
                   <div className="scrolly-stage-caption">
                     <span className="scrolly-stage-tagline">{currentStep.tagline}</span>
                     <h3>{currentStep.title}</h3>
-                    <p>📍 {currentStep.imageCaption}</p>
+                    <p className="icon-inline-row"><BrandIcon name="pin" size="xs" weight="duotone" color="#e6cb97" /><span>{currentStep.imageCaption}</span></p>
                     <div className="scrolly-stage-progress" aria-hidden="true">
                       {SEVEN_STEPS.map((s, i) => (
                         <span
@@ -638,7 +645,9 @@ export default function IoTProcessPage() {
           <div className="values-grid stagger-children">
             {OPERATION_ROLES.map((r, idx) => (
               <div key={idx} className="value-card" style={{ textAlign: 'left', padding: '1.6rem' }}>
-                <div className="value-icon">{r.icon}</div>
+                <div className="value-icon">
+                  <IconMedallion name={r.icon} tone={r.tone} size="md" shape="circle" />
+                </div>
                 <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>{r.group}</h3>
                 <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.6 }}>{r.duties}</p>
               </div>
