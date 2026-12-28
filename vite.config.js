@@ -43,6 +43,7 @@ export default defineConfig({
         ]
       },
       workbox: {
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api/, /^\/admin/], // Không fallback cache cho API và khu vực Admin
@@ -94,6 +95,25 @@ export default defineConfig({
       }
     })
   ],
+  build: {
+    modulePreload: {
+      resolveDependencies(_filename, deps) {
+        return deps.filter((dep) => !dep.includes('three'))
+      }
+    },
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (
+            id.includes('node_modules/three') ||
+            id.includes('node_modules/@react-three')
+          ) {
+            return 'three-vendor'
+          }
+        }
+      }
+    }
+  },
   server: {
     port: 5173,
     proxy: {

@@ -1,16 +1,30 @@
 import { useParams, Link } from 'react-router-dom'
 import { products } from '../data/products'
 import { useCart } from '../contexts/CartContext'
-import { useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
+import { Cube, MagnifyingGlassPlus } from '@phosphor-icons/react'
 import CraftMagnifier from '../components/ui/CraftMagnifier'
 import { IconMedallion } from '../components/ui/BrandIcon'
 import { playWoodTap } from '../utils/audioEffects'
+import { isWebGLAvailable } from '../components/three/webglSupport'
+
+const Product3DViewer = lazy(() => import('../components/three/Product3DViewer'))
 
 export default function ProductDetailPage() {
   const { slug } = useParams()
   const product = products.find(p => p.slug === slug || (p.aliasSlugs && p.aliasSlugs.includes(slug)) || String(p.id) === slug)
   const { addToCart } = useCart()
   const [quantity, setQuantity] = useState(1)
+  const [viewMode, setViewMode] = useState('photo') // 'photo' | '3d'
+  const [can3D, setCan3D] = useState(false)
+
+  useEffect(() => {
+    setCan3D(isWebGLAvailable())
+  }, [])
+
+  useEffect(() => {
+    setViewMode('photo')
+  }, [slug])
 
   if (!product) {
     return (
@@ -39,8 +53,51 @@ export default function ProductDetailPage() {
       <section className="section product-detail-page">
         <div className="section-inner">
           <div className="product-detail">
-            <div className="product-detail-image reveal-left">
-              <CraftMagnifier src={product.image} alt={product.name} />
+            <div className="product-detail-image reveal-left" style={{ overflow: 'visible', boxShadow: 'none', background: 'transparent' }}>
+              <div className="product-media-showcase">
+                {can3D && (
+                  <div className="product-view-mode-bar" role="tablist" aria-label="Chế độ xem sản phẩm">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={viewMode === 'photo'}
+                      className={`product-view-mode-btn ${viewMode === 'photo' ? 'is-active' : ''}`}
+                      onClick={() => setViewMode('photo')}
+                    >
+                      <MagnifyingGlassPlus size={16} weight="duotone" />
+                      <span>Ảnh chụp (Kính lúp)</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={viewMode === '3d'}
+                      className={`product-view-mode-btn ${viewMode === '3d' ? 'is-active' : ''}`}
+                      onClick={() => setViewMode('3d')}
+                    >
+                      <Cube size={16} weight="duotone" />
+                      <span>Xem 3D 360°</span>
+                    </button>
+                  </div>
+                )}
+
+                {viewMode === '3d' && can3D ? (
+                  <Suspense
+                    fallback={
+                      <div className="p3d-loading-fallback">
+                        <div className="p3d-spinner" />
+                        <span>Đang dựng mô hình thủ công 3D...</span>
+                      </div>
+                    }
+                  >
+                    <Product3DViewer
+                      product={product}
+                      onFallback={() => setViewMode('photo')}
+                    />
+                  </Suspense>
+                ) : (
+                  <CraftMagnifier src={product.image} alt={product.name} />
+                )}
+              </div>
             </div>
             <div className="product-detail-info reveal-right">
               <span className="section-label">{product.sectionLabel}</span>

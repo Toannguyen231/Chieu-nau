@@ -1,3 +1,4 @@
+import { Suspense, lazy, useEffect, useState } from 'react'
 import HeroSection from '../components/ui/HeroSection'
 import SocialLinks from '../components/ui/SocialLinks'
 import { IconMedallion } from '../components/ui/BrandIcon'
@@ -5,6 +6,9 @@ import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import { giftSets } from '../data/products'
 import { useCart } from '../contexts/CartContext'
 import { useScrollReveal } from '../hooks/useAnimations'
+import { isWebGLAvailable } from '../components/three/webglSupport'
+
+const B2BGiftBox3D = lazy(() => import('../components/three/B2BGiftBox3D'))
 
 function Reveal({ className, children }) {
   const ref = useScrollReveal()
@@ -13,6 +17,11 @@ function Reveal({ className, children }) {
 
 export default function B2BGiftsPage() {
   const { addToCart } = useCart()
+  const [can3D, setCan3D] = useState(false)
+
+  useEffect(() => {
+    setCan3D(isWebGLAvailable())
+  }, [])
 
   return (
     <>
@@ -38,6 +47,19 @@ export default function B2BGiftsPage() {
             <div className="section-divider"></div>
             <p className="section-description">Ba bộ quà tặng được thiết kế riêng cho doanh nghiệp, kết hợp tinh hoa thủ công với đóng gói sinh thái cao cấp.</p>
           </Reveal>
+
+          {can3D && (
+            <Suspense
+              fallback={
+                <div className="p3d-loading-fallback" style={{ marginBottom: '2.5rem' }}>
+                  <div className="p3d-spinner" />
+                  <span>Đang chuẩn bị xưởng hộp quà 3D cá nhân hóa...</span>
+                </div>
+              }
+            >
+              <B2BGiftBox3D onFallback={() => setCan3D(false)} />
+            </Suspense>
+          )}
 
           <div className="gift-sets-grid stagger-children">
             {giftSets.map(set => (

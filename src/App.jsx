@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation, Link, Navigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import './styles/motion.css'
+import './styles/three-showcase.css'
 import SmoothScrollProvider from './components/motion/SmoothScrollProvider'
 import { ScrollProgressThread, WovenScrollThread } from './components/motion/HeritageMotifs'
 import FloatingReedField from './components/motion/FloatingReedField'

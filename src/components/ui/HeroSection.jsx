@@ -1,7 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ArtisanSeal from './ArtisanSeal'
+import { isWebGLAvailable, prefersReducedMotion } from '../three/webglSupport'
+
+const HeroWebGLCanvas = lazy(() => import('../three/HeroWebGLCanvas'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -30,6 +33,16 @@ export default function HeroSection({
   const leftMotifRef = useRef(null)
   const rightMotifRef = useRef(null)
   const heroImage = image || bgImage || '/assets/images/hero_banner.jpg'
+  const [useWebGL, setUseWebGL] = useState(false)
+
+  // Activate atmospheric WebGL exclusively on the main Homepage Hero (!inner)
+  useEffect(() => {
+    if (inner) {
+      setUseWebGL(false)
+      return
+    }
+    setUseWebGL(isWebGLAvailable() && !prefersReducedMotion())
+  }, [inner])
 
   useEffect(() => {
     const section = sectionRef.current
@@ -131,25 +144,37 @@ export default function HeroSection({
   return (
     <section ref={sectionRef} className={`hero ${inner ? 'hero-inner' : ''} ${className}`.trim()}>
       <div className="hero-bg" ref={bgRef} style={{ backgroundImage: `url('${heroImage}')` }}></div>
+
+      {useWebGL && (
+        <Suspense fallback={null}>
+          <HeroWebGLCanvas
+            image={heroImage}
+            sectionRef={sectionRef}
+            onContextLost={() => setUseWebGL(false)}
+          />
+        </Suspense>
+      )}
+
       <div className="hero-overlay"></div>
 
       {/* Atmospheric sunlit dust motes & handcrafted heritage motifs */}
       <div className="hero-ambient-layer" aria-hidden="true">
-        {SUN_MOTES.map((m, idx) => (
-          <span
-            key={idx}
-            className="hero-sun-mote"
-            style={{
-              top: m.top,
-              left: m.left,
-              width: `${m.size}px`,
-              height: `${m.size}px`,
-              '--dur': m.dur,
-              '--dx': m.dx,
-              '--dy': m.dy
-            }}
-          />
-        ))}
+        {!useWebGL &&
+          SUN_MOTES.map((m, idx) => (
+            <span
+              key={idx}
+              className="hero-sun-mote"
+              style={{
+                top: m.top,
+                left: m.left,
+                width: `${m.size}px`,
+                height: `${m.size}px`,
+                '--dur': m.dur,
+                '--dx': m.dx,
+                '--dy': m.dy
+              }}
+            />
+          ))}
 
         <div className="hero-floating-motif hero-floating-motif--left" ref={leftMotifRef}>
           <svg viewBox="0 0 220 220" fill="none">
