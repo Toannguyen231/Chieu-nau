@@ -8,7 +8,7 @@ const SOUNDSCAPES = {
     title: 'Nhịp Thoi Làng Nghề',
     subtitle: 'Tiếng thoi dệt cửi gỗ & gió lay đồng cói',
     icon: 'grains',
-    file: '/assets/audio/lang-nghe-ambience.wav',
+    file: '/assets/audio/lang-nghe-ambience.mp3',
     badge: 'Trang chủ & Sản phẩm'
   },
   'di-san': {
@@ -16,7 +16,7 @@ const SOUNDSCAPES = {
     title: 'Giai Điệu Di Sản Xứ Nẫu',
     subtitle: 'Khúc ca ngũ cung âm hưởng đàn tranh & đàn đá',
     icon: 'music',
-    file: '/assets/audio/giai-dieu-di-san.wav',
+    file: '/assets/audio/giai-dieu-di-san.mp3',
     badge: 'Câu chuyện & Cẩm nang'
   },
   'o-loan': {
@@ -24,7 +24,7 @@ const SOUNDSCAPES = {
     title: 'Bình Minh Đầm Ô Loan',
     subtitle: 'Sóng nước vỗ mạn thuyền & sinh kế sớm mai',
     icon: 'waves',
-    file: '/assets/audio/sinh-ke-o-loan.wav',
+    file: '/assets/audio/sinh-ke-o-loan.mp3',
     badge: 'Tác động xã hội'
   }
 }
