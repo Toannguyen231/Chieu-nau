@@ -111,19 +111,18 @@ export default function AddressMapPicker({
       scrollWheelZoom: true
     })
 
-    // Primary fast & reliable tile server (CartoDB Voyager) with OSM fallback
+    // Primary free, no-API-key OpenStreetMap mirror with Esri World Street Map fallback
     let fallbackAdded = false
-    const primaryTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      subdomains: 'abcd',
-      maxZoom: 19
+    const primaryTiles = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18
     }).addTo(map)
 
     primaryTiles.on('tileerror', () => {
       if (!fallbackAdded && mapInstanceRef.current) {
         fallbackAdded = true
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap contributors',
           maxZoom: 19
         }).addTo(map)
       }
