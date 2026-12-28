@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import './styles/motion.css'
 import SmoothScrollProvider from './components/motion/SmoothScrollProvider'
 import { ScrollProgressThread, WovenScrollThread } from './components/motion/HeritageMotifs'
+import FloatingReedField from './components/motion/FloatingReedField'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import PageLoader from './components/layout/PageLoader'
@@ -71,6 +72,7 @@ function App() {
       <SmoothScrollProvider />
       {!isAdmin && <ScrollProgressThread />}
       {!isAdmin && <WovenScrollThread />}
+      {!isAdmin && <FloatingReedField />}
 
       {/* Splash screen PWA độc quyền (tự kiểm tra điều kiện isApp bên trong component) */}
       <AppSplash />

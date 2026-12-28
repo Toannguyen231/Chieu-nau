@@ -1,5 +1,6 @@
 import { useCounter } from '../../hooks/useAnimations'
 import { IconMedallion } from './BrandIcon'
+import ArtisanStampReveal from '../motion/ArtisanStampReveal'
 
 function AnimatedMetric({ target, suffix = '', label }) {
   const ref = useCounter(target, suffix)
@@ -85,6 +86,14 @@ export default function SocialImpactBento() {
           </p>
         </div>
       </div>
+
+      {/* Đóng Triện Nghệ Nhân — Cam kết chất lượng & minh bạch sinh kế */}
+      <ArtisanStampReveal
+        tone="vermilion"
+        size={122}
+        caption="Bảo Chứng 100% Thủ Công & Minh Bạch Sinh Kế Phú Tân"
+        subcaption="Không mở xưởng cạnh tranh với làng nghề • Đặt hàng theo lô qua HTX An Cư • Bảo quản chống mốc IoT LoRa – 4G không hóa chất • Truy xuất nguồn gốc QR trên từng tác phẩm."
+      />
     </div>
   )
 }

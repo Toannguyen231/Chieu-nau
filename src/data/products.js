@@ -12,7 +12,7 @@ export const products = [
     category: 'tui-xach',
     categoryName: 'Túi xách cói',
     image: '/AnhChieuNau/tui-nho.png',
-    imageHover: '/AnhChieuNau/tui-nho.png',
+    imageHover: '/assets/images/product_tui_nho_hover.jpg',
     featured: true,
     stock: 45,
     specs: [
@@ -37,7 +37,7 @@ export const products = [
     category: 'quat-coi',
     categoryName: 'Quạt cói thổ cẩm',
     image: '/AnhChieuNau/quat-coi.png',
-    imageHover: '/AnhChieuNau/quat-coi.png',
+    imageHover: '/assets/images/product_quat_hover.jpg',
     featured: true,
     stock: 80,
     specs: [
@@ -62,7 +62,7 @@ export const products = [
     category: 'tui-xach',
     categoryName: 'Túi xách cao cấp',
     image: '/AnhChieuNau/tui-coi.jpg',
-    imageHover: '/AnhChieuNau/tui-coi.jpg',
+    imageHover: '/assets/images/product_tui_xach_hover.jpg',
     featured: true,
     stock: 35,
     specs: [
@@ -87,7 +87,7 @@ export const products = [
     category: 'lot-noi',
     categoryName: 'Thảm & Lót ly decor',
     image: '/AnhChieuNau/lot-noi.png',
-    imageHover: '/AnhChieuNau/lot-noi.png',
+    imageHover: '/assets/images/product_lot_noi_hover.jpg',
     featured: true,
     stock: 90,
     specs: [

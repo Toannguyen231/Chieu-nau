@@ -5,6 +5,7 @@ import ArtisanSeal from '../components/ui/ArtisanSeal'
 import { IconMedallion } from '../components/ui/BrandIcon'
 import KineticMarquee from '../components/motion/KineticMarquee'
 import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
+import UnrollMatReveal from '../components/motion/UnrollMatReveal'
 import { useCounter, useScrollReveal } from '../hooks/useAnimations'
 
 function Reveal({ className, children }) {
@@ -230,6 +231,16 @@ export default function StoryPage() {
           </div>
         </div>
       </section>
+
+      {/* Heritage Pull-Quote — Tái sử dụng hiệu ứng Trải Chiếu Theo Cú Kéo */}
+      <UnrollMatReveal
+        className="unroll-mat-quote-section"
+        rollLabel="HTX AN CƯ • KHÔNG CẠNH TRANH LÀNG NGHỀ"
+      >
+        <div className="quote-banner quote-banner--mat">
+          <p className="quote-text">Chiếu Nẫu không mở xưởng riêng để cạnh tranh với làng nghề — chúng tôi đồng hành cùng HTX An Cư giữ nguyên kỹ thuật trăm năm và mở rộng cánh cửa sinh kế xanh cho hơn 550 nghệ nhân Phú Tân.</p>
+        </div>
+      </UnrollMatReveal>
 
       {/* 5 Chất Cốt Lõi */}
       <section className="section section-cream section-with-motifs">

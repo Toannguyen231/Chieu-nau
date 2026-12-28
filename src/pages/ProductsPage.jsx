@@ -5,6 +5,7 @@ import ProductCard from '../components/ui/ProductCard'
 import SocialLinks from '../components/ui/SocialLinks'
 import { IconMedallion } from '../components/ui/BrandIcon'
 import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
+import ArtisanStampReveal from '../components/motion/ArtisanStampReveal'
 import { products, categories } from '../data/products'
 import { useScrollReveal } from '../hooks/useAnimations'
 
@@ -53,7 +54,7 @@ export default function ProductsPage() {
         <HeritageMotifLayer variant="sun-weave" />
         <div className="section-inner">
           <div ref={ref} className={`products-grid stagger-children reveal ${filtered.length === 1 ? 'products-grid--single' : ''}`}>
-            {filtered.map(p => <ProductCard key={p.id} product={p} />)}
+            {filtered.map((p, idx) => <ProductCard key={p.id} product={p} index={idx} />)}
           </div>
           {filtered.length === 0 && (
             <p style={{ textAlign: 'center', padding: '3rem', color: '#888' }}>Không có sản phẩm nào trong danh mục này.</p>
@@ -75,6 +76,13 @@ export default function ProductsPage() {
             <div className="value-card"><div className="value-icon"><IconMedallion name="diamond" tone="earth" size="md" /></div><h3>Thiết Kế Độc Đáo</h3><p>Kết hợp hài hòa giữa kỹ thuật truyền thống và xu hướng thiết kế hiện đại.</p></div>
             <div className="value-card"><div className="value-icon"><IconMedallion name="handheart" tone="primary" size="md" /></div><h3>Ý Nghĩa Xã Hội</h3><p>Mua sản phẩm là góp phần bảo tồn nghề truyền thống và hỗ trợ sinh kế cho cộng đồng nghệ nhân.</p></div>
           </div>
+
+          <ArtisanStampReveal
+            tone="vermilion"
+            size={112}
+            caption="Chuẩn Kiểm Định Nghệ Nhân Phú Tân Trên Từng Sản Phẩm"
+            subcaption="Mỗi sản phẩm đều có tem mã QR xác thực nguồn gốc, lưu thông số phơi nắng tự nhiên và quy trình chống mốc IoT an toàn."
+          />
         </div>
       </section>
 

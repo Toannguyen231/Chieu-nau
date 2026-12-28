@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { playWoodTap } from '../../utils/audioEffects'
 import { BrandIcon } from './BrandIcon'
+import ShuttleWeaveReveal, { ShuttleLoomTrack, ShuttleStageWeave } from '../motion/ShuttleWeaveReveal'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -83,20 +84,30 @@ export default function CraftJourneyTimeline() {
     const container = containerRef.current
     if (!container) return
 
-    const ctx = gsap.context(() => {
-      cardRefs.current.forEach((el, idx) => {
-        if (!el) return
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 56%',
-          end: 'bottom 42%',
-          onEnter: () => setActiveStep(idx),
-          onEnterBack: () => setActiveStep(idx)
-        })
-      })
-    }, containerRef)
+    const mm = gsap.matchMedia()
 
-    return () => ctx.revert()
+    mm.add(
+      {
+        isDesktop: '(min-width: 961px)',
+        isMobile: '(max-width: 960px)'
+      },
+      (context) => {
+        const { isMobile } = context.conditions
+        cardRefs.current.forEach((el, idx) => {
+          if (!el) return
+          ScrollTrigger.create({
+            trigger: el,
+            start: isMobile ? 'top 64%' : 'top 56%',
+            end: isMobile ? 'bottom 46%' : 'bottom 42%',
+            onEnter: () => setActiveStep(idx),
+            onEnterBack: () => setActiveStep(idx)
+          })
+        })
+      },
+      containerRef
+    )
+
+    return () => mm.revert()
   }, [])
 
   const handleSelectStep = (idx) => {
@@ -119,48 +130,55 @@ export default function CraftJourneyTimeline() {
 
       {/* Pinned Scrollytelling Editorial Layout */}
       <div className="scrolly-layout">
-        {/* Left: Scrollable Step Narrative Cards */}
+        {/* Left: Scrollable Step Narrative Cards (Alternating Left-Right Weft Entrance) */}
         <div className="scrolly-steps-col" role="tablist" aria-label="Các bước quy trình thủ công">
           {steps.map((step, idx) => {
             const isActive = activeStep === idx
             return (
-              <div
-                key={step.id}
-                ref={(el) => { cardRefs.current[idx] = el }}
-                role="tab"
-                tabIndex={0}
-                aria-selected={isActive}
-                className={`scrolly-step-card ${isActive ? 'is-active' : ''}`}
-                onClick={() => handleSelectStep(idx)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    handleSelectStep(idx)
-                  }
-                }}
-              >
-                <div className="scrolly-step-top">
-                  <span className="scrolly-step-badge">
-                    <BrandIcon name={step.icon} size="xs" weight="duotone" />
-                    {step.badge} / 05
-                  </span>
-                  <span className="scrolly-step-stat">{step.stat}</span>
+              <ShuttleWeaveReveal key={step.id} index={idx}>
+                <div
+                  ref={(el) => { cardRefs.current[idx] = el }}
+                  role="tab"
+                  tabIndex={0}
+                  aria-selected={isActive}
+                  className={`scrolly-step-card ${isActive ? 'is-active' : ''}`}
+                  onClick={() => handleSelectStep(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      handleSelectStep(idx)
+                    }
+                  }}
+                >
+                  <div className="scrolly-step-top">
+                    <span className="scrolly-step-badge">
+                      <BrandIcon name={step.icon} size="xs" weight="duotone" />
+                      {step.badge} / 05
+                    </span>
+                    <span className="scrolly-step-stat">{step.stat}</span>
+                  </div>
+                  <h3 className="scrolly-step-title">{step.title}</h3>
+                  <p className="scrolly-step-desc">{step.detail}</p>
+                  <div className="scrolly-step-highlight">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>{step.highlight}</span>
+                  </div>
                 </div>
-                <h3 className="scrolly-step-title">{step.title}</h3>
-                <p className="scrolly-step-desc">{step.detail}</p>
-                <div className="scrolly-step-highlight">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  <span>{step.highlight}</span>
-                </div>
-              </div>
+              </ShuttleWeaveReveal>
             )
           })}
         </div>
 
-        {/* Right: Sticky Cinema Frame */}
+        {/* Right: Sticky Loom Beam (Wooden Shuttle) + Cinema Frame */}
         <div className="scrolly-visual-col">
+          <ShuttleLoomTrack
+            triggerRef={containerRef}
+            activeStep={activeStep}
+            totalSteps={steps.length}
+            stepTitle={current.title}
+          />
           <div className="scrolly-stage-frame">
             {steps.map((step, idx) => (
               <img
@@ -171,6 +189,7 @@ export default function CraftJourneyTimeline() {
                 loading={idx === 0 ? 'eager' : 'lazy'}
               />
             ))}
+            <ShuttleStageWeave stepKey={activeStep} />
             <div className="scrolly-stage-gradient" />
             <div className="scrolly-stage-overlay">
               <div className="scrolly-stage-top">

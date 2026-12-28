@@ -10,6 +10,7 @@ import { IconMedallion } from '../components/ui/BrandIcon'
 import KineticMarquee from '../components/motion/KineticMarquee'
 import { HeritageMotifLayer } from '../components/motion/HeritageMotifs'
 import MagneticWrap from '../components/motion/MagneticWrap'
+import UnrollMatReveal from '../components/motion/UnrollMatReveal'
 import { products } from '../data/products'
 import { useScrollReveal } from '../hooks/useAnimations'
 
@@ -94,10 +95,15 @@ export default function HomePage() {
       {/* Dual-Direction Velocity-Reactive Heritage Marquee */}
       <KineticMarquee />
 
-      {/* Quote Banner */}
-      <RevealSection className="quote-banner">
-        <p className="quote-text">Từ một chiếc chiếu truyền thống, chúng tôi tạo nên những sản phẩm mang giá trị mới – gìn giữ nghề xưa, lan tỏa bản sắc văn hóa dân tộc và kiến tạo tương lai xanh.</p>
-      </RevealSection>
+      {/* Quote Banner — Trải chiếu cói theo nhịp cuộn */}
+      <UnrollMatReveal
+        className="unroll-mat-quote-section"
+        rollLabel="PHÚ TÂN 1924 • TRẢI CHIẾU DI SẢN"
+      >
+        <div className="quote-banner quote-banner--mat">
+          <p className="quote-text">Từ một chiếc chiếu truyền thống, chúng tôi tạo nên những sản phẩm mang giá trị mới – gìn giữ nghề xưa, lan tỏa bản sắc văn hóa dân tộc và kiến tạo tương lai xanh.</p>
+        </div>
+      </UnrollMatReveal>
 
       {/* Products */}
       <section className="section section-cream section-with-motifs" id="products">
@@ -110,7 +116,7 @@ export default function HomePage() {
             <p className="section-description">Mỗi sản phẩm là sự kết hợp giữa kỹ thuật đan truyền thống và thiết kế hiện đại, mang đến vẻ đẹp tự nhiên cho cuộc sống hàng ngày.</p>
           </RevealSection>
           <div className="products-grid stagger-children">
-            {products.map(p => <ProductCard key={p.id} product={p} />)}
+            {products.map((p, idx) => <ProductCard key={p.id} product={p} index={idx} />)}
           </div>
         </div>
       </section>
