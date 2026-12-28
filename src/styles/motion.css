@@ -3,6 +3,16 @@
    Lenis Smooth Scroll + GSAP ScrollTrigger + Heritage Motifs
    ======================================== */
 
+/* Official Lenis compatibility so html { scroll-behavior: smooth } never fights Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 /* 1. Top Golden Sedge Scroll Progress Thread */
 .scroll-thread-track {
   position: fixed;
@@ -826,6 +836,8 @@
   position: relative;
   width: 100%;
   will-change: clip-path;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .unroll-mat-inner {

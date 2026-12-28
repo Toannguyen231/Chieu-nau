@@ -1,16 +1,35 @@
 import { useEffect, useId, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-gsap.registerPlugin(ScrollTrigger)
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v))
+}
+
+function parseViewportRatio(spec, fallback) {
+  if (typeof spec === 'number' && Number.isFinite(spec)) return spec
+  if (typeof spec === 'string') {
+    const match = spec.match(/(\d+(?:\.\d+)?)%/)
+    if (match) return parseFloat(match[1]) / 100
+  }
+  return fallback
+}
+
+function easeOutQuad(t) {
+  const c = clamp(t, 0, 1)
+  return 1 - (1 - c) * (1 - c)
+}
+
+function easeInOutQuad(t) {
+  const c = clamp(t, 0, 1)
+  return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2
+}
 
 /**
  * UnrollMatReveal — "Trải Chiếu Theo Cú Kéo"
  *
- * Unrolls editorial content as the user scrolls down using GSAP ScrollTrigger
- * (`scrub: true`) + GPU-accelerated `clip-path: inset(...)` paired with a
- * handcrafted 3D cylindrical sedge mat roll that tracks the exact reveal edge,
- * compresses slightly as mat transfers flat, and re-rolls cleanly when scrolling up.
+ * Unrolls editorial content strictly locked to live viewport scroll geometry
+ * (works identically on Desktop Lenis smooth scroll, iOS Safari / Android Chrome
+ * touch momentum, in-app browsers, and Standalone PWA without stale ScrollTrigger
+ * refresh offsets or GSAP clip-path string-interpolation freezes).
  */
 export default function UnrollMatReveal({
   children,
@@ -39,140 +58,176 @@ export default function UnrollMatReveal({
 
     if (!root || !revealEl || !rollerWrap || !rollerCylinder) return
 
-    const mm = gsap.matchMedia()
+    const reducedMq = window.matchMedia?.('(prefers-reduced-motion: reduce)')
 
-    mm.add(
-      {
-        isDesktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
-        isMobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
-        reduced: '(prefers-reduced-motion: reduce)'
-      },
-      (context) => {
-        const { isMobile, reduced } = context.conditions
+    const applyReduced = () => {
+      revealEl.style.clipPath = 'inset(0% 0% 0% 0%)'
+      revealEl.style.webkitClipPath = 'inset(0% 0% 0% 0%)'
+      rollerWrap.style.opacity = '0'
+      rollerWrap.style.visibility = 'hidden'
+      rollerWrap.style.display = 'none'
+      if (contentInner) {
+        contentInner.style.transform = 'translate3d(0, 0, 0)'
+        contentInner.style.opacity = '1'
+      }
+    }
 
-        if (reduced) {
-          gsap.set(revealEl, { clipPath: 'inset(0% 0% 0% 0%)' })
-          gsap.set(rollerWrap, { autoAlpha: 0, display: 'none' })
-          if (contentInner) gsap.set(contentInner, { y: 0, opacity: 1 })
-          return
-        }
+    if (reducedMq?.matches) {
+      applyReduced()
+      return
+    }
 
-        const initialBottomInset = isMobile ? 86 : 90
-        const getTravelDistance = () => Math.max(60, root.offsetHeight)
+    const desktopStartRatio = parseViewportRatio(start, 0.86)
+    const desktopEndRatio = parseViewportRatio(end, 0.30)
 
-        // Ensure crisp starting state before user enters trigger range
-        gsap.set(revealEl, {
-          clipPath: `inset(0% 0% ${initialBottomInset}% 0%)`
-        })
-        gsap.set(rollerWrap, {
-          y: () => getTravelDistance() * ((100 - initialBottomInset) / 100),
-          autoAlpha: 1
-        })
-        gsap.set(rollerCylinder, { scaleY: 1 })
+    let rafId = null
+    let coastUntil = 0
+    let lastProgress = -1
+    let lastHeight = -1
 
-        if (contentInner) {
-          gsap.set(contentInner, { y: isMobile ? 10 : 16, opacity: 0.72 })
-        }
+    const renderFrame = (force = false) => {
+      if (reducedMq?.matches) {
+        applyReduced()
+        return
+      }
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: root,
-            start: isMobile ? 'top 88%' : start,
-            end: isMobile ? 'top 38%' : end,
-            scrub: true,
-            invalidateOnRefresh: true
-          }
-        })
+      const vw = window.innerWidth || document.documentElement.clientWidth || 375
+      const vh = window.innerHeight || document.documentElement.clientHeight || 700
+      const isMobile = vw < 768
 
-        // 1. Unroll the clipped mat sheet smoothly from top to bottom
-        tl.to(
-          revealEl,
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            ease: 'none',
-            duration: 1
-          },
-          0
-        )
+      const initialBottomInset = isMobile ? 84 : 90
+      const startRatio = isMobile ? 0.92 : desktopStartRatio
+      const endRatio = isMobile ? 0.38 : desktopEndRatio
 
-        // 2. Roll the 3D sedge cylinder right along the moving reveal edge
-        tl.to(
-          rollerWrap,
-          {
-            y: () => getTravelDistance(),
-            ease: 'none',
-            duration: 1
-          },
-          0
-        )
+      const rect = root.getBoundingClientRect()
+      const travelDistance = Math.max(60, rect.height || root.offsetHeight)
+      const startY = vh * startRatio
+      const endY = vh * endRatio
+      const span = Math.max(80, startY - endY)
 
-        // 3. Natural mat physics: cylinder gets slimmer as sedge unrolls flat
-        tl.to(
-          rollerCylinder,
-          {
-            scaleY: 0.56,
-            ease: 'power1.inOut',
-            duration: 0.92
-          },
-          0
-        )
+      const p = clamp((startY - rect.top) / span, 0, 1)
 
-        // 4. Scroll internal woven stripe pattern vertically to simulate true cylinder rotation
-        if (rollerWeave) {
-          tl.fromTo(
-            rollerWeave,
-            { yPercent: 0 },
-            {
-              yPercent: -48,
-              ease: 'none',
-              duration: 1
-            },
-            0
-          )
-        }
+      if (!force && Math.abs(p - lastProgress) < 0.0008 && Math.abs(travelDistance - lastHeight) < 0.5) {
+        return
+      }
+      lastProgress = p
+      lastHeight = travelDistance
 
-        // 5. Subtle settling of woven content as the roll passes over it
-        if (contentInner) {
-          tl.to(
-            contentInner,
-            {
-              y: 0,
-              opacity: 1,
-              ease: 'power1.out',
-              duration: 0.85
-            },
-            0.05
-          )
-        }
+      // 1. Unroll clipped mat sheet smoothly from top to bottom (standard + WebKit)
+      const bottomInset = initialBottomInset * (1 - p)
+      const clipStr = bottomInset <= 0.05 ? 'inset(0% 0% 0% 0%)' : `inset(0% 0% ${bottomInset.toFixed(2)}% 0%)`
+      revealEl.style.clipPath = clipStr
+      revealEl.style.webkitClipPath = clipStr
 
-        // 6. Gently tuck away the roll right at the bottom selvedge when fully unrolled
-        tl.to(
-          rollerWrap,
-          {
-            autoAlpha: 0,
-            duration: 0.14,
-            ease: 'power2.in'
-          },
-          0.88
-        )
+      // 2. Roll the 3D sedge cylinder right along the moving reveal edge
+      const rollerY = travelDistance * ((100 - bottomInset) / 100)
+      rollerWrap.style.display = 'flex'
+      rollerWrap.style.transform = `translate3d(0, ${rollerY.toFixed(1)}px, 0)`
 
-        if (rollerShadow) {
-          tl.to(
-            rollerShadow,
-            {
-              opacity: 0,
-              scaleY: 0.4,
-              duration: 0.18,
-              ease: 'power1.in'
-            },
-            0.82
-          )
-        }
-      },
-      rootRef
-    )
+      // Gently tuck away the roll right at the bottom selvedge when fully unrolled
+      const fadeOutT = clamp((p - 0.86) / 0.14, 0, 1)
+      const rollerOpacity = 1 - fadeOutT * fadeOutT
+      rollerWrap.style.opacity = rollerOpacity.toFixed(3)
+      rollerWrap.style.visibility = rollerOpacity <= 0.01 ? 'hidden' : 'visible'
 
-    return () => mm.revert()
+      // 3. Natural mat physics: cylinder gets slimmer as sedge unrolls flat
+      const slimT = easeInOutQuad(p / 0.92)
+      const cylScaleY = 1 - 0.44 * slimT
+      rollerCylinder.style.transform = `scaleY(${cylScaleY.toFixed(3)})`
+
+      // 4. Scroll internal woven stripe pattern vertically to simulate cylinder rotation
+      if (rollerWeave) {
+        rollerWeave.style.transform = `translate3d(0, ${(-48 * p).toFixed(2)}%, 0)`
+      }
+
+      // 5. Subtle settling of woven content as the roll passes over it
+      if (contentInner) {
+        const settleT = easeOutQuad((p - 0.04) / 0.84)
+        const startOffset = isMobile ? 10 : 16
+        const innerY = startOffset * (1 - settleT)
+        const innerOpacity = 0.72 + 0.28 * settleT
+        contentInner.style.transform = `translate3d(0, ${innerY.toFixed(1)}px, 0)`
+        contentInner.style.opacity = innerOpacity.toFixed(3)
+      }
+
+      // 6. Shadow softens as roll finishes
+      if (rollerShadow) {
+        const shadowFade = clamp((p - 0.80) / 0.20, 0, 1)
+        rollerShadow.style.opacity = (1 - shadowFade).toFixed(3)
+        rollerShadow.style.transform = `scaleY(${(1 - 0.6 * shadowFade).toFixed(3)})`
+      }
+    }
+
+    const tickLoop = () => {
+      rafId = null
+      renderFrame(false)
+      if (performance.now() < coastUntil) {
+        rafId = requestAnimationFrame(tickLoop)
+      }
+    }
+
+    // Wake rAF loop and keep coasting briefly to cover iOS/Android touch momentum
+    const scheduleUpdate = (coastMs = 0) => {
+      if (coastMs > 0) {
+        coastUntil = Math.max(coastUntil, performance.now() + coastMs)
+      }
+      if (!rafId) {
+        rafId = requestAnimationFrame(tickLoop)
+      }
+    }
+
+    const onLenisScroll = () => scheduleUpdate(120)
+    const onNativeScroll = () => scheduleUpdate(420)
+    const onTouchMove = () => scheduleUpdate(550)
+    const onTouchEnd = () => scheduleUpdate(700)
+    const onResize = () => {
+      lastProgress = -1
+      renderFrame(true)
+    }
+
+    window.addEventListener('chieunau:scroll', onLenisScroll)
+    window.addEventListener('scroll', onNativeScroll, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    window.addEventListener('touchend', onTouchEnd, { passive: true })
+    window.addEventListener('resize', onResize, { passive: true })
+    window.addEventListener('orientationchange', onResize, { passive: true })
+    window.addEventListener('load', onResize, { passive: true })
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            lastProgress = -1
+            renderFrame(true)
+          })
+        : null
+    resizeObserver?.observe(root)
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        lastProgress = -1
+        renderFrame(true)
+      })
+    }
+
+    // Immediate first paint sync + short post-layout sync
+    renderFrame(true)
+    const initTimer = setTimeout(() => {
+      lastProgress = -1
+      renderFrame(true)
+    }, 220)
+
+    return () => {
+      clearTimeout(initTimer)
+      if (rafId) cancelAnimationFrame(rafId)
+      resizeObserver?.disconnect()
+      window.removeEventListener('chieunau:scroll', onLenisScroll)
+      window.removeEventListener('scroll', onNativeScroll)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('touchend', onTouchEnd)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('orientationchange', onResize)
+      window.removeEventListener('load', onResize)
+    }
   }, [start, end])
 
   return (
