@@ -1,12 +1,24 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  ArrowLeft,
+  ArrowsClockwise,
+  ChatCircleText,
+  Lightning,
+  MagnifyingGlass,
+  PaperPlaneTilt,
+  Phone,
+  X
+} from '@phosphor-icons/react'
 import { useAuth } from '../../contexts/AuthContext'
 import { getApiUrl } from '../../utils/api'
 
 const QUICK_REPLIES = [
-  'Dạ Chiếu Nẫu xin chào Quý khách! Em có thể hỗ trợ gì cho mình ạ?',
-  'Dạ sản phẩm này bên em đang có sẵn hàng, giao toàn quốc trong 2-3 ngày ạ.',
-  'Dạ bên em miễn phí giao hàng tiêu chuẩn toàn quốc cho tất cả đơn hàng ạ.',
-  'Dạ set quà doanh nghiệp bên em có hỗ trợ in/khắc logo theo yêu cầu ạ.'
+  'Dạ Chiếu Nẫu xin chào Quý khách! Em có thể hỗ trợ tư vấn mẫu nào cho mình ạ?',
+  'Dạ sản phẩm này đang sẵn hàng tại kho HTX An Cư, giao toàn quốc trong 2–3 ngày ạ.',
+  'Dạ Chiếu Nẫu miễn phí giao hàng tiêu chuẩn toàn quốc cho tất cả đơn hàng ạ.',
+  'Dạ bộ quà doanh nghiệp bên em có hỗ trợ khắc/in logo và đóng hộp mộc theo yêu cầu ạ.',
+  'Dạ sản phẩm cói Phú Tân được bảo quản chống mốc bằng cảm biến IoT, hoàn toàn không hóa chất ạ.',
+  'Dạ mỗi sản phẩm đều kèm thẻ QR xác thực nguồn gốc và hướng dẫn bảo quản nơi thoáng mát ạ.'
 ]
 
 export default function AdminLiveChat() {
@@ -15,15 +27,24 @@ export default function AdminLiveChat() {
   const [activeSessionId, setActiveSessionId] = useState(null)
   const [replyText, setReplyText] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
+  const [onlyUnread, setOnlyUnread] = useState(false)
   const [sending, setSending] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [mobileView, setMobileView] = useState('list') // 'list' | 'chat'
+  const [refreshing, setRefreshing] = useState(false)
+  const [mobileView, setMobileView] = useState('list')
+  const [toast, setToast] = useState(null)
 
   const messagesEndRef = useRef(null)
+  const inputRef = useRef(null)
 
-  // Fetch all chat sessions
+  const showToast = (text, type = 'error') => {
+    setToast({ text, type })
+    setTimeout(() => setToast(null), 3000)
+  }
+
   const fetchSessions = async (silent = false) => {
     if (!silent) setLoading(true)
+    else setRefreshing(true)
     try {
       const res = await fetch(getApiUrl('/api/admin/livechat'), {
         headers: { Authorization: `Bearer ${token}` }
@@ -32,7 +53,6 @@ export default function AdminLiveChat() {
         const data = await res.json()
         const list = data.sessions || []
         setSessions(list)
-        // Auto select first session if none selected
         if (!activeSessionId && list.length > 0) {
           setActiveSessionId(list[0].sessionId)
         }
@@ -40,11 +60,11 @@ export default function AdminLiveChat() {
     } catch (err) {
       console.error('Error fetching chat sessions:', err)
     } finally {
-      if (!silent) setLoading(false)
+      setLoading(false)
+      setRefreshing(false)
     }
   }
 
-  // Initial load & Polling every 3s for real-time customer messages
   useEffect(() => {
     fetchSessions()
     const interval = setInterval(() => fetchSessions(true), 3000)
@@ -53,22 +73,27 @@ export default function AdminLiveChat() {
 
   const activeSession = sessions.find((s) => s.sessionId === activeSessionId)
 
-  // Auto scroll to bottom when messages update
+  // Auto-scroll to newest message
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [activeSession?.messages?.length])
+  }, [activeSession?.messages?.length, activeSessionId])
 
-  // Mark session as read when selected
+  // Mark session as read when opened
   useEffect(() => {
     if (activeSessionId && activeSession?.unread > 0) {
       fetch(getApiUrl(`/api/admin/livechat/${activeSessionId}/read`), {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
-      }).catch(console.error)
+      })
+        .then(() => {
+          setSessions((prev) =>
+            prev.map((s) => (s.sessionId === activeSessionId ? { ...s, unread: 0 } : s))
+          )
+        })
+        .catch(console.error)
     }
   }, [activeSessionId, activeSession?.unread, token])
 
-  // Send reply to customer
   const handleSendReply = async (e) => {
     e?.preventDefault()
     if (!replyText.trim() || sending || !activeSessionId) return
@@ -90,10 +115,12 @@ export default function AdminLiveChat() {
           prev.map((s) => (s.sessionId === activeSessionId ? data.session : s))
         )
         setReplyText('')
+        inputRef.current?.focus()
+      } else {
+        showToast('Không thể gửi tin nhắn, vui lòng thử lại.')
       }
-    } catch (err) {
-      console.error('Error sending reply:', err)
-      alert('Không thể gửi phản hồi, vui lòng kiểm tra kết nối.')
+    } catch {
+      showToast('Mất kết nối máy chủ, vui lòng kiểm tra mạng.')
     } finally {
       setSending(false)
     }
@@ -104,108 +131,180 @@ export default function AdminLiveChat() {
     setMobileView('chat')
   }
 
-  // Filter sessions by name or phone
-  const filteredSessions = sessions.filter((s) => {
-    const q = searchQuery.toLowerCase()
-    return (
-      (s.customerName || '').toLowerCase().includes(q) ||
-      (s.phone || '').includes(q)
-    )
-  })
+  const handleInsertQuickReply = (text) => {
+    setReplyText(text)
+    inputRef.current?.focus()
+  }
 
-  const totalUnread = sessions.reduce((acc, s) => acc + (s.unread || 0), 0)
+  const totalUnread = useMemo(
+    () => sessions.reduce((acc, s) => acc + Number(s.unread || 0), 0),
+    [sessions]
+  )
+
+  const filteredSessions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    return sessions.filter((s) => {
+      if (onlyUnread && !(s.unread > 0)) return false
+      if (!q) return true
+      return (
+        (s.customerName || '').toLowerCase().includes(q) ||
+        (s.phone || '').includes(q)
+      )
+    })
+  }, [sessions, searchQuery, onlyUnread])
+
+  const formatTime = (value) => {
+    const d = new Date(value || Date.now())
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  }
 
   return (
-    <div className="admin-page admin-chat-page">
-      {/* Header Bar */}
-      <div className="admin-page-header" style={{ marginBottom: '1.25rem' }}>
-        <div className="admin-page-header-row">
-          <div>
-            <h1 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', margin: '0 0 0.25rem' }}>
-              <span>💬</span> Live Chat Hỗ Trợ Khách Hàng
-            </h1>
-            <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-              Trò chuyện và phản hồi trực tiếp với khách hàng đang truy cập website
-            </p>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <span className="livechat-status-indicator">
-              <span className="livechat-pulse-dot"></span> Đang trực tuyến
+    <div className="admin-page">
+      {toast && (
+        <div className={`adm-toast adm-toast--${toast.type}`}>
+          <span>{toast.text}</span>
+          <button type="button" onClick={() => setToast(null)} aria-label="Đóng thông báo">
+            <X size={15} weight="bold" />
+          </button>
+        </div>
+      )}
+
+      {/* Header */}
+      <div className="adm-page-head">
+        <div>
+          <span className="adm-page-kicker">Hỗ trợ khách hàng</span>
+          <h1 className="adm-page-title">Live Chat Trực Tuyến</h1>
+          <p className="adm-page-sub">
+            Tư vấn tức thì cho khách hàng đang xem sản phẩm trên website & PWA Chiếu Nẫu
+          </p>
+        </div>
+        <div className="adm-page-actions">
+          <span className="adm-status adm-status--active">
+            <span className="adm-status-dot" />
+            Trực tuyến
+          </span>
+          {totalUnread > 0 && (
+            <span className="adm-status adm-status--pending adm-tabular">
+              <span className="adm-status-dot" />
+              {totalUnread} tin chưa đọc
             </span>
-            {totalUnread > 0 && (
-              <span className="status-badge status-pending" style={{ fontSize: '0.85rem', padding: '0.35rem 0.75rem' }}>
-                🔥 {totalUnread} tin chưa đọc
-              </span>
-            )}
-          </div>
+          )}
         </div>
       </div>
 
-      {/* Main Chat Hub Window */}
-      <div className={`admin-chat-layout ${mobileView === 'chat' ? 'show-mobile-chat' : 'show-mobile-list'}`}>
-        {/* ─── Left Column: Sessions List ─── */}
-        <aside className="admin-chat-sidebar">
-          <div className="admin-chat-sidebar-header">
-            <div className="sidebar-title-row">
-              <h3>Khách hàng ({filteredSessions.length})</h3>
-              <button
-                type="button"
-                className="admin-refresh-btn"
-                onClick={() => fetchSessions()}
-                title="Làm mới danh sách"
-              >
-                🔄 Làm mới
-              </button>
+      {/* 2-Column Messaging Workspace */}
+      <div
+        className={`adm-chat-shell ${
+          mobileView === 'chat' ? 'show-mobile-chat' : 'show-mobile-list'
+        }`}
+      >
+        {/* Left Column: Conversation List */}
+        <aside className="adm-chat-sidebar" aria-label="Danh sách hội thoại">
+          <div className="adm-chat-sidebar-head">
+            <div className="adm-chat-sidebar-top">
+              <h3>Hội thoại ({filteredSessions.length})</h3>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <button
+                  type="button"
+                  className={`adm-pill ${onlyUnread ? 'active' : ''}`}
+                  style={{ padding: '0.25rem 0.6rem', fontSize: '0.73rem' }}
+                  onClick={() => setOnlyUnread((u) => !u)}
+                >
+                  Chưa đọc
+                </button>
+                <button
+                  type="button"
+                  className="adm-btn-icon"
+                  style={{ width: 30, height: 30 }}
+                  onClick={() => fetchSessions(true)}
+                  title="Làm mới hội thoại"
+                  aria-label="Làm mới hội thoại"
+                >
+                  <ArrowsClockwise size={14} weight="bold" className={refreshing ? 'adm-spin' : ''} />
+                </button>
+              </div>
             </div>
 
-            {/* Search Box */}
-            <div className="admin-chat-search">
+            <div className="adm-search-box" style={{ maxWidth: 'none', minWidth: 0 }}>
+              <span className="adm-search-icon">
+                <MagnifyingGlass size={15} weight="bold" />
+              </span>
               <input
                 type="text"
-                placeholder="Tìm theo tên hoặc số điện thoại..."
+                placeholder="Tìm tên khách hoặc SĐT..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="adm-search-clear"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Xóa tìm kiếm"
+                >
+                  <X size={13} weight="bold" />
+                </button>
+              )}
             </div>
           </div>
 
-          {/* List */}
-          <div className="admin-chat-session-list">
+          <div className="adm-chat-list">
             {loading && sessions.length === 0 ? (
-              <div className="admin-chat-empty">Đang tải cuộc trò chuyện...</div>
+              <div className="adm-loading-state">
+                <div className="adm-spinner" />
+                <span>Đang tải hội thoại...</span>
+              </div>
             ) : filteredSessions.length === 0 ? (
-              <div className="admin-chat-empty">
-                <p>Không có cuộc trò chuyện nào.</p>
-                <small>Tin nhắn của khách trên web sẽ tự động xuất hiện tại đây.</small>
+              <div className="adm-empty-state" style={{ padding: '2.25rem 1rem' }}>
+                <span className="adm-empty-icon">
+                  <ChatCircleText size={22} weight="duotone" />
+                </span>
+                <h3>Chưa có cuộc trò chuyện</h3>
+                <p>Tin nhắn khách gửi từ cửa hàng sẽ xuất hiện tự động tại đây.</p>
               </div>
             ) : (
               filteredSessions.map((session) => {
                 const isSelected = session.sessionId === activeSessionId
+                const isUnread = Number(session.unread || 0) > 0
                 const lastMsg = session.messages?.[session.messages.length - 1]
-                const date = new Date(session.updatedAt || session.createdAt)
-                const timeStr = `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`
+                const initial = (session.customerName || 'K').charAt(0).toUpperCase()
 
                 return (
                   <div
                     key={session.sessionId}
-                    className={`admin-chat-session-item ${isSelected ? 'active' : ''} ${session.unread > 0 ? 'unread' : ''}`}
+                    role="button"
+                    tabIndex={0}
+                    className={`adm-chat-item ${isSelected ? 'is-active' : ''} ${isUnread ? 'is-unread' : ''}`}
                     onClick={() => handleSelectSession(session.sessionId)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        handleSelectSession(session.sessionId)
+                      }
+                    }}
                   >
-                    <div className="session-avatar">
-                      {session.customerName?.charAt(0)?.toUpperCase() || 'K'}
+                    <div className="adm-chat-avatar-wrap">
+                      <span className="adm-avatar adm-avatar--staff">{initial}</span>
+                      {isUnread && <span className="adm-chat-unread-dot" />}
                     </div>
-                    <div className="session-info">
-                      <div className="session-top">
-                        <strong className="session-name">{session.customerName}</strong>
-                        <span className="session-time">{timeStr}</span>
+
+                    <div className="adm-chat-item-body">
+                      <div className="adm-chat-item-top">
+                        <span className="adm-chat-name">{session.customerName || 'Khách hàng'}</span>
+                        <span className="adm-chat-time">
+                          {formatTime(session.updatedAt || session.createdAt)}
+                        </span>
                       </div>
                       {session.phone && (
-                        <div className="session-phone">📞 {session.phone}</div>
+                        <div className="adm-chat-phone adm-tabular">
+                          <Phone size={12} weight="duotone" />
+                          <span>{session.phone}</span>
+                        </div>
                       )}
-                      <div className="session-preview">
+                      <div className="adm-chat-preview">
                         {lastMsg ? (
                           <>
-                            {lastMsg.sender === 'staff' && <span>Bạn: </span>}
+                            {lastMsg.sender === 'staff' && <strong>Bạn: </strong>}
                             {lastMsg.text}
                           </>
                         ) : (
@@ -213,9 +312,8 @@ export default function AdminLiveChat() {
                         )}
                       </div>
                     </div>
-                    {session.unread > 0 && (
-                      <span className="session-unread-badge">{session.unread}</span>
-                    )}
+
+                    {isUnread && <span className="adm-chat-badge adm-tabular">{session.unread}</span>}
                   </div>
                 )
               })
@@ -223,67 +321,65 @@ export default function AdminLiveChat() {
           </div>
         </aside>
 
-        {/* ─── Right Column: Active Conversation ─── */}
-        <section className="admin-chat-main">
+        {/* Right Column: Active Chat Thread */}
+        <section className="adm-chat-main" aria-label="Nội dung hội thoại">
           {activeSession ? (
             <>
-              {/* Header */}
-              <div className="admin-chat-main-header">
-                <div className="chat-client-info">
-                  {/* Mobile back button */}
+              <div className="adm-chat-head">
+                <div className="adm-chat-head-left">
                   <button
                     type="button"
-                    className="admin-mobile-back-btn"
+                    className="adm-btn-icon adm-chat-back"
                     onClick={() => setMobileView('list')}
-                    title="Quay lại danh sách"
+                    aria-label="Quay lại danh sách hội thoại"
                   >
-                    ←
+                    <ArrowLeft size={16} weight="bold" />
                   </button>
 
-                  <div className="chat-client-avatar">
-                    {activeSession.customerName?.charAt(0)?.toUpperCase() || 'K'}
-                  </div>
+                  <span className="adm-avatar adm-avatar--staff">
+                    {(activeSession.customerName || 'K').charAt(0).toUpperCase()}
+                  </span>
 
-                  <div>
-                    <h4 style={{ margin: '0 0 0.15rem', color: 'var(--primary-dark)', fontSize: '1.05rem' }}>
-                      {activeSession.customerName}
-                    </h4>
-                    <div className="chat-client-meta">
+                  <div style={{ minWidth: 0 }}>
+                    <h4>{activeSession.customerName || 'Khách hàng'}</h4>
+                    <div className="adm-chat-head-meta">
                       {activeSession.phone ? (
-                        <a href={`tel:${activeSession.phone}`} className="client-phone-link">
-                          📞 {activeSession.phone}
+                        <a
+                          href={`tel:${activeSession.phone}`}
+                          className="adm-link adm-tabular"
+                          style={{ fontSize: '0.77rem' }}
+                        >
+                          <Phone size={13} weight="duotone" />
+                          <span>{activeSession.phone}</span>
                         </a>
                       ) : (
-                        <span>Khách chưa để lại số điện thoại</span>
+                        <span>Chưa để lại số điện thoại</span>
                       )}
-                      <span className="client-status-dot">🟢 Đang trên website</span>
+                      <span style={{ color: '#166534', fontWeight: 600 }}>• Đang truy cập cửa hàng</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="chat-header-actions">
-                  <span className="session-id-pill">ID: {activeSession.sessionId.slice(0, 16)}...</span>
-                </div>
+                <span className="adm-cat-chip adm-tabular">
+                  #{activeSession.sessionId.slice(0, 12)}
+                </span>
               </div>
 
               {/* Message Stream */}
-              <div className="admin-chat-stream">
-                {activeSession.messages?.map((msg, idx) => {
+              <div className="adm-chat-stream">
+                {(activeSession.messages || []).map((msg, idx) => {
                   const isStaff = msg.sender === 'staff'
-                  const msgTime = new Date(msg.createdAt || Date.now())
-                  const timeFormatted = `${msgTime.getHours().toString().padStart(2, '0')}:${msgTime.getMinutes().toString().padStart(2, '0')}`
-
                   return (
                     <div
                       key={msg.id || idx}
-                      className={`admin-msg-row ${isStaff ? 'admin-msg-row--staff' : 'admin-msg-row--customer'}`}
+                      className={`adm-msg-row ${isStaff ? 'adm-msg-row--staff' : 'adm-msg-row--customer'}`}
                     >
-                      <div className="admin-msg-bubble">
-                        <div className="admin-msg-sender">
-                          {isStaff ? '👨‍💼 Bạn (Nhân viên tư vấn)' : `👤 ${activeSession.customerName}`}
+                      <div className="adm-msg-bubble">
+                        <div className="adm-msg-meta">
+                          <span>{isStaff ? 'Tư vấn viên Chiếu Nẫu' : activeSession.customerName}</span>
+                          <span className="adm-tabular">{formatTime(msg.createdAt)}</span>
                         </div>
-                        <div className="admin-msg-text">{msg.text}</div>
-                        <div className="admin-msg-time">{timeFormatted}</div>
+                        <div className="adm-msg-text">{msg.text}</div>
                       </div>
                     </div>
                   )
@@ -291,15 +387,18 @@ export default function AdminLiveChat() {
                 <div ref={messagesEndRef} />
               </div>
 
-              {/* Quick Reply Chips */}
-              <div className="admin-quick-replies">
-                <span className="admin-qr-label">Trả lời nhanh:</span>
-                {QUICK_REPLIES.map((qr, i) => (
+              {/* Quick Replies Bar */}
+              <div className="adm-chat-quickbar">
+                <span className="adm-quick-label">
+                  <Lightning size={14} weight="fill" />
+                  Trả lời nhanh:
+                </span>
+                {QUICK_REPLIES.map((qr, idx) => (
                   <button
-                    key={i}
+                    key={idx}
                     type="button"
-                    className="admin-qr-btn"
-                    onClick={() => setReplyText(qr)}
+                    className="adm-quick-chip"
+                    onClick={() => handleInsertQuickReply(qr)}
                     title={qr}
                   >
                     {qr}
@@ -307,29 +406,35 @@ export default function AdminLiveChat() {
                 ))}
               </div>
 
-              {/* Input Reply Bar */}
-              <form className="admin-chat-reply-bar" onSubmit={handleSendReply}>
+              {/* Compose Bar */}
+              <form className="adm-chat-compose" onSubmit={handleSendReply}>
                 <input
+                  ref={inputRef}
                   type="text"
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
-                  placeholder={`Soạn phản hồi gửi đến ${activeSession.customerName}...`}
+                  placeholder={`Nhắn phản hồi đến ${activeSession.customerName || 'khách hàng'}...`}
                   disabled={sending}
                 />
                 <button
                   type="submit"
-                  className="admin-send-btn"
+                  className="adm-btn adm-btn--primary"
                   disabled={sending || !replyText.trim()}
                 >
-                  {sending ? 'Đang gửi...' : 'Gửi phản hồi ↵'}
+                  <PaperPlaneTilt size={16} weight="fill" />
+                  <span>{sending ? 'Đang gửi...' : 'Gửi'}</span>
                 </button>
               </form>
             </>
           ) : (
-            <div className="admin-chat-placeholder">
-              <div style={{ fontSize: '3.5rem', marginBottom: '1rem' }}>💬</div>
-              <h3>Chưa chọn cuộc trò chuyện</h3>
-              <p>Hãy chọn một khách hàng từ danh sách bên trái để xem tin nhắn và phản hồi.</p>
+            <div className="adm-empty-state" style={{ flex: 1 }}>
+              <span className="adm-empty-icon">
+                <ChatCircleText size={26} weight="duotone" />
+              </span>
+              <h3>Chọn một cuộc trò chuyện</h3>
+              <p>
+                Chọn khách hàng ở cột bên trái để xem lịch sử tin nhắn và gửi phản hồi nhanh.
+              </p>
             </div>
           )}
         </section>

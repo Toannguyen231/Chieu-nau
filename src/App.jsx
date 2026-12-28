@@ -142,7 +142,7 @@ function App() {
       {!isAdmin && <Footer />}
       {!isAdmin && <SupportHub />}
       {!isAdmin && <AmbienceAudio />}
-      <BackToTop />
+      {!isAdmin && <BackToTop />}
       {!isAdmin && <PWAInstallBanner />}
       {!isAdmin && <PWAUpdateToast />}
 

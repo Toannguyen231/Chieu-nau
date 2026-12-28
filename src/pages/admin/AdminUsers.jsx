@@ -1,42 +1,67 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import {
+  ArrowsClockwise,
+  Crown,
+  EnvelopeSimple,
+  Headset,
+  Key,
+  LockSimple,
+  MagnifyingGlass,
+  PencilSimple,
+  Phone,
+  Plus,
+  ShoppingBag,
+  Trash,
+  User,
+  UsersThree,
+  WarningCircle,
+  X
+} from '@phosphor-icons/react'
 import { useAuth } from '../../contexts/AuthContext'
 import { formatPrice, getApiUrl } from '../../utils/api'
 
-const ROLES = [
-  { value: 'customer', label: 'Khách hàng', icon: '👤', color: '#0284c7' },
-  { value: 'staff', label: 'Nhân viên', icon: '👨‍💼', color: '#16a34a' },
-  { value: 'admin', label: 'Quản trị viên', icon: '👑', color: '#b45309' }
-]
+const ROLE_META = {
+  customer: { label: 'Khách hàng', icon: User, statusClass: 'adm-status--confirmed' },
+  staff: { label: 'Nhân viên', icon: Headset, statusClass: 'adm-status--delivered' },
+  admin: { label: 'Quản trị viên', icon: Crown, statusClass: 'adm-status--brass' }
+}
+
+const INITIAL_USER_FORM = {
+  name: '',
+  email: '',
+  phone: '',
+  password: '',
+  role: 'customer',
+  status: 'active'
+}
 
 export default function AdminUsers() {
   const { token } = useAuth()
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
-  const [filterRole, setFilterRole] = useState('all') // 'all' | 'customer' | 'staff' | 'admin' | 'locked'
+  const [refreshing, setRefreshing] = useState(false)
+  const [filterRole, setFilterRole] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
 
-  // Modals
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [editingUser, setEditingUser] = useState(null)
   const [passwordUser, setPasswordUser] = useState(null)
   const [deletingUser, setDeletingUser] = useState(null)
 
-  // Form states
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    password: '',
-    role: 'customer',
-    status: 'active'
-  })
+  const [formData, setFormData] = useState(INITIAL_USER_FORM)
   const [newPassword, setNewPassword] = useState('')
   const [formError, setFormError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [toast, setToast] = useState(null)
 
-  // Fetch users
-  const fetchUsers = async () => {
-    setLoading(true)
+  const showToast = (text, type = 'success') => {
+    setToast({ text, type })
+    setTimeout(() => setToast(null), 3200)
+  }
+
+  const fetchUsers = async (silent = false) => {
+    if (!silent) setLoading(true)
+    else setRefreshing(true)
     try {
       const res = await fetch(getApiUrl('/api/admin/users'), {
         headers: { Authorization: `Bearer ${token}` }
@@ -45,10 +70,11 @@ export default function AdminUsers() {
         const data = await res.json()
         setUsers(data.users || [])
       }
-    } catch (err) {
-      console.error('Error fetching users:', err)
+    } catch {
+      showToast('Không thể tải danh sách tài khoản', 'error')
     } finally {
       setLoading(false)
+      setRefreshing(false)
     }
   }
 
@@ -56,21 +82,12 @@ export default function AdminUsers() {
     fetchUsers()
   }, [token])
 
-  // Open Create Modal
   const handleOpenCreate = () => {
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      password: '',
-      role: 'customer',
-      status: 'active'
-    })
+    setFormData(INITIAL_USER_FORM)
     setFormError('')
     setShowCreateModal(true)
   }
 
-  // Create User submit
   const handleCreateSubmit = async (e) => {
     e.preventDefault()
     setFormError('')
@@ -94,16 +111,16 @@ export default function AdminUsers() {
         setFormError(data.message || 'Lỗi khi tạo tài khoản')
       } else {
         setShowCreateModal(false)
-        fetchUsers()
+        showToast('Tạo tài khoản mới thành công')
+        fetchUsers(true)
       }
-    } catch (err) {
+    } catch {
       setFormError('Lỗi kết nối máy chủ')
     } finally {
       setSubmitting(false)
     }
   }
 
-  // Edit User submit
   const handleEditSubmit = async (e) => {
     e.preventDefault()
     setFormError('')
@@ -122,23 +139,22 @@ export default function AdminUsers() {
         setFormError(data.message || 'Lỗi khi cập nhật')
       } else {
         setEditingUser(null)
-        fetchUsers()
+        showToast('Cập nhật thông tin tài khoản thành công')
+        fetchUsers(true)
       }
-    } catch (err) {
+    } catch {
       setFormError('Lỗi kết nối máy chủ')
     } finally {
       setSubmitting(false)
     }
   }
 
-  // Change Password submit
   const handlePasswordSubmit = async (e) => {
     e.preventDefault()
     setFormError('')
     if (!newPassword || newPassword.length < 6) {
       return setFormError('Mật khẩu mới phải có ít nhất 6 ký tự')
     }
-
     setSubmitting(true)
     try {
       const res = await fetch(getApiUrl(`/api/admin/users/${passwordUser.id}/password`), {
@@ -155,16 +171,15 @@ export default function AdminUsers() {
       } else {
         setPasswordUser(null)
         setNewPassword('')
-        alert('Đặt lại mật khẩu thành công!')
+        showToast('Đặt lại mật khẩu thành công')
       }
-    } catch (err) {
+    } catch {
       setFormError('Lỗi kết nối máy chủ')
     } finally {
       setSubmitting(false)
     }
   }
 
-  // Delete User
   const handleDeleteConfirm = async () => {
     setSubmitting(true)
     try {
@@ -174,22 +189,23 @@ export default function AdminUsers() {
       })
       const data = await res.json()
       if (!res.ok) {
-        alert(data.message || 'Không thể xóa tài khoản')
+        showToast(data.message || 'Không thể xóa tài khoản', 'error')
       } else {
         setDeletingUser(null)
-        fetchUsers()
+        showToast('Đã xóa tài khoản khỏi hệ thống')
+        fetchUsers(true)
       }
-    } catch (err) {
-      alert('Lỗi kết nối máy chủ')
+    } catch {
+      showToast('Lỗi kết nối máy chủ', 'error')
     } finally {
       setSubmitting(false)
     }
   }
 
-  // Toggle status (active / locked)
   const handleToggleStatus = async (user) => {
     if (user.isPrimaryAdmin) {
-      return alert('Không thể khóa Quản trị viên hệ thống')
+      showToast('Không thể khóa tài khoản Quản trị viên chính', 'error')
+      return
     }
     const newStatus = user.status === 'locked' ? 'active' : 'locked'
     try {
@@ -201,400 +217,500 @@ export default function AdminUsers() {
         },
         body: JSON.stringify({ status: newStatus })
       })
-      if (res.ok) fetchUsers()
-    } catch (err) {
-      console.error(err)
+      if (res.ok) {
+        showToast(`Đã ${newStatus === 'locked' ? 'tạm khóa' : 'mở khóa'} tài khoản ${user.name}`)
+        fetchUsers(true)
+      }
+    } catch {
+      showToast('Không thể cập nhật trạng thái tài khoản', 'error')
     }
   }
 
-  // Filter & Search
-  const filteredUsers = users.filter((u) => {
-    // Role / status filter
-    if (filterRole === 'locked') {
-      if (u.status !== 'locked') return false
-    } else if (filterRole !== 'all') {
-      if (u.role !== filterRole) return false
-    }
+  const counts = useMemo(
+    () => ({
+      all: users.length,
+      customer: users.filter((u) => u.role === 'customer').length,
+      staff: users.filter((u) => u.role === 'staff').length,
+      admin: users.filter((u) => u.role === 'admin').length,
+      locked: users.filter((u) => u.status === 'locked').length
+    }),
+    [users]
+  )
 
-    // Search query
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase()
-      const matchName = (u.name || '').toLowerCase().includes(q)
-      const matchEmail = (u.email || '').toLowerCase().includes(q)
-      const matchPhone = (u.phone || '').includes(q)
-      const matchUsername = (u.username || '').toLowerCase().includes(q)
-      return matchName || matchEmail || matchPhone || matchUsername
-    }
-
-    return true
-  })
-
-  // Counts
-  const totalCount = users.length
-  const customerCount = users.filter((u) => u.role === 'customer').length
-  const staffAdminCount = users.filter((u) => u.role === 'admin' || u.role === 'staff').length
-  const lockedCount = users.filter((u) => u.status === 'locked').length
+  const filteredUsers = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    return users.filter((u) => {
+      if (filterRole === 'locked' && u.status !== 'locked') return false
+      if (filterRole !== 'all' && filterRole !== 'locked' && u.role !== filterRole) return false
+      if (!q) return true
+      return (
+        (u.name || '').toLowerCase().includes(q) ||
+        (u.email || '').toLowerCase().includes(q) ||
+        (u.phone || '').includes(q) ||
+        (u.username || '').toLowerCase().includes(q)
+      )
+    })
+  }, [users, filterRole, searchQuery])
 
   return (
     <div className="admin-page">
-      {/* Header */}
-      <div className="admin-page-header">
-        <div className="admin-page-header-row">
+      {toast && (
+        <div className={`adm-toast adm-toast--${toast.type}`}>
+          <span>{toast.text}</span>
+          <button type="button" onClick={() => setToast(null)} aria-label="Đóng thông báo">
+            <X size={15} weight="bold" />
+          </button>
+        </div>
+      )}
+
+      <div className="adm-page-head">
+        <div>
+          <span className="adm-page-kicker">Phân quyền & Thành viên</span>
+          <h1 className="adm-page-title">Quản Lý Tài Khoản</h1>
+          <p className="adm-page-sub">
+            Quản lý tài khoản khách hàng, nhân viên tư vấn và quản trị viên hệ thống
+          </p>
+        </div>
+        <div className="adm-page-actions">
+          <button
+            type="button"
+            className="adm-btn adm-btn--secondary"
+            onClick={() => fetchUsers(true)}
+            disabled={refreshing}
+          >
+            <ArrowsClockwise size={16} weight="bold" className={refreshing ? 'adm-spin' : ''} />
+            <span>Làm mới</span>
+          </button>
+          <button type="button" className="adm-btn adm-btn--primary" onClick={handleOpenCreate}>
+            <Plus size={16} weight="bold" />
+            <span>Thêm tài khoản</span>
+          </button>
+        </div>
+      </div>
+
+      {/* KPI Summary Strip */}
+      <div className="adm-kpi-grid">
+        <div className="adm-kpi-card">
+          <div className="adm-kpi-top">
+            <span className="adm-kpi-medallion adm-kpi-medallion--slate">
+              <UsersThree size={21} weight="duotone" />
+            </span>
+          </div>
           <div>
-            <h1>👥 Quản Lý Tài Khoản</h1>
-            <p>Quản lý tài khoản khách hàng, nhân viên tư vấn và phân quyền quản trị</p>
+            <div className="adm-kpi-value">{counts.all}</div>
+            <div className="adm-kpi-label">Tổng tài khoản</div>
           </div>
-          <button type="button" className="btn-create-user" onClick={handleOpenCreate}>
-            <span>+</span> Thêm tài khoản mới
-          </button>
+        </div>
+
+        <div className="adm-kpi-card">
+          <div className="adm-kpi-top">
+            <span className="adm-kpi-medallion adm-kpi-medallion--forest">
+              <ShoppingBag size={21} weight="duotone" />
+            </span>
+          </div>
+          <div>
+            <div className="adm-kpi-value">{counts.customer}</div>
+            <div className="adm-kpi-label">Khách hàng đăng ký</div>
+          </div>
+        </div>
+
+        <div className="adm-kpi-card">
+          <div className="adm-kpi-top">
+            <span className="adm-kpi-medallion adm-kpi-medallion--brass">
+              <Crown size={21} weight="duotone" />
+            </span>
+          </div>
+          <div>
+            <div className="adm-kpi-value">{counts.admin + counts.staff}</div>
+            <div className="adm-kpi-label">Quản trị & Nhân viên</div>
+          </div>
+        </div>
+
+        <div className="adm-kpi-card">
+          <div className="adm-kpi-top">
+            <span className="adm-kpi-medallion adm-kpi-medallion--amber">
+              <LockSimple size={21} weight="duotone" />
+            </span>
+          </div>
+          <div>
+            <div className="adm-kpi-value">{counts.locked}</div>
+            <div className="adm-kpi-label">Tài khoản đang khóa</div>
+          </div>
         </div>
       </div>
 
-      {/* Summary Stat Cards */}
-      <div className="admin-stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-        <div className="admin-stat-card stat-orders">
-          <div className="stat-icon">👥</div>
-          <div className="stat-info">
-            <h3>{totalCount}</h3>
-            <p>Tổng tài khoản</p>
-          </div>
+      {/* Unified Toolbar */}
+      <div className="adm-toolbar">
+        <div className="adm-filter-pills">
+          {[
+            { id: 'all', label: 'Tất cả', count: counts.all },
+            { id: 'customer', label: 'Khách hàng', count: counts.customer },
+            { id: 'staff', label: 'Nhân viên', count: counts.staff },
+            { id: 'admin', label: 'Quản trị', count: counts.admin },
+            { id: 'locked', label: 'Bị khóa', count: counts.locked }
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`adm-pill ${filterRole === tab.id ? 'active' : ''}`}
+              onClick={() => setFilterRole(tab.id)}
+            >
+              <span>{tab.label}</span>
+              <span className="adm-pill-count">{tab.count}</span>
+            </button>
+          ))}
         </div>
-        <div className="admin-stat-card stat-products">
-          <div className="stat-icon">🛍️</div>
-          <div className="stat-info">
-            <h3>{customerCount}</h3>
-            <p>Khách hàng đã đăng ký</p>
-          </div>
-        </div>
-        <div className="admin-stat-card stat-revenue">
-          <div className="stat-icon">👑</div>
-          <div className="stat-info">
-            <h3>{staffAdminCount}</h3>
-            <p>Quản trị & Nhân viên</p>
-          </div>
-        </div>
-        <div className="admin-stat-card stat-pending">
-          <div className="stat-icon">🔒</div>
-          <div className="stat-info">
-            <h3>{lockedCount}</h3>
-            <p>Tài khoản đang khóa</p>
+
+        <div className="adm-toolbar-right">
+          <div className="adm-search-box">
+            <span className="adm-search-icon">
+              <MagnifyingGlass size={16} weight="bold" />
+            </span>
+            <input
+              type="text"
+              placeholder="Tìm tên, email, SĐT..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="adm-search-clear"
+                onClick={() => setSearchQuery('')}
+                aria-label="Xóa từ khóa"
+              >
+                <X size={14} weight="bold" />
+              </button>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Control Bar: Filters & Search */}
-      <div className="admin-users-controls">
-        <div className="admin-filter-bar" style={{ marginBottom: 0 }}>
-          <button
-            type="button"
-            className={`admin-filter-btn ${filterRole === 'all' ? 'active' : ''}`}
-            onClick={() => setFilterRole('all')}
-          >
-            Tất cả ({totalCount})
-          </button>
-          <button
-            type="button"
-            className={`admin-filter-btn ${filterRole === 'customer' ? 'active' : ''}`}
-            onClick={() => setFilterRole('customer')}
-          >
-            👤 Khách hàng ({customerCount})
-          </button>
-          <button
-            type="button"
-            className={`admin-filter-btn ${filterRole === 'staff' ? 'active' : ''}`}
-            onClick={() => setFilterRole('staff')}
-          >
-            👨‍💼 Nhân viên
-          </button>
-          <button
-            type="button"
-            className={`admin-filter-btn ${filterRole === 'admin' ? 'active' : ''}`}
-            onClick={() => setFilterRole('admin')}
-          >
-            👑 Quản trị
-          </button>
-          <button
-            type="button"
-            className={`admin-filter-btn ${filterRole === 'locked' ? 'active' : ''}`}
-            onClick={() => setFilterRole('locked')}
-          >
-            🔒 Bị khóa ({lockedCount})
-          </button>
-        </div>
-
-        {/* Search */}
-        <div className="admin-users-search-wrap">
-          <input
-            type="text"
-            placeholder="🔍 Tìm theo tên, email, SĐT..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-      </div>
-
-      {/* Users Table */}
-      <div className="admin-table-wrapper" style={{ background: '#fff', borderRadius: 14, boxShadow: '0 4px 16px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
-        {loading ? (
-          <div className="admin-loading">Đang tải danh sách tài khoản...</div>
-        ) : filteredUsers.length === 0 ? (
-          <div className="admin-chat-empty">
-            <p>Không tìm thấy tài khoản nào phù hợp.</p>
+      {/* Users Table & Mobile Cards */}
+      {loading ? (
+        <div className="adm-card">
+          <div className="adm-loading-state">
+            <div className="adm-spinner" />
+            <span>Đang tải danh sách tài khoản...</span>
           </div>
-        ) : (
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Người dùng</th>
-                <th>Liên hệ</th>
-                <th>Vai trò</th>
-                <th>Đơn hàng</th>
-                <th>Trạng thái</th>
-                <th>Ngày tạo</th>
-                <th style={{ textAlign: 'right' }}>Thao tác</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredUsers.map((user) => {
-                const roleObj = ROLES.find((r) => r.value === user.role) || ROLES[0]
-                const isLocked = user.status === 'locked'
-                const dateStr = user.created_at
-                  ? new Date(user.created_at).toLocaleDateString('vi-VN')
-                  : '—'
+        </div>
+      ) : filteredUsers.length === 0 ? (
+        <div className="adm-card">
+          <div className="adm-empty-state">
+            <span className="adm-empty-icon">
+              <UsersThree size={24} weight="duotone" />
+            </span>
+            <h3>Không tìm thấy tài khoản phù hợp</h3>
+            <p>Thử thay đổi bộ lọc vai trò hoặc từ khóa tìm kiếm.</p>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="adm-table-card adm-desktop-table">
+            <div className="adm-table-scroll">
+              <table className="adm-table">
+                <thead>
+                  <tr>
+                    <th>Người dùng</th>
+                    <th>Liên hệ</th>
+                    <th>Vai trò</th>
+                    <th>Chi tiêu</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày tạo</th>
+                    <th style={{ textAlign: 'right' }}>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredUsers.map((user) => {
+                    const roleInfo = ROLE_META[user.role] || ROLE_META.customer
+                    const RoleIcon = roleInfo.icon
+                    const isLocked = user.status === 'locked'
+                    const dateStr = user.created_at
+                      ? new Date(user.created_at).toLocaleDateString('vi-VN')
+                      : '—'
+                    const avatarTone =
+                      user.role === 'admin'
+                        ? 'adm-avatar--admin'
+                        : user.role === 'staff'
+                        ? 'adm-avatar--staff'
+                        : 'adm-avatar--customer'
 
-                return (
-                  <tr key={user.id} className={isLocked ? 'user-row-locked' : ''}>
-                    {/* User info */}
-                    <td>
-                      <div className="admin-user-cell">
-                        <div
-                          className="session-avatar"
-                          style={{
-                            width: 38,
-                            height: 38,
-                            background: user.role === 'admin'
-                              ? 'linear-gradient(135deg, #b45309, #d97706)'
-                              : user.role === 'staff'
-                              ? 'linear-gradient(135deg, #16a34a, #22c55e)'
-                              : 'linear-gradient(135deg, var(--primary), var(--primary-light))'
-                          }}
-                        >
-                          {user.name?.charAt(0)?.toUpperCase() || 'U'}
-                        </div>
-                        <div>
-                          <strong style={{ color: 'var(--primary-dark)', display: 'block', fontSize: '0.92rem' }}>
-                            {user.name}
-                          </strong>
-                          <small style={{ color: 'var(--text-light)', fontSize: '0.78rem' }}>
-                            ID: #{user.id} {user.isPrimaryAdmin && '• Quản trị chính'}
-                          </small>
-                        </div>
-                      </div>
-                    </td>
-
-                    {/* Contact */}
-                    <td>
-                      <div style={{ fontSize: '0.85rem' }}>
-                        {user.email && <div style={{ color: 'var(--text-primary)' }}>📧 {user.email}</div>}
-                        {user.phone ? (
-                          <div style={{ color: 'var(--primary)', fontWeight: 600 }}>📞 {user.phone}</div>
-                        ) : (
-                          <small style={{ color: 'var(--text-light)' }}>Chưa có SĐT</small>
-                        )}
-                      </div>
-                    </td>
-
-                    {/* Role */}
-                    <td>
-                      <span
-                        className="user-role-badge"
-                        style={{
-                          background: `${roleObj.color}15`,
-                          color: roleObj.color,
-                          border: `1px solid ${roleObj.color}35`
-                        }}
-                      >
-                        {roleObj.icon} {roleObj.label}
-                      </span>
-                    </td>
-
-                    {/* Orders summary */}
-                    <td>
-                      {user.role === 'customer' ? (
-                        <div style={{ fontSize: '0.82rem' }}>
-                          <strong>{user.orderCount || 0}</strong> đơn
-                          {user.totalSpent > 0 && (
-                            <div style={{ color: 'var(--accent-gold)', fontWeight: 600, fontSize: '0.78rem' }}>
-                              {formatPrice(user.totalSpent)}
+                    return (
+                      <tr key={user.id} className={isLocked ? 'adm-row-locked' : ''}>
+                        <td>
+                          <div className="adm-user-cell">
+                            <span className={`adm-avatar ${avatarTone}`}>
+                              {user.name?.charAt(0)?.toUpperCase() || 'U'}
+                            </span>
+                            <div>
+                              <strong style={{ display: 'block', color: 'var(--adm-forest-dark)' }}>
+                                {user.name}
+                              </strong>
+                              <span className="adm-muted adm-tabular" style={{ fontSize: '0.73rem' }}>
+                                ID #{user.id} {user.isPrimaryAdmin ? '• Quản trị chính' : ''}
+                              </span>
                             </div>
+                          </div>
+                        </td>
+
+                        <td>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: '0.82rem' }}>
+                            {user.email && (
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                                <EnvelopeSimple size={13} weight="duotone" color="#5b685b" />
+                                {user.email}
+                              </span>
+                            )}
+                            {user.phone ? (
+                              <span className="adm-tabular" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: 'var(--adm-forest)', fontWeight: 600 }}>
+                                <Phone size={13} weight="duotone" />
+                                {user.phone}
+                              </span>
+                            ) : (
+                              <span className="adm-muted">Chưa có SĐT</span>
+                            )}
+                          </div>
+                        </td>
+
+                        <td>
+                          <span className={`adm-status ${roleInfo.statusClass}`}>
+                            <RoleIcon size={13} weight="duotone" />
+                            {roleInfo.label}
+                          </span>
+                        </td>
+
+                        <td>
+                          {user.role === 'customer' ? (
+                            <div className="adm-tabular" style={{ fontSize: '0.82rem' }}>
+                              <strong>{user.orderCount || 0}</strong> đơn
+                              {user.totalSpent > 0 && (
+                                <div style={{ color: 'var(--adm-brass-deep)', fontWeight: 700, fontSize: '0.76rem' }}>
+                                  {formatPrice(user.totalSpent)}
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="adm-muted">Nội bộ</span>
                           )}
-                        </div>
-                      ) : (
-                        <span style={{ color: 'var(--text-light)', fontSize: '0.8rem' }}>Nội bộ</span>
-                      )}
-                    </td>
+                        </td>
 
-                    {/* Status */}
-                    <td>
-                      <button
-                        type="button"
-                        className={`status-toggle-btn ${isLocked ? 'locked' : 'active'}`}
-                        onClick={() => handleToggleStatus(user)}
-                        title={isLocked ? 'Bấm để mở khóa' : 'Bấm để tạm khóa'}
-                        disabled={user.isPrimaryAdmin}
-                      >
-                        {isLocked ? '🔒 Đã khóa' : '🟢 Hoạt động'}
-                      </button>
-                    </td>
-
-                    {/* Date */}
-                    <td>
-                      <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                        {dateStr}
-                      </span>
-                    </td>
-
-                    {/* Actions */}
-                    <td style={{ textAlign: 'right' }}>
-                      <div className="user-action-buttons">
-                        {/* Edit */}
-                        <button
-                          type="button"
-                          className="user-btn-action"
-                          title="Chỉnh sửa thông tin"
-                          onClick={() => {
-                            setEditingUser(user)
-                            setFormData({
-                              name: user.name || '',
-                              email: user.email || '',
-                              phone: user.phone || '',
-                              role: user.role || 'customer',
-                              status: user.status || 'active'
-                            })
-                            setFormError('')
-                          }}
-                        >
-                          ✏️
-                        </button>
-
-                        {/* Change Password */}
-                        <button
-                          type="button"
-                          className="user-btn-action"
-                          title="Đổi / Đặt lại mật khẩu"
-                          onClick={() => {
-                            setPasswordUser(user)
-                            setNewPassword('')
-                            setFormError('')
-                          }}
-                        >
-                          🔑
-                        </button>
-
-                        {/* Delete */}
-                        {!user.isPrimaryAdmin && (
+                        <td>
                           <button
                             type="button"
-                            className="user-btn-action user-btn-action--delete"
-                            title="Xóa tài khoản"
-                            onClick={() => setDeletingUser(user)}
+                            className={`adm-status ${isLocked ? 'adm-status--locked' : 'adm-status--active'}`}
+                            style={{ cursor: user.isPrimaryAdmin ? 'not-allowed' : 'pointer' }}
+                            disabled={user.isPrimaryAdmin}
+                            onClick={() => handleToggleStatus(user)}
                           >
-                            🗑️
+                            <span className="adm-status-dot" />
+                            {isLocked ? 'Đã khóa' : 'Hoạt động'}
                           </button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        )}
-      </div>
+                        </td>
 
-      {/* ─── MODAL: Thêm tài khoản mới ─── */}
+                        <td className="adm-muted adm-tabular">{dateStr}</td>
+
+                        <td style={{ textAlign: 'right' }}>
+                          <div className="adm-row-actions">
+                            <button
+                              type="button"
+                              className="adm-btn-icon"
+                              title="Chỉnh sửa thông tin"
+                              onClick={() => {
+                                setEditingUser(user)
+                                setFormData({
+                                  name: user.name || '',
+                                  email: user.email || '',
+                                  phone: user.phone || '',
+                                  role: user.role || 'customer',
+                                  status: user.status || 'active'
+                                })
+                                setFormError('')
+                              }}
+                            >
+                              <PencilSimple size={15} weight="duotone" />
+                            </button>
+                            <button
+                              type="button"
+                              className="adm-btn-icon"
+                              title="Đặt lại mật khẩu"
+                              onClick={() => {
+                                setPasswordUser(user)
+                                setNewPassword('')
+                                setFormError('')
+                              }}
+                            >
+                              <Key size={15} weight="duotone" />
+                            </button>
+                            {!user.isPrimaryAdmin && (
+                              <button
+                                type="button"
+                                className="adm-btn-icon adm-btn-icon--danger"
+                                title="Xóa tài khoản"
+                                onClick={() => setDeletingUser(user)}
+                              >
+                                <Trash size={15} weight="duotone" />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="adm-mobile-cards">
+            {filteredUsers.map((user) => {
+              const roleInfo = ROLE_META[user.role] || ROLE_META.customer
+              const isLocked = user.status === 'locked'
+              return (
+                <div key={user.id} className="adm-mobile-card">
+                  <div className="adm-mobile-card-top">
+                    <strong style={{ color: 'var(--adm-forest-dark)' }}>{user.name}</strong>
+                    <span className={`adm-status ${roleInfo.statusClass}`}>{roleInfo.label}</span>
+                  </div>
+                  <div className="adm-muted" style={{ fontSize: '0.8rem' }}>
+                    {user.email || 'Chưa có email'} {user.phone ? `• ${user.phone}` : ''}
+                  </div>
+                  <div className="adm-mobile-card-foot">
+                    <button
+                      type="button"
+                      className={`adm-status ${isLocked ? 'adm-status--locked' : 'adm-status--active'}`}
+                      disabled={user.isPrimaryAdmin}
+                      onClick={() => handleToggleStatus(user)}
+                    >
+                      <span className="adm-status-dot" />
+                      {isLocked ? 'Đã khóa' : 'Hoạt động'}
+                    </button>
+                    <div className="adm-row-actions">
+                      <button
+                        type="button"
+                        className="adm-btn-icon"
+                        onClick={() => {
+                          setEditingUser(user)
+                          setFormData({
+                            name: user.name || '',
+                            email: user.email || '',
+                            phone: user.phone || '',
+                            role: user.role || 'customer',
+                            status: user.status || 'active'
+                          })
+                          setFormError('')
+                        }}
+                      >
+                        <PencilSimple size={15} weight="duotone" />
+                      </button>
+                      <button
+                        type="button"
+                        className="adm-btn-icon"
+                        onClick={() => {
+                          setPasswordUser(user)
+                          setNewPassword('')
+                          setFormError('')
+                        }}
+                      >
+                        <Key size={15} weight="duotone" />
+                      </button>
+                      {!user.isPrimaryAdmin && (
+                        <button
+                          type="button"
+                          className="adm-btn-icon adm-btn-icon--danger"
+                          onClick={() => setDeletingUser(user)}
+                        >
+                          <Trash size={15} weight="duotone" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </>
+      )}
+
+      {/* Create User Modal */}
       {showCreateModal && (
-        <div className="zalo-modal-overlay" onClick={() => setShowCreateModal(false)}>
-          <div className="admin-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="admin-modal-header">
-              <h3>✨ Thêm Tài Khoản Mới</h3>
-              <button type="button" className="zalo-modal-close" onClick={() => setShowCreateModal(false)}>
-                ✕
+        <div className="adm-modal-backdrop" onClick={() => setShowCreateModal(false)}>
+          <div className="adm-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="adm-modal-head">
+              <h3>
+                <UsersThree size={20} weight="duotone" color="#2d5a2d" />
+                <span>Thêm Tài Khoản Mới</span>
+              </h3>
+              <button type="button" className="adm-btn-icon" onClick={() => setShowCreateModal(false)}>
+                <X size={16} weight="bold" />
               </button>
             </div>
-
-            <form onSubmit={handleCreateSubmit} className="admin-modal-form">
-              {formError && <div className="admin-form-error">{formError}</div>}
-
-              <div className="admin-form-group">
-                <label>Họ và tên *</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Nguyễn Văn A"
-                />
-              </div>
-
-              <div className="admin-form-row">
-                <div className="admin-form-group">
-                  <label>Email</label>
+            <form onSubmit={handleCreateSubmit}>
+              <div className="adm-modal-body">
+                {formError && (
+                  <div className="adm-alert-error">
+                    <WarningCircle size={17} weight="fill" />
+                    <span>{formError}</span>
+                  </div>
+                )}
+                <div className="adm-field">
+                  <label>Họ và tên *</label>
                   <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="example@gmail.com"
-                  />
-                </div>
-                <div className="admin-form-group">
-                  <label>Số điện thoại</label>
-                  <input
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="0901234567"
-                  />
-                </div>
-              </div>
-
-              <div className="admin-form-row">
-                <div className="admin-form-group">
-                  <label>Mật khẩu ban đầu *</label>
-                  <input
-                    type="password"
+                    type="text"
                     required
-                    value={formData.password}
-                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    placeholder="Tối thiểu 6 ký tự"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Nguyễn Văn A"
                   />
                 </div>
-                <div className="admin-form-group">
-                  <label>Phân quyền (Vai trò)</label>
-                  <select
-                    value={formData.role}
-                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                  >
-                    <option value="customer">👤 Khách hàng</option>
-                    <option value="staff">👨‍💼 Nhân viên tư vấn</option>
-                    <option value="admin">👑 Quản trị viên</option>
-                  </select>
+                <div className="adm-field-grid">
+                  <div className="adm-field">
+                    <label>Email</label>
+                    <input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="example@gmail.com"
+                    />
+                  </div>
+                  <div className="adm-field">
+                    <label>Số điện thoại</label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="0901234567"
+                    />
+                  </div>
+                </div>
+                <div className="adm-field-grid">
+                  <div className="adm-field">
+                    <label>Mật khẩu ban đầu *</label>
+                    <input
+                      type="password"
+                      required
+                      value={formData.password}
+                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                      placeholder="Tối thiểu 6 ký tự"
+                    />
+                  </div>
+                  <div className="adm-field">
+                    <label>Vai trò</label>
+                    <select
+                      value={formData.role}
+                      onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                    >
+                      <option value="customer">Khách hàng</option>
+                      <option value="staff">Nhân viên tư vấn</option>
+                      <option value="admin">Quản trị viên</option>
+                    </select>
+                  </div>
                 </div>
               </div>
-
-              <div className="admin-modal-footer">
-                <button
-                  type="button"
-                  className="btn-cancel"
-                  onClick={() => setShowCreateModal(false)}
-                >
+              <div className="adm-modal-foot">
+                <button type="button" className="adm-btn adm-btn--secondary" onClick={() => setShowCreateModal(false)}>
                   Hủy
                 </button>
-                <button
-                  type="submit"
-                  className="btn-primary-action"
-                  disabled={submitting}
-                >
+                <button type="submit" className="adm-btn adm-btn--primary" disabled={submitting}>
                   {submitting ? 'Đang tạo...' : 'Tạo tài khoản'}
                 </button>
               </div>
@@ -603,88 +719,85 @@ export default function AdminUsers() {
         </div>
       )}
 
-      {/* ─── MODAL: Chỉnh sửa tài khoản ─── */}
+      {/* Edit User Modal */}
       {editingUser && (
-        <div className="zalo-modal-overlay" onClick={() => setEditingUser(null)}>
-          <div className="admin-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="admin-modal-header">
-              <h3>✏️ Chỉnh Sửa Tài Khoản #{editingUser.id}</h3>
-              <button type="button" className="zalo-modal-close" onClick={() => setEditingUser(null)}>
-                ✕
+        <div className="adm-modal-backdrop" onClick={() => setEditingUser(null)}>
+          <div className="adm-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="adm-modal-head">
+              <h3>
+                <PencilSimple size={20} weight="duotone" color="#2d5a2d" />
+                <span>Chỉnh Sửa Tài Khoản #{editingUser.id}</span>
+              </h3>
+              <button type="button" className="adm-btn-icon" onClick={() => setEditingUser(null)}>
+                <X size={16} weight="bold" />
               </button>
             </div>
-
-            <form onSubmit={handleEditSubmit} className="admin-modal-form">
-              {formError && <div className="admin-form-error">{formError}</div>}
-
-              <div className="admin-form-group">
-                <label>Họ và tên *</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                />
-              </div>
-
-              <div className="admin-form-row">
-                <div className="admin-form-group">
-                  <label>Email</label>
+            <form onSubmit={handleEditSubmit}>
+              <div className="adm-modal-body">
+                {formError && (
+                  <div className="adm-alert-error">
+                    <WarningCircle size={17} weight="fill" />
+                    <span>{formError}</span>
+                  </div>
+                )}
+                <div className="adm-field">
+                  <label>Họ và tên *</label>
                   <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
                 </div>
-                <div className="admin-form-group">
-                  <label>Số điện thoại</label>
-                  <input
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  />
+                <div className="adm-field-grid">
+                  <div className="adm-field">
+                    <label>Email</label>
+                    <input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    />
+                  </div>
+                  <div className="adm-field">
+                    <label>Số điện thoại</label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    />
+                  </div>
                 </div>
+                {!editingUser.isPrimaryAdmin && (
+                  <div className="adm-field-grid">
+                    <div className="adm-field">
+                      <label>Vai trò</label>
+                      <select
+                        value={formData.role}
+                        onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                      >
+                        <option value="customer">Khách hàng</option>
+                        <option value="staff">Nhân viên tư vấn</option>
+                        <option value="admin">Quản trị viên</option>
+                      </select>
+                    </div>
+                    <div className="adm-field">
+                      <label>Trạng thái</label>
+                      <select
+                        value={formData.status}
+                        onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                      >
+                        <option value="active">Đang hoạt động</option>
+                        <option value="locked">Tạm khóa</option>
+                      </select>
+                    </div>
+                  </div>
+                )}
               </div>
-
-              {!editingUser.isPrimaryAdmin && (
-                <div className="admin-form-row">
-                  <div className="admin-form-group">
-                    <label>Vai trò</label>
-                    <select
-                      value={formData.role}
-                      onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    >
-                      <option value="customer">👤 Khách hàng</option>
-                      <option value="staff">👨‍💼 Nhân viên tư vấn</option>
-                      <option value="admin">👑 Quản trị viên</option>
-                    </select>
-                  </div>
-                  <div className="admin-form-group">
-                    <label>Trạng thái</label>
-                    <select
-                      value={formData.status}
-                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    >
-                      <option value="active">🟢 Đang hoạt động</option>
-                      <option value="locked">🔒 Tạm khóa</option>
-                    </select>
-                  </div>
-                </div>
-              )}
-
-              <div className="admin-modal-footer">
-                <button
-                  type="button"
-                  className="btn-cancel"
-                  onClick={() => setEditingUser(null)}
-                >
+              <div className="adm-modal-foot">
+                <button type="button" className="adm-btn adm-btn--secondary" onClick={() => setEditingUser(null)}>
                   Hủy
                 </button>
-                <button
-                  type="submit"
-                  className="btn-primary-action"
-                  disabled={submitting}
-                >
+                <button type="submit" className="adm-btn adm-btn--primary" disabled={submitting}>
                   {submitting ? 'Đang lưu...' : 'Lưu thay đổi'}
                 </button>
               </div>
@@ -693,48 +806,46 @@ export default function AdminUsers() {
         </div>
       )}
 
-      {/* ─── MODAL: Đổi mật khẩu ─── */}
+      {/* Change Password Modal */}
       {passwordUser && (
-        <div className="zalo-modal-overlay" onClick={() => setPasswordUser(null)}>
-          <div className="admin-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="admin-modal-header">
-              <h3>🔑 Đặt Lại Mật Khẩu</h3>
-              <button type="button" className="zalo-modal-close" onClick={() => setPasswordUser(null)}>
-                ✕
+        <div className="adm-modal-backdrop" onClick={() => setPasswordUser(null)}>
+          <div className="adm-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="adm-modal-head">
+              <h3>
+                <Key size={20} weight="duotone" color="#2d5a2d" />
+                <span>Đặt Lại Mật Khẩu</span>
+              </h3>
+              <button type="button" className="adm-btn-icon" onClick={() => setPasswordUser(null)}>
+                <X size={16} weight="bold" />
               </button>
             </div>
-
-            <form onSubmit={handlePasswordSubmit} className="admin-modal-form">
-              {formError && <div className="admin-form-error">{formError}</div>}
-
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: '0 0 1rem' }}>
-                Đặt mật khẩu mới cho tài khoản <strong>{passwordUser.name}</strong> ({passwordUser.email || passwordUser.phone}):
-              </p>
-
-              <div className="admin-form-group">
-                <label>Mật khẩu mới *</label>
-                <input
-                  type="password"
-                  required
-                  placeholder="Nhập ít nhất 6 ký tự..."
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                />
+            <form onSubmit={handlePasswordSubmit}>
+              <div className="adm-modal-body">
+                {formError && (
+                  <div className="adm-alert-error">
+                    <WarningCircle size={17} weight="fill" />
+                    <span>{formError}</span>
+                  </div>
+                )}
+                <p className="adm-muted" style={{ margin: 0 }}>
+                  Đặt mật khẩu mới cho <strong>{passwordUser.name}</strong> ({passwordUser.email || passwordUser.phone}):
+                </p>
+                <div className="adm-field">
+                  <label>Mật khẩu mới *</label>
+                  <input
+                    type="password"
+                    required
+                    placeholder="Nhập ít nhất 6 ký tự..."
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                  />
+                </div>
               </div>
-
-              <div className="admin-modal-footer">
-                <button
-                  type="button"
-                  className="btn-cancel"
-                  onClick={() => setPasswordUser(null)}
-                >
+              <div className="adm-modal-foot">
+                <button type="button" className="adm-btn adm-btn--secondary" onClick={() => setPasswordUser(null)}>
                   Hủy
                 </button>
-                <button
-                  type="submit"
-                  className="btn-primary-action"
-                  disabled={submitting}
-                >
+                <button type="submit" className="adm-btn adm-btn--primary" disabled={submitting}>
                   {submitting ? 'Đang cập nhật...' : 'Xác nhận đổi mật khẩu'}
                 </button>
               </div>
@@ -743,36 +854,35 @@ export default function AdminUsers() {
         </div>
       )}
 
-      {/* ─── MODAL: Xác nhận xóa ─── */}
+      {/* Delete Confirm Modal */}
       {deletingUser && (
-        <div className="zalo-modal-overlay" onClick={() => setDeletingUser(null)}>
-          <div className="admin-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="admin-modal-header">
-              <h3>⚠️ Xác Nhận Xóa Tài Khoản</h3>
-              <button type="button" className="zalo-modal-close" onClick={() => setDeletingUser(null)}>
-                ✕
+        <div className="adm-modal-backdrop" onClick={() => setDeletingUser(null)}>
+          <div className="adm-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="adm-modal-head">
+              <h3>
+                <WarningCircle size={20} weight="duotone" color="#dc2626" />
+                <span>Xác Nhận Xóa Tài Khoản</span>
+              </h3>
+              <button type="button" className="adm-btn-icon" onClick={() => setDeletingUser(null)}>
+                <X size={16} weight="bold" />
               </button>
             </div>
-
-            <div style={{ padding: '1.25rem 0', fontSize: '0.92rem', color: 'var(--text-primary)' }}>
-              Bạn có chắc chắn muốn xóa tài khoản <strong>{deletingUser.name}</strong> ({deletingUser.email || deletingUser.phone}) không?
-              <br />
-              <small style={{ color: '#dc2626', display: 'block', marginTop: '0.5rem' }}>
-                Hành động này không thể hoàn tác. Lịch sử chat và dữ liệu cá nhân sẽ bị xóa.
-              </small>
+            <div className="adm-modal-body">
+              <p style={{ margin: 0, fontSize: '0.9rem' }}>
+                Bạn có chắc chắn muốn xóa tài khoản <strong>{deletingUser.name}</strong> ({deletingUser.email || deletingUser.phone}) không?
+              </p>
+              <div className="adm-alert-error">
+                <WarningCircle size={16} weight="fill" />
+                <span>Hành động này không thể hoàn tác. Dữ liệu cá nhân sẽ bị xóa vĩnh viễn.</span>
+              </div>
             </div>
-
-            <div className="admin-modal-footer">
-              <button
-                type="button"
-                className="btn-cancel"
-                onClick={() => setDeletingUser(null)}
-              >
+            <div className="adm-modal-foot">
+              <button type="button" className="adm-btn adm-btn--secondary" onClick={() => setDeletingUser(null)}>
                 Hủy
               </button>
               <button
                 type="button"
-                className="btn-danger-action"
+                className="adm-btn adm-btn--danger"
                 onClick={handleDeleteConfirm}
                 disabled={submitting}
               >

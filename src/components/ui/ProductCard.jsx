@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useCart } from '../../contexts/CartContext'
@@ -6,16 +6,15 @@ import { playWoodTap } from '../../utils/audioEffects'
 import { subscribeScrollVelocity } from '../motion/scrollVelocityBus'
 
 /**
- * ProductCard — Tactile Woven Sedge Mat Card
+ * ProductCard — Tactile Woven Sedge Mat Card (60fps GPU-only)
  *
- * Features:
- * 1. Soft mat inertial bend (`skewY` + gentle `rotateX` damped elastically back
- *    to flat) driven by the shared `window.__chieuNauLenis` scroll velocity bus,
- *    scoped via IntersectionObserver so off-screen cards incur zero GPU work.
- * 2. Desktop hover corner-peel ("lật mép chiếu") revealing `product.imageHover`
- *    underneath a tactile woven-sedge curled flap.
- * 3. Subtle 3D pointer tilt & warm sunlight glare isolated on its own layer so
- *    it never conflicts with scroll bend or entrance reveals.
+ * 1. Soft mat inertial bend (`skewY` + gentle `rotateX`) driven by the shared
+ *    `window.__chieuNauLenis` scroll velocity bus, gated by IntersectionObserver.
+ * 2. Jitter-free desktop corner-peel ("lật mép chiếu") powered by 100% pure-GPU
+ *    `translate3d` transforms triggered from the stationary `.product-card-slot`
+ *    (zero `clip-path` animation, zero SVG scaling shimmer, zero hover-edge flicker).
+ * 3. Smooth pointer tilt via `gsap.quickTo` measured against the stationary slot
+ *    so `getBoundingClientRect()` never oscillates while tilting.
  */
 export default function ProductCard({ product, index = 0 }) {
   const { addToCart } = useCart()
@@ -25,9 +24,29 @@ export default function ProductCard({ product, index = 0 }) {
   const glareRef = useRef(null)
   const isInViewRef = useRef(false)
   const isHoveredRef = useRef(false)
-  const weaveId = useId().replace(/:/g, '')
+  const quickTiltRef = useRef(null)
 
   const hoverImage = product.imageHover || product.image
+
+  // Prepare reusable GSAP quickTo setters (avoids creating a new tween per mousemove)
+  useEffect(() => {
+    const card = cardRef.current
+    if (!card) return
+
+    const ctx = gsap.context(() => {
+      gsap.set(card, { transformPerspective: 950 })
+      quickTiltRef.current = {
+        rotateX: gsap.quickTo(card, 'rotateX', { duration: 0.42, ease: 'power3.out' }),
+        rotateY: gsap.quickTo(card, 'rotateY', { duration: 0.42, ease: 'power3.out' }),
+        y: gsap.quickTo(card, 'y', { duration: 0.42, ease: 'power3.out' })
+      }
+    }, cardRef)
+
+    return () => {
+      quickTiltRef.current = null
+      ctx.revert()
+    }
+  }, [])
 
   // Scroll-velocity subtle mat flex (only computes while card is near viewport)
   useEffect(() => {
@@ -39,7 +58,6 @@ export default function ProductCard({ product, index = 0 }) {
     if (prefersReduced) return
 
     const mobileQuery = window.matchMedia('(max-width: 767px)')
-    // Alternating gentle phase so grid cards ripple organically like a woven mat
     const phaseFactor = index % 2 === 0 ? 1 : 0.84
 
     const io = new IntersectionObserver(
@@ -61,15 +79,14 @@ export default function ProductCard({ product, index = 0 }) {
       if (!isInViewRef.current) return
 
       const isMobile = mobileQuery.matches
-      const maxSkew = isMobile ? 1.35 : 2.5
-      const maxRotX = isMobile ? 2.1 : 4.0
+      const maxSkew = isMobile ? 1.35 : 2.3
+      const maxRotX = isMobile ? 2.0 : 3.6
 
       // Calmly flatten bend while user inspects the card on pointer hover
       const activeVel = isHoveredRef.current ? 0 : velocity * phaseFactor
-      const targetSkew = Math.max(-maxSkew, Math.min(maxSkew, activeVel * 0.11))
-      const targetRotX = Math.max(-maxRotX, Math.min(maxRotX, -activeVel * 0.17))
+      const targetSkew = Math.max(-maxSkew, Math.min(maxSkew, activeVel * 0.1))
+      const targetRotX = Math.max(-maxRotX, Math.min(maxRotX, -activeVel * 0.15))
 
-      // Elastic damping back to flat when scrolling stops
       const alpha = 1 - Math.pow(0.0025, Math.min(deltaTime, 50) / 1000)
       currentSkew += (targetSkew - currentSkew) * alpha
       currentRotX += (targetRotX - currentRotX) * alpha
@@ -93,47 +110,35 @@ export default function ProductCard({ product, index = 0 }) {
     }
   }, [index])
 
+  // Measure pointer against stationary `slotRef` to eliminate 3D hit-test wobble
   const handleMouseMove = (e) => {
-    const card = cardRef.current
-    if (!card) return
+    const slot = slotRef.current
+    const qt = quickTiltRef.current
+    if (!slot || !qt) return
     if (window.matchMedia?.('(pointer: coarse)').matches) return
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
 
     isHoveredRef.current = true
-    const rect = card.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width
-    const py = (e.clientY - rect.top) / rect.height
+    const rect = slot.getBoundingClientRect()
+    const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+    const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
 
-    const rotateY = (px - 0.5) * 8
-    const rotateX = (0.5 - py) * 7
-
-    gsap.to(card, {
-      rotateX,
-      rotateY,
-      y: -6,
-      transformPerspective: 950,
-      duration: 0.35,
-      ease: 'power2.out',
-      overwrite: 'auto'
-    })
+    qt.rotateY((px - 0.5) * 6)
+    qt.rotateX((0.5 - py) * 5)
+    qt.y(-4)
 
     if (glareRef.current) {
-      glareRef.current.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255, 244, 214, 0.48) 0%, rgba(201, 169, 110, 0.14) 36%, transparent 70%)`
+      glareRef.current.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255, 244, 214, 0.42) 0%, rgba(201, 169, 110, 0.12) 36%, transparent 70%)`
     }
   }
 
   const handleMouseLeave = () => {
     isHoveredRef.current = false
-    const card = cardRef.current
-    if (!card) return
-    gsap.to(card, {
-      rotateX: 0,
-      rotateY: 0,
-      y: 0,
-      duration: 0.6,
-      ease: 'power3.out',
-      overwrite: 'auto'
-    })
+    const qt = quickTiltRef.current
+    if (!qt) return
+    qt.rotateX(0)
+    qt.rotateY(0)
+    qt.y(0)
   }
 
   const handleAddToCart = (e) => {
@@ -150,14 +155,14 @@ export default function ProductCard({ product, index = 0 }) {
   }
 
   return (
-    <div ref={slotRef} className="product-card-slot">
+    <div
+      ref={slotRef}
+      className="product-card-slot"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
       <div ref={bendRef} className="product-card-bend-layer">
-        <div
-          ref={cardRef}
-          className="product-card product-card--kinetic product-card--peelable"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
+        <div ref={cardRef} className="product-card product-card--kinetic product-card--peelable">
           <div ref={glareRef} className="product-card-glare" aria-hidden="true" />
 
           <Link to={`/san-pham/${product.slug}`} className="product-card-image product-card-peel-stage">
@@ -168,7 +173,7 @@ export default function ProductCard({ product, index = 0 }) {
               </span>
             )}
 
-            {/* Revealed hover layer underneath (product_*_hover.jpg with warm artisan macro focus) */}
+            {/* Revealed hover layer underneath (product_*_hover.jpg) */}
             <div className="product-card-peel-under" aria-hidden="true">
               <img
                 src={hoverImage}
@@ -176,31 +181,25 @@ export default function ProductCard({ product, index = 0 }) {
                 loading="lazy"
                 className="product-card-img product-card-img--hover"
               />
+              {/* Soft GPU-composited shadow hugging the diagonal fold line */}
+              <div className="product-card-peel-crease-shadow" />
               <span className="product-card-peel-tag">Chi tiết thủ công</span>
             </div>
 
-            {/* Primary top photo that peels back cleanly from bottom-right corner on hover */}
-            <div className="product-card-peel-front">
-              <img
-                src={product.image}
-                alt={product.name}
-                loading="lazy"
-                className="product-card-img product-card-img--primary"
-              />
-            </div>
-
-            {/* Curled woven-sedge underside corner flap */}
-            <div className="product-card-peel-flap" aria-hidden="true">
-              <svg className="product-card-peel-weave" viewBox="0 0 120 120" preserveAspectRatio="none">
-                <defs>
-                  <pattern id={`flapWeave-${weaveId}`} width="16" height="10" patternUnits="userSpaceOnUse">
-                    <path d="M0 3 H16 M0 8 H16" stroke="#8c6932" strokeWidth="0.9" strokeOpacity="0.45" />
-                    <path d="M4 0 V5 M12 5 V10" stroke="#5d4218" strokeWidth="1" strokeOpacity="0.42" />
-                    <path d="M1 2 H7 M9 7 H15" stroke="#fff7e2" strokeWidth="0.8" strokeOpacity="0.55" />
-                  </pattern>
-                </defs>
-                <rect width="120" height="120" fill={`url(#flapWeave-${weaveId})`} />
-              </svg>
+            {/* Pure-GPU translate3d rotated diagonal peel mask (zero clip-path repaint) */}
+            <div className="product-card-peel-mask">
+              <div className="product-card-peel-counter">
+                <div className="product-card-peel-front-stage">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    className="product-card-img product-card-img--primary"
+                  />
+                  {/* Woven-sedge underside flap clipped cleanly by the exact same diagonal crease */}
+                  <div className="product-card-peel-flap" aria-hidden="true" />
+                </div>
+              </div>
             </div>
 
             <div className="product-card-overlay"></div>

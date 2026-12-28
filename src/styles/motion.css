@@ -277,14 +277,19 @@
 
 /* 7. Product Card 3D Tilt + Warm Sunlight Glare + Curtain Reveal */
 .product-card--kinetic {
-  transform-style: preserve-3d;
-  perspective: 900px;
   position: relative;
   will-change: transform;
-  transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
 }
 
+/* Override base index.css .product-card:hover transform so CSS never fights GSAP quickTo */
 .product-card--kinetic:hover {
+  transform: none;
+  box-shadow: 0 22px 46px rgba(26, 46, 26, 0.18);
+}
+
+.product-card-slot:hover .product-card--kinetic {
+  border-color: var(--accent-gold);
   box-shadow: 0 22px 46px rgba(26, 46, 26, 0.18);
 }
 
@@ -299,7 +304,7 @@
   mix-blend-mode: soft-light;
 }
 
-.product-card--kinetic:hover .product-card-glare {
+.product-card-slot:hover .product-card-glare {
   opacity: 1;
 }
 
@@ -1345,21 +1350,17 @@
   flex: 1;
 }
 
-/* Corner peel staging inside .product-card-image */
+/* Corner peel staging inside .product-card-image (100% pure-GPU translate3d rig) */
 .product-card-peel-stage {
   display: block;
   isolation: isolate;
 }
 
-.product-card-peel-under,
-.product-card-peel-front {
+.product-card-peel-under {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.product-card-peel-under {
   z-index: 1;
   overflow: hidden;
   background: var(--cream);
@@ -1373,99 +1374,156 @@
   object-fit: cover;
 }
 
+/* Override index.css .product-card:hover .product-card-image img scale to prevent jump */
+.product-card--peelable:hover .product-card-image img {
+  transform: none;
+}
+
 /* Warm artisan macro detail treatment on revealed hover layer */
 .product-card-img--hover {
-  transform: scale(1.22);
-  filter: contrast(1.06) saturate(1.12) sepia(0.06);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.18) translateZ(0);
+  filter: contrast(1.05) saturate(1.1) sepia(0.05);
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+/* Soft cast shadow band hugging the underside of the diagonal peel crease (pure GPU) */
+.product-card-peel-crease-shadow {
+  position: absolute;
+  left: -23%;
+  top: -20.710678%;
+  width: 146%;
+  height: 141.421356%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(-45deg) translate3d(0, 0%, 0);
+  transition:
+    transform 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.product-card-peel-crease-shadow::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 34, 18, 0.42) 0%,
+    rgba(22, 34, 18, 0.16) 44%,
+    transparent 100%
+  );
 }
 
 .product-card-peel-tag {
   position: absolute;
-  right: 0.72rem;
-  bottom: 0.72rem;
-  z-index: 2;
-  padding: 0.24rem 0.62rem;
+  right: 0.45rem;
+  bottom: 0.45rem;
+  z-index: 3;
+  padding: 0.18rem 0.5rem;
   border-radius: 999px;
-  background: rgba(26, 46, 26, 0.78);
-  backdrop-filter: blur(6px);
+  background: rgba(24, 42, 24, 0.9);
   border: 1px solid rgba(201, 169, 110, 0.55);
   color: #f6ebd4;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.38s ease 0.08s, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
-  pointer-events: none;
-}
-
-.product-card-peel-front {
-  z-index: 2;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 100% 100%, 0% 100%);
-  transition: clip-path 0.56s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: clip-path;
-}
-
-/* Soft cast shadow along the diagonal peel fold line (pure GPU transform + opacity) */
-.product-card-peel-under::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 56%;
-  height: 56%;
-  z-index: 1;
-  pointer-events: none;
-  transform-origin: 100% 100%;
-  transform: scale(0.08);
-  opacity: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(20, 34, 20, 0.42) 0%,
-    rgba(20, 34, 20, 0.16) 24%,
-    transparent 52%
-  );
+  transform: translate3d(0, 6px, 0);
   transition:
-    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.42s ease;
-  will-change: transform, opacity;
+    opacity 0.34s ease 0.08s,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+  pointer-events: none;
+}
+
+/* Rotated diagonal wipe mask: bottom edge IS the exact 45-deg crease line */
+.product-card-peel-mask {
+  position: absolute;
+  left: -23%;
+  top: -20.710678%;
+  width: 146%;
+  height: 141.421356%;
+  z-index: 2;
+  overflow: hidden;
+  transform: rotate(-45deg) translate3d(0, 0%, 0);
+  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Exact mathematical inverse of mask translation + rotation so photo stays pixel-locked */
+.product-card-peel-counter {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, 0%, 0) rotate(45deg);
+  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* 1:1 coordinate frame matching the square .product-card-image box */
+.product-card-peel-front-stage {
+  position: absolute;
+  left: 15.753425%;
+  top: 14.644661%;
+  width: 68.493151%;
+  height: 70.710678%;
 }
 
 .product-card--peelable .product-card-img--primary {
-  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateZ(0);
 }
 
-/* Physical curled woven-sedge underside flap */
+/* Tactile woven-sedge curled underside flap (pure CSS weave + pure GPU translate3d) */
 .product-card-peel-flap {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 48%;
-  height: 48%;
-  z-index: 3;
+  left: 100%;
+  top: 100%;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
   pointer-events: none;
-  opacity: 0;
-  border-top-left-radius: 7px;
-  transform-origin: 100% 100%;
-  transform: scale(0.02);
-  clip-path: polygon(0% 0%, 100% 0%, 0% 100%);
-  background: linear-gradient(
-    135deg,
-    #b69254 0%,
-    #e5cfa1 32%,
-    #f6ebd2 52%,
-    #c9a667 78%,
-    #8d6930 100%
-  );
-  box-shadow:
-    inset -3px -3px 10px rgba(74, 49, 14, 0.34),
-    inset 1.5px 1.5px 5px rgba(255, 250, 236, 0.85);
-  transition:
-    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.28s ease;
-  will-change: transform, opacity;
+  border-top-left-radius: 6px;
+  transform: translate3d(0%, 0%, 0);
+  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  /* Pure CSS layered woven sedge underside + realistic 3D cylindrical curl lighting (0% tip -> 21% crease) */
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255, 250, 236, 0.16) 0%,
+      rgba(255, 252, 240, 0.48) 8%,
+      rgba(255, 255, 255, 0) 14%,
+      rgba(76, 50, 14, 0.22) 19%,
+      rgba(48, 30, 8, 0.42) 21.5%,
+      transparent 23%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(122, 88, 36, 0.22) 0px,
+      rgba(122, 88, 36, 0.22) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(94, 65, 24, 0.14) 0px,
+      rgba(94, 65, 24, 0.14) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    linear-gradient(
+      135deg,
+      #d6b880 0%,
+      #f5e8cb 9%,
+      #e2c792 15%,
+      #b58d4b 21.5%
+    );
+  box-shadow: inset 1.5px 1.5px 3px rgba(255, 252, 242, 0.72);
 }
 
 .product-card--peelable .product-card-desc {
@@ -1474,71 +1532,55 @@
   line-height: 1.55;
 }
 
-.product-card-peel-flap::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 250, 238, 0.52) 0%,
-    rgba(255, 255, 255, 0) 44%,
-    rgba(42, 28, 10, 0.24) 100%
-  );
-}
-
-.product-card-peel-weave {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.72;
-}
-
-/* Desktop fine-pointer hover peel choreography */
+/* Desktop fine-pointer hover peel choreography (triggered on stationary .product-card-slot) */
 @media (hover: hover) and (pointer: fine) {
-  /* Subtle inviting corner lift at rest */
-  .product-card--peelable .product-card-peel-front {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 94%, 94% 100%, 0% 100%);
+  /* Delicate 5% corner lift at rest (q = 2.5%, p = 5%) */
+  .product-card-peel-mask {
+    transform: rotate(-45deg) translate3d(0, -2.5%, 0);
   }
 
-  .product-card--peelable .product-card-peel-flap {
-    opacity: 0.92;
-    transform: scale(0.125);
+  .product-card-peel-counter {
+    transform: translate3d(0, 2.5%, 0) rotate(45deg);
   }
 
-  /* Full smooth corner peel on hover revealing product_*_hover.jpg */
-  .product-card--peelable:hover .product-card-peel-front {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 52%, 52% 100%, 0% 100%);
+  .product-card-peel-flap {
+    transform: translate3d(-5%, -5%, 0);
   }
 
-  .product-card--peelable:hover .product-card-peel-flap {
+  .product-card-peel-crease-shadow {
+    opacity: 0.45;
+    transform: rotate(-45deg) translate3d(0, -2.5%, 0);
+  }
+
+  /* Smooth 42% corner peel on hover (q = 21%, p = 42%) — all GPU-locked in sync */
+  .product-card-slot:hover .product-card-peel-mask {
+    transform: rotate(-45deg) translate3d(0, -21%, 0);
+  }
+
+  .product-card-slot:hover .product-card-peel-counter {
+    transform: translate3d(0, 21%, 0) rotate(45deg);
+  }
+
+  .product-card-slot:hover .product-card-peel-flap {
+    transform: translate3d(-42%, -42%, 0);
+  }
+
+  .product-card-slot:hover .product-card-peel-crease-shadow {
     opacity: 1;
-    transform: scale(1);
+    transform: rotate(-45deg) translate3d(0, -21%, 0);
   }
 
-  .product-card--peelable:hover .product-card-peel-under::after {
+  .product-card-slot:hover .product-card-img--hover {
+    transform: scale(1.1) translateZ(0);
+  }
+
+  .product-card-slot:hover .product-card-peel-tag {
     opacity: 1;
-    transform: scale(1);
+    transform: translate3d(0, 0, 0);
   }
 
-  .product-card--peelable:hover .product-card-img--primary {
-    transform: scale(1.02);
-  }
-
-  .product-card--peelable:hover .product-card-img--hover {
-    transform: scale(1.13);
-  }
-
-  .product-card--peelable:hover .product-card-peel-tag {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Keep .product-card-overlay unobtrusive over the peel zone */
   .product-card--peelable .product-card-overlay {
-    z-index: 2;
-    pointer-events: none;
-    background: linear-gradient(transparent 55%, rgba(26, 46, 26, 0.26));
+    display: none;
   }
 }
 
@@ -1703,12 +1745,18 @@
     transform: none !important;
   }
 
-  .product-card--peelable .product-card-peel-front,
-  .product-card--peelable:hover .product-card-peel-front {
-    clip-path: none !important;
+  .product-card-peel-mask,
+  .product-card-slot:hover .product-card-peel-mask {
+    transform: rotate(-45deg) translate3d(0, 0%, 0) !important;
+  }
+
+  .product-card-peel-counter,
+  .product-card-slot:hover .product-card-peel-counter {
+    transform: translate3d(0, 0%, 0) rotate(45deg) !important;
   }
 
   .product-card-peel-flap,
+  .product-card-peel-crease-shadow,
   .shuttle-stage-weave,
   .artisan-stamp-ripple {
     display: none !important;
