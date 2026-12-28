@@ -263,7 +263,7 @@ app.post('/api/customer/social-login', async (req, res) => {
       username: normalizedEmail,
       name: String(name || `Khách hàng ${pName}`).trim(),
       email: normalizedEmail,
-      phone: '0909055594',
+      phone: '0900123456',
       avatar: avatar || '',
       provider: provider || 'social',
       role: 'customer',
@@ -284,10 +284,10 @@ app.post('/api/customer/demo-login', async (req, res) => {
   if (!user) {
     user = {
       id: 101,
-      username: 'ngoctoann06@gmail.com',
-      name: 'Nguyễn Ngọc Toàn',
-      email: 'ngoctoann06@gmail.com',
-      phone: '0909055594',
+      username: 'demo@chieunau.vn',
+      name: 'Trần Minh An',
+      email: 'demo@chieunau.vn',
+      phone: '0900123456',
       role: 'customer',
       created_at: new Date().toISOString()
     }

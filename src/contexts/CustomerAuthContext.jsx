@@ -77,9 +77,9 @@ export function CustomerAuthProvider({ children }) {
     const isGoogle = provider === 'google'
     const fallbackUser = {
       id: isGoogle ? 103 : 104,
-      name: profile.name || (isGoogle ? 'Toàn Nguyễn (Google)' : 'Toàn Nguyễn (Facebook)'),
-      email: profile.email || (isGoogle ? 'toan.google@chieunau.vn' : 'toan.facebook@chieunau.vn'),
-      phone: '0909055594',
+      name: profile.name || (isGoogle ? 'Khách hàng Google' : 'Khách hàng Facebook'),
+      email: profile.email || (isGoogle ? 'khach.google@chieunau.vn' : 'khach.facebook@chieunau.vn'),
+      phone: '0900123456',
       avatar: profile.avatar || '',
       role: 'customer',
       provider: provider
@@ -106,10 +106,10 @@ export function CustomerAuthProvider({ children }) {
 
     const demoUser = {
       id: 101,
-      name: 'Nguyễn Ngọc Toàn (Khách hàng mẫu)',
-      email: 'ngoctoann06@gmail.com',
-      phone: '0909055594',
-      address: 'Ấp Cái Đôi, Xã Phú Tân, Huyện Phú Tân, Tỉnh Cà Mau',
+      name: 'Trần Minh An (Khách hàng mẫu)',
+      email: 'demo@chieunau.vn',
+      phone: '0900123456',
+      address: 'Xã An Cư, Huyện Tuy An, Tỉnh Phú Yên',
       role: 'customer'
     }
     return persistSession({

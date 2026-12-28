@@ -410,11 +410,11 @@ export default function AccountPage() {
               </div>
               <div className="auth-quick-demo-body">
                 <div className="auth-quick-demo-avatar">
-                  <span>NT</span>
+                  <span>MA</span>
                 </div>
                 <div className="auth-quick-demo-meta">
                   <div className="auth-quick-demo-name">Đăng nhập tài khoản mẫu</div>
-                  <div className="auth-quick-demo-sub">Nguyễn Ngọc Toàn • 0909055594</div>
+                  <div className="auth-quick-demo-sub">Trần Minh An • 0900 123 456</div>
                 </div>
                 <div className="auth-quick-demo-arrow">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2">

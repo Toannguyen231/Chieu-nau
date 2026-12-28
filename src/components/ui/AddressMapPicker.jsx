@@ -42,6 +42,12 @@ export default function AddressMapPicker({
   const markerRef = useRef(null)
   const searchTimeoutRef = useRef(null)
   const dropdownRef = useRef(null)
+  const onChangeRef = useRef(onChange)
+
+  // Keep latest onChange callback without re-initializing Leaflet map
+  useEffect(() => {
+    onChangeRef.current = onChange
+  }, [onChange])
 
   // Reverse geocode lat/lng to Vietnamese address string
   const reverseGeocode = useCallback(async (lat, lng) => {
@@ -54,7 +60,7 @@ export default function AddressMapPicker({
       if (res.ok) {
         const data = await res.json()
         if (data && data.display_name) {
-          onChange(data.display_name, { lat, lng })
+          onChangeRef.current?.(data.display_name, { lat, lng })
           if (markerRef.current) {
             markerRef.current.bindPopup(`<b>Địa chỉ giao hàng:</b><br/>${data.display_name}`).openPopup()
           }
@@ -65,7 +71,7 @@ export default function AddressMapPicker({
     } finally {
       setIsReverseGeocoding(false)
     }
-  }, [onChange])
+  }, [])
 
   // Move or create marker on map
   const setMarkerPosition = useCallback((lat, lng, doReverse = false, zoom = 16) => {
@@ -94,20 +100,34 @@ export default function AddressMapPicker({
     }
   }, [reverseGeocode])
 
-  // Initialize Leaflet Map
+  // Initialize Leaflet Map (only when showMap toggles, never on parent re-render)
   useEffect(() => {
     if (!showMap || !mapContainerRef.current || mapInstanceRef.current) return
 
-    const map = L.map(mapContainerRef.current, {
+    const container = mapContainerRef.current
+    const map = L.map(container, {
       center: [DEFAULT_CENTER.lat, DEFAULT_CENTER.lng],
       zoom: 13,
       scrollWheelZoom: true
     })
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    // Primary fast & reliable tile server (CartoDB Voyager) with OSM fallback
+    let fallbackAdded = false
+    const primaryTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+      subdomains: 'abcd',
       maxZoom: 19
     }).addTo(map)
+
+    primaryTiles.on('tileerror', () => {
+      if (!fallbackAdded && mapInstanceRef.current) {
+        fallbackAdded = true
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          maxZoom: 19
+        }).addTo(map)
+      }
+    })
 
     // Map click handler to set marker
     map.on('click', (e) => {
@@ -117,11 +137,21 @@ export default function AddressMapPicker({
 
     mapInstanceRef.current = map
 
-    setTimeout(() => {
+    // Keep map tiles crisp whenever container size changes
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => {
+          map.invalidateSize()
+        })
+      : null
+    resizeObserver?.observe(container)
+
+    const timer = setTimeout(() => {
       map.invalidateSize()
     }, 250)
 
     return () => {
+      clearTimeout(timer)
+      resizeObserver?.disconnect()
       map.remove()
       mapInstanceRef.current = null
       markerRef.current = null

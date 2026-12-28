@@ -258,6 +258,13 @@
   background: #e5e3df;
 }
 
+/* Protect Leaflet map tiles from global img { max-width: 100%; height: auto; } */
+.map-canvas.leaflet-container img,
+.map-canvas .leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+
 .map-canvas-footer {
   display: flex;
   align-items: center;
