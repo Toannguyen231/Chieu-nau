@@ -49,25 +49,86 @@ export default function AddressMapPicker({
     onChangeRef.current = onChange
   }, [onChange])
 
-  // Reverse geocode lat/lng to Vietnamese address string
+  // Reverse geocode lat/lng to Vietnamese address string (Photon primary -> BigDataCloud -> Nominatim -> coords fallback)
   const reverseGeocode = useCallback(async (lat, lng) => {
     setIsReverseGeocoding(true)
+    const applyAddress = (addr) => {
+      onChangeRef.current?.(addr, { lat, lng })
+      if (markerRef.current) {
+        markerRef.current.bindPopup(`<b>Địa chỉ giao hàng:</b><br/>${addr}`).openPopup()
+      }
+    }
+
     try {
-      const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`
-      const res = await fetch(url, {
-        headers: { 'Accept-Language': 'vi' }
-      })
-      if (res.ok) {
-        const data = await res.json()
-        if (data && data.display_name) {
-          onChangeRef.current?.(data.display_name, { lat, lng })
-          if (markerRef.current) {
-            markerRef.current.bindPopup(`<b>Địa chỉ giao hàng:</b><br/>${data.display_name}`).openPopup()
+      // 1. Photon (komoot) — fast, free, no API key, returns local Vietnamese names by default
+      try {
+        const pRes = await fetch(`https://photon.komoot.io/reverse?lon=${lng}&lat=${lat}`)
+        if (pRes.ok) {
+          const pData = await pRes.json()
+          const p = pData?.features?.[0]?.properties
+          if (p) {
+            const parts = [
+              p.housenumber && p.street ? `${p.housenumber} ${p.street}` : (p.name || p.street),
+              p.street && p.name && p.street !== p.name ? p.street : null,
+              p.locality,
+              p.district,
+              p.city || p.county,
+              p.state,
+              p.country
+            ].filter(Boolean)
+            const uniqueParts = [...new Set(parts)]
+            if (uniqueParts.length > 0) {
+              applyAddress(uniqueParts.join(', '))
+              return
+            }
           }
         }
+      } catch (err) {
+        console.warn('Photon reverse geocode failed, trying fallback:', err)
       }
-    } catch (err) {
-      console.warn('Reverse geocode error:', err)
+
+      // 2. BigDataCloud free client reverse geocoder
+      try {
+        const bRes = await fetch(
+          `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=vi`
+        )
+        if (bRes.ok) {
+          const bData = await bRes.json()
+          const parts = [
+            bData.locality,
+            bData.city,
+            bData.principalSubdivision,
+            bData.countryName
+          ].filter(Boolean)
+          const uniqueParts = [...new Set(parts)]
+          if (uniqueParts.length > 0) {
+            applyAddress(uniqueParts.join(', '))
+            return
+          }
+        }
+      } catch (err) {
+        console.warn('BigDataCloud reverse geocode failed, trying Nominatim:', err)
+      }
+
+      // 3. Nominatim fallback
+      try {
+        const nRes = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`,
+          { headers: { 'Accept-Language': 'vi' } }
+        )
+        if (nRes.ok) {
+          const data = await nRes.json()
+          if (data?.display_name) {
+            applyAddress(data.display_name)
+            return
+          }
+        }
+      } catch (err) {
+        console.warn('Nominatim reverse geocode failed:', err)
+      }
+
+      // 4. Final fallback so coordinates are still reflected
+      applyAddress(`Vị trí đã ghim (${lat.toFixed(5)}, ${lng.toFixed(5)})`)
     } finally {
       setIsReverseGeocoding(false)
     }
@@ -189,8 +250,8 @@ export default function AddressMapPicker({
 
     searchTimeoutRef.current = setTimeout(async () => {
       try {
-        // First try Photon (fastest autocomplete)
-        const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&lang=vi&limit=6`
+        // First try Photon (fastest autocomplete; omit lang=vi as Photon uses local Vietnamese names by default)
+        const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=6`
         const pRes = await fetch(photonUrl)
         if (pRes.ok) {
           const pData = await pRes.json()
